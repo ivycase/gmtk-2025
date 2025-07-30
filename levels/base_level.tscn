@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpnbj6kisgyq0"]
+
+[ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
+[ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
+radius = 20.0
+
+[node name="Level" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(556, 327)
+script = ExtResource("1_wevqg")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ew5uy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_4y4yw")
