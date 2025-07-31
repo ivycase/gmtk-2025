@@ -13,7 +13,6 @@ extends CharacterBody2D
 @export_group("Nodes")
 @export var drift_boost_timer: Timer
 @export var current_surface: Surface
-@export var fallback_surface: Surface
 
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
