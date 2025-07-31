@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=31 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
@@ -27,7 +27,42 @@ radius = 16.0
 size = Vector2(166, 47)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
-size = Vector2(250, 250)
+size = Vector2(159.643, 629.642)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hd0gu"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jldy4"]
+radius = 150.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e78uj"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u35x1"]
+radius = 107.42
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qeex7"]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ubdnn"]
+radius = 78.71
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_406qh"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_upde5"]
+radius = 262.15
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_upde5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_406qh"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jldy4"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qeex7"]
+normal = Vector2(-1, 0)
 
 [node name="Level" type="Node2D"]
 
@@ -45,8 +80,8 @@ texture = ExtResource("1_satuh")
 texture = ExtResource("1_satuh")
 
 [node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer")]
-position = Vector2(-847, 443)
-rotation = -0.785397
+position = Vector2(-579, 33)
+rotation = -1.57079
 motion_mode = 1
 script = ExtResource("1_wevqg")
 stats = ExtResource("3_5mwf5")
@@ -66,6 +101,7 @@ wait_time = 0.5
 one_shot = true
 
 [node name="AsphaltSurface" type="Area2D" parent="."]
+visible = false
 position = Vector2(2, -2)
 script = ExtResource("3_63c5o")
 surface = ExtResource("5_n8wy4")
@@ -76,6 +112,7 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 polygon = PackedVector2Array(556.5, 421.5, 562.6, 421.5, 676.6, 370.5, 680.3, 370.5, 780.3, 281.5, 783.3, 281.5, 851.3, 163.5, 854.7, 163.5, 874.5, 65.9, 874.5, -64.3, 868.5, -114.5, 868.5, -120.8, 806.5, -247.9, 806.5, -251.6, 708.5, -349.7, 708.5, -352.7, 587.5, -412.8, 587.5, -415.8, 530.5, -426.5, 377.7, -426.5, 280.3, -402.5, 275.6, -402.5, 173.6, -338.5, 170.4, -338.5, 0, -169.2, -149.5, -318.7, -149.5, -320.7, -231.5, -378.8, -231.5, -381.4, -341.5, -422.5, -341.5, -425.7, -351.5, -426.5, -515, -426.5, -615.5, -402.5, -620.5, -402.5, -738.4, -324.5, -742.4, -324.5, -829.4, -210.5, -832.9, -210.5, -874.5, -75.6, -874.5, 95.5, -818.5, 228.5, -818.5, 232.4, -720.5, 339.4, -720.5, 342.6, -584.5, 412.6, -584.5, 415.8, -526.4, 426.5, -383, 426.5, -273.2, 398.5, -268.5, 398.5, -167.4, 332.5, -164.4, 332.5, 0, 168.1, 158.5, 325.6, 158.5, 328, 263.5, 394, 263.5, 397.4, 385.2, 426.5, 507.8, 426.5)
 
 [node name="DirtSurface" type="Area2D" parent="."]
+visible = false
 position = Vector2(455, 0)
 script = ExtResource("3_63c5o")
 surface = ExtResource("6_dx6c5")
@@ -86,6 +123,7 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 shape = SubResource("CircleShape2D_63c5o")
 
 [node name="DirtSurface2" type="Area2D" parent="."]
+visible = false
 position = Vector2(-443, 0)
 script = ExtResource("3_63c5o")
 surface = ExtResource("6_dx6c5")
@@ -110,7 +148,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup2" type="Area2D" parent="PelletManager"]
-position = Vector2(440, 325)
+position = Vector2(-530, -127)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup2"]
@@ -121,7 +159,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup3" type="Area2D" parent="PelletManager"]
-position = Vector2(750, 124)
+position = Vector2(-309, 304)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup3"]
@@ -132,7 +170,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup4" type="Area2D" parent="PelletManager"]
-position = Vector2(750, -124)
+position = Vector2(310, 305)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup4"]
@@ -143,7 +181,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup5" type="Area2D" parent="PelletManager"]
-position = Vector2(444, -328)
+position = Vector2(224, -237)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup5"]
@@ -154,7 +192,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup6" type="Area2D" parent="PelletManager"]
-position = Vector2(-214, -229)
+position = Vector2(784, 0)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup6"]
@@ -165,7 +203,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup7" type="Area2D" parent="PelletManager"]
-position = Vector2(-314, 300)
+position = Vector2(568, 307)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup7"]
@@ -176,7 +214,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup8" type="Area2D" parent="PelletManager"]
-position = Vector2(-567, 304)
+position = Vector2(-311, -307)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup8"]
@@ -186,19 +224,9 @@ shape = SubResource("CircleShape2D_satuh")
 script = ExtResource("5_p5284")
 radius = 12.0
 
-[node name="PelletPickup9" type="Area2D" parent="PelletManager"]
-position = Vector2(-776, -1)
-script = ExtResource("5_46036")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup9"]
-shape = SubResource("CircleShape2D_satuh")
-
-[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup9"]
-script = ExtResource("5_p5284")
-radius = 12.0
-
 [node name="WinZone" type="Area2D" parent="." node_paths=PackedStringArray("activator")]
-position = Vector2(771, -3)
+position = Vector2(741, 136)
+rotation = 0.434875
 script = ExtResource("11_5mwf5")
 behavior = ExtResource("12_5mwf5")
 activator = NodePath("../PelletManager")
@@ -215,28 +243,109 @@ color = Color(1, 1, 0, 0.376471)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone"]
 shape = SubResource("RectangleShape2D_maq6b")
 
-[node name="LoseZone" type="Area2D" parent="."]
-position = Vector2(-442, 1)
+[node name="SubZones" type="Node2D" parent="."]
+
+[node name="PolyZones" type="Area2D" parent="SubZones"]
+position = Vector2(895, 0)
 script = ExtResource("11_5mwf5")
 behavior = ExtResource("13_upde5")
 is_activated = true
 
-[node name="ColorRect" type="ColorRect" parent="LoseZone"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -125.0
-offset_top = -125.0
-offset_right = 125.0
-offset_bottom = 125.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0.3, 1, 0.376471)
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(75.5, 142)
+polygon = PackedVector2Array(-144, 134, -32, 169, -49, -28)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone"]
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(-1783.5, -391)
+polygon = PackedVector2Array(-167, 45, -78, 214, 48, 32)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(-976.5, -484)
+polygon = PackedVector2Array(-129, 73, 55, 86, -151, -34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/PolyZones"]
+position = Vector2(-30.8212, -517.802)
+rotation = 2.01
 shape = SubResource("RectangleShape2D_upde5")
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(-657.5, -378)
+rotation = 2.01
+polygon = PackedVector2Array(-242.074, -70.7841, -45.2767, 388.085, 50.0237, 94.7187)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(-443.5, 0)
+rotation = -2.12971
+polygon = PackedVector2Array(-93, -182, 162.529, -97.68, -155.006, 108.282)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(-404.5, -25)
+rotation = -2.12971
+polygon = PackedVector2Array(-59, 87, 164, 29, 13, 153)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
+position = Vector2(-893.5, -350)
+polygon = PackedVector2Array(-102, 38, -1, 161, 71, 83)
+
+[node name="CircleZones" type="Area2D" parent="SubZones"]
+position = Vector2(-451, 481)
+rotation = 2.01
+script = ExtResource("11_5mwf5")
+behavior = ExtResource("13_upde5")
+is_activated = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-229.446, -340.226)
+shape = SubResource("CircleShape2D_hd0gu")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-26.7235, -324.98)
+shape = SubResource("CircleShape2D_jldy4")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-596.573, -1114.61)
+shape = SubResource("CircleShape2D_e78uj")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-416.713, 110.148)
+shape = SubResource("CircleShape2D_u35x1")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-188.001, -480.127)
+shape = SubResource("CircleShape2D_qeex7")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-530.044, 134.665)
+shape = SubResource("CircleShape2D_ubdnn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(8.23447, 605.462)
+shape = SubResource("CircleShape2D_406qh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(257.111, 526.104)
+shape = SubResource("CircleShape2D_upde5")
+
+[node name="WallZones" type="Area2D" parent="SubZones"]
+script = ExtResource("11_5mwf5")
+behavior = ExtResource("13_upde5")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/WallZones"]
+position = Vector2(0, 650)
+shape = SubResource("WorldBoundaryShape2D_upde5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SubZones/WallZones"]
+position = Vector2(0, -647)
+shape = SubResource("WorldBoundaryShape2D_406qh")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="SubZones/WallZones"]
+position = Vector2(-1098, 0)
+shape = SubResource("WorldBoundaryShape2D_jldy4")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="SubZones/WallZones"]
+position = Vector2(1097, 0)
+shape = SubResource("WorldBoundaryShape2D_qeex7")
 
 [connection signal="body_entered" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_entered"]
 [connection signal="body_exited" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_exited"]
@@ -252,6 +361,7 @@ shape = SubResource("RectangleShape2D_upde5")
 [connection signal="body_entered" from="PelletManager/PelletPickup6" to="PelletManager/PelletPickup6" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup7" to="PelletManager/PelletPickup7" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup8" to="PelletManager/PelletPickup8" method="_on_body_entered"]
-[connection signal="body_entered" from="PelletManager/PelletPickup9" to="PelletManager/PelletPickup9" method="_on_body_entered"]
 [connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]
-[connection signal="body_entered" from="LoseZone" to="LoseZone" method="_on_body_entered"]
+[connection signal="body_entered" from="SubZones/PolyZones" to="SubZones/PolyZones" method="_on_body_entered"]
+[connection signal="body_entered" from="SubZones/CircleZones" to="SubZones/CircleZones" method="_on_body_entered"]
+[connection signal="body_entered" from="SubZones/WallZones" to="SubZones/WallZones" method="_on_body_entered"]
