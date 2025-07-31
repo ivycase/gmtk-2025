@@ -1,17 +1,26 @@
 extends CharacterBody2D
 
-@export var wheel_base = 70
-@export var steering_angle = 15
-@export var engine_power = 900
-@export var friction = -55
-@export var drag = -0.06
-@export var max_speed_reverse = 250
-@export var slip_speed = 400
-@export var traction_fast = 2.5
-@export var traction_slow = 10
+@export_group("Data")
+@export var wheel_base: float = 70.0
+@export var steering_angle: float = 15.0
+@export var engine_power: float = 900.0
+@export var friction: float = -55
+@export var drag: float = -0.06
+@export var max_speed_reverse: float = 250.0
+@export var slip_speed: float = 400.0
+@export var traction_fast: float = 2.5
+@export var traction_slow: float = 10.0
+@export var drift_boost_factor: float = 5.0
 
-var acceleration = Vector2.ZERO
-var steer_direction
+@export_group("Nodes")
+@export var drift_boost_timer: Timer
+
+var acceleration: Vector2 = Vector2.ZERO
+var steer_direction: float
+var do_drift_boost: bool
+
+func _ready() -> void:
+	drift_boost_timer.timeout.connect(set_deferred.bind("do_drift_boost", true))
 
 func _physics_process(delta):
 	acceleration = Vector2.ZERO
@@ -35,6 +44,14 @@ func get_input():
 	steer_direction = turn * deg_to_rad(steering_angle)
 	if Input.is_action_pressed("accelerate"):
 		acceleration = transform.x * engine_power
+		
+	if Input.is_action_just_pressed("brake"):
+		drift_boost_timer.start()
+	if Input.is_action_just_released("brake"):
+		drift_boost_timer.stop()
+		if do_drift_boost:
+			acceleration += transform.x * engine_power * drift_boost_factor
+		do_drift_boost = false
 	
 func calculate_steering(delta):
 	var rear_wheel = position - transform.x * wheel_base / 2.0
