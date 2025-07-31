@@ -61,7 +61,10 @@ func calculate_steering(delta):
 	var new_heading = rear_wheel.direction_to(front_wheel)
 	var traction = traction_slow
 	if velocity.length() > slip_speed or Input.is_action_pressed("brake"):
+		modulate = Color.RED
 		traction = traction_fast
+	else:
+		modulate = Color.WHITE
 	var d = new_heading.dot(velocity.normalized())
 	if d > 0:
 		velocity = lerp(velocity, new_heading * velocity.length(), traction * delta)
