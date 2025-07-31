@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SignalBehavior" load_steps=2 format=3 uid="uid://cliuqt40n7gke"]
+
+[ext_resource type="Script" uid="uid://biwk66orvq2re" path="res://zone/resources/signal_behavior.gd" id="1_q0a0g"]
+
+[resource]
+script = ExtResource("1_q0a0g")
+debug_msg = "you lose :["
+metadata/_custom_type_script = "uid://biwk66orvq2re"
