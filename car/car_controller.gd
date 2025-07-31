@@ -1,50 +1,57 @@
 extends CharacterBody2D
 
+@export var wheel_base = 70
+@export var steering_angle = 15
+@export var engine_power = 900
+@export var friction = -55
+@export var drag = -0.06
+@export var braking = -450
+@export var max_speed_reverse = 250
+@export var slip_speed = 400
+@export var traction_fast = 2.5
+@export var traction_slow = 10
 
-@export var max_velocity: float = 300.0
-@export var steer_angle: float = 5.0
-@export var brake_strength: float = 1000.0
-@export var accel_strength: float = 500.0
-@export var wheel_distance: float = 10.0
+var acceleration = Vector2.ZERO
+var steer_direction
 
-var steer_direction: float = 0.0
-var car_heading: Vector2 = transform.x
-
-func _ready() -> void:
-	velocity = 0.01 * transform.x
-
-func _physics_process(delta: float) -> void:
-	# Move forward unless braking.
-	var acceleration: Vector2
-	if Input.is_action_pressed("brake"):
-		acceleration = -car_heading * brake_strength
-	elif velocity.length() < max_velocity:
-		acceleration = car_heading * accel_strength
-	
-	# Calculate position.
-	_calculate_steering(delta)
-	
-	var d: float = car_heading.dot(velocity.normalized())
-	if d > 0.0:
-		velocity += acceleration * delta
-	if d <= 0.0:
-		velocity = Vector2.ZERO
-	
+func _physics_process(delta):
+	acceleration = Vector2.ZERO
+	get_input()
+	apply_friction(delta)
+	calculate_steering(delta)
+	velocity += acceleration * delta
 	move_and_slide()
-
-func _calculate_steering(delta: float) -> void:
-	var turn: float = Input.get_axis("steer_left", "steer_right")
-	steer_direction = turn * deg_to_rad(steer_angle)
 	
-	var wheel_offset: Vector2 = car_heading * wheel_distance / 2.0
-	var front_wheel: Vector2 = position + wheel_offset
-	var back_wheel: Vector2 = position - wheel_offset
+	print(velocity)
 	
+func apply_friction(delta):
+	if acceleration == Vector2.ZERO and velocity.length() < 50:
+		velocity = Vector2.ZERO
+	var friction_force = velocity * friction * delta
+	var drag_force = velocity * velocity.length() * drag * delta
+	acceleration += drag_force + friction_force
+	
+func get_input():
+	var turn = Input.get_axis("steer_left", "steer_right")
+	steer_direction = turn * deg_to_rad(steering_angle)
+	if Input.is_action_pressed("accelerate"):
+		acceleration = transform.x * engine_power
+	if Input.is_action_pressed("brake"):
+		acceleration = transform.x * braking
+	
+func calculate_steering(delta):
+	var rear_wheel = position - transform.x * wheel_base / 2.0
+	var front_wheel = position + transform.x * wheel_base / 2.0
+	rear_wheel += velocity * delta
 	front_wheel += velocity.rotated(steer_direction) * delta
-	back_wheel += velocity * delta
-	
-	car_heading = back_wheel.direction_to(front_wheel)
-	
-	velocity = car_heading * velocity.length()
-	rotation = car_heading.angle()
-	
+	var new_heading = rear_wheel.direction_to(front_wheel)
+	var traction = traction_slow
+	if velocity.length() > slip_speed:
+		traction = traction_fast
+	var d = new_heading.dot(velocity.normalized())
+	if d > 0:
+		velocity = lerp(velocity, new_heading * velocity.length(), traction * delta)
+	if d < 0:
+		velocity = -new_heading * min(velocity.length(), max_speed_reverse)
+#	velocity = new_heading * velocity.length()
+	rotation = new_heading.angle()
