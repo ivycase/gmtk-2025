@@ -127,7 +127,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup2" type="Area2D" parent="PelletManager"]
-position = Vector2(146, 132)
+position = Vector2(440, 325)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup2"]
@@ -138,7 +138,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup3" type="Area2D" parent="PelletManager"]
-position = Vector2(338, 296)
+position = Vector2(750, 124)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup3"]
@@ -149,7 +149,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup4" type="Area2D" parent="PelletManager"]
-position = Vector2(675, 220)
+position = Vector2(750, -124)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup4"]
@@ -160,7 +160,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup5" type="Area2D" parent="PelletManager"]
-position = Vector2(750, -29)
+position = Vector2(444, -328)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup5"]
@@ -171,7 +171,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup6" type="Area2D" parent="PelletManager"]
-position = Vector2(569, -254)
+position = Vector2(-214, -229)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup6"]
@@ -182,7 +182,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup7" type="Area2D" parent="PelletManager"]
-position = Vector2(254, -212)
+position = Vector2(-314, 300)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup7"]
@@ -193,7 +193,7 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup8" type="Area2D" parent="PelletManager"]
-position = Vector2(-111, 127)
+position = Vector2(-567, 304)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup8"]
@@ -204,68 +204,13 @@ script = ExtResource("5_p5284")
 radius = 12.0
 
 [node name="PelletPickup9" type="Area2D" parent="PelletManager"]
-position = Vector2(-353, 332)
+position = Vector2(-776, -1)
 script = ExtResource("5_46036")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup9"]
 shape = SubResource("CircleShape2D_satuh")
 
 [node name="Visual" type="Node2D" parent="PelletManager/PelletPickup9"]
-script = ExtResource("5_p5284")
-radius = 12.0
-
-[node name="PelletPickup10" type="Area2D" parent="PelletManager"]
-position = Vector2(-593, 269)
-script = ExtResource("5_46036")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup10"]
-shape = SubResource("CircleShape2D_satuh")
-
-[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup10"]
-script = ExtResource("5_p5284")
-radius = 12.0
-
-[node name="PelletPickup11" type="Area2D" parent="PelletManager"]
-position = Vector2(-736, 62)
-script = ExtResource("5_46036")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup11"]
-shape = SubResource("CircleShape2D_satuh")
-
-[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup11"]
-script = ExtResource("5_p5284")
-radius = 12.0
-
-[node name="PelletPickup12" type="Area2D" parent="PelletManager"]
-position = Vector2(-686, -201)
-script = ExtResource("5_46036")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup12"]
-shape = SubResource("CircleShape2D_satuh")
-
-[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup12"]
-script = ExtResource("5_p5284")
-radius = 12.0
-
-[node name="PelletPickup13" type="Area2D" parent="PelletManager"]
-position = Vector2(-193, -207)
-script = ExtResource("5_46036")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup13"]
-shape = SubResource("CircleShape2D_satuh")
-
-[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup13"]
-script = ExtResource("5_p5284")
-radius = 12.0
-
-[node name="PelletPickup14" type="Area2D" parent="PelletManager"]
-position = Vector2(-193, -207)
-script = ExtResource("5_46036")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup14"]
-shape = SubResource("CircleShape2D_satuh")
-
-[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup14"]
 script = ExtResource("5_p5284")
 radius = 12.0
 
@@ -295,9 +240,4 @@ shape = SubResource("RectangleShape2D_maq6b")
 [connection signal="body_entered" from="PelletManager/PelletPickup7" to="PelletManager/PelletPickup7" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup8" to="PelletManager/PelletPickup8" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup9" to="PelletManager/PelletPickup9" method="_on_body_entered"]
-[connection signal="body_entered" from="PelletManager/PelletPickup10" to="PelletManager/PelletPickup10" method="_on_body_entered"]
-[connection signal="body_entered" from="PelletManager/PelletPickup11" to="PelletManager/PelletPickup11" method="_on_body_entered"]
-[connection signal="body_entered" from="PelletManager/PelletPickup12" to="PelletManager/PelletPickup12" method="_on_body_entered"]
-[connection signal="body_entered" from="PelletManager/PelletPickup13" to="PelletManager/PelletPickup13" method="_on_body_entered"]
-[connection signal="body_entered" from="PelletManager/PelletPickup14" to="PelletManager/PelletPickup14" method="_on_body_entered"]
 [connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]
