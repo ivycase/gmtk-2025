@@ -409,7 +409,7 @@ color = Color(0, 0.313726, 1, 0.447059)
 radius = 125.0
 
 [node name="LoseZone18" type="Area2D" parent="."]
-position = Vector2(-551, 80)
+position = Vector2(-310, -17)
 scale = Vector2(0.472877, 0.472877)
 script = ExtResource("9_6w4ab")
 is_activated = true
@@ -422,8 +422,22 @@ script = ExtResource("5_p5284")
 color = Color(0, 0.313726, 1, 0.447059)
 radius = 125.0
 
+[node name="LoseZone23" type="Area2D" parent="."]
+position = Vector2(-322, 50)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone23"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone23"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
 [node name="LoseZone19" type="Area2D" parent="."]
-position = Vector2(-512, 68)
+position = Vector2(-329, -71)
 scale = Vector2(0.472877, 0.472877)
 script = ExtResource("9_6w4ab")
 is_activated = true
@@ -580,6 +594,7 @@ color = Color(0, 0.313726, 1, 0.447059)
 [connection signal="body_entered" from="LoseZone16" to="LoseZone16" method="_on_body_entered"]
 [connection signal="body_entered" from="LoseZone17" to="LoseZone17" method="_on_body_entered"]
 [connection signal="body_entered" from="LoseZone18" to="LoseZone18" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone23" to="LoseZone23" method="_on_body_entered"]
 [connection signal="body_entered" from="LoseZone19" to="LoseZone19" method="_on_body_entered"]
 [connection signal="body_entered" from="LoseZone20" to="LoseZone20" method="_on_body_entered"]
 [connection signal="body_entered" from="LoseZone21" to="LoseZone21" method="_on_body_entered"]
