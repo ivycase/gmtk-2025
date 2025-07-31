@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=13 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dg5dk6ur6mov5" path="res://pickups/pellet_pickup.gd" id="5_46036"]
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
 [ext_resource type="Script" uid="uid://yjgchr2eobev" path="res://pickups/pellet_visual.gd" id="5_p5284"]
+[ext_resource type="Script" uid="uid://biwk66orvq2re" path="res://zone/win_zone.gd" id="8_0rg8l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
 radius = 20.0
@@ -16,6 +17,9 @@ radius = 204.377
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_satuh"]
 radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
+size = Vector2(166, 47)
 
 [node name="Level" type="Node2D"]
 
@@ -109,6 +113,7 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 shape = SubResource("CircleShape2D_63c5o")
 
 [node name="PelletManager" type="Node2D" parent="."]
+modulate = Color(1, 1, 0, 1)
 script = ExtResource("5_maq6b")
 
 [node name="PelletPickup" type="Area2D" parent="PelletManager"]
@@ -264,6 +269,15 @@ shape = SubResource("CircleShape2D_satuh")
 script = ExtResource("5_p5284")
 radius = 12.0
 
+[node name="WinZone" type="Area2D" parent="." node_paths=PackedStringArray("activator")]
+position = Vector2(771, -3)
+script = ExtResource("8_0rg8l")
+activator = NodePath("../PelletManager")
+activate_signal = &"all_pellets_collected"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone"]
+shape = SubResource("RectangleShape2D_maq6b")
+
 [connection signal="body_entered" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_entered"]
 [connection signal="body_exited" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_exited"]
 [connection signal="body_entered" from="DirtSurface" to="DirtSurface" method="_on_body_entered"]
@@ -286,3 +300,4 @@ radius = 12.0
 [connection signal="body_entered" from="PelletManager/PelletPickup12" to="PelletManager/PelletPickup12" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup13" to="PelletManager/PelletPickup13" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup14" to="PelletManager/PelletPickup14" method="_on_body_entered"]
+[connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]
