@@ -17,7 +17,9 @@ motion_mode = 1
 script = ExtResource("1_wevqg")
 wheel_base = 30
 steering_angle = 5
-braking = -45
+slip_speed = 500
+traction_fast = 1.5
+traction_slow = 15
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 rotation = 1.5708
