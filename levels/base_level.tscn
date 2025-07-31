@@ -42,10 +42,10 @@ motion_mode = 1
 script = ExtResource("1_wevqg")
 wheel_base = 20.0
 steering_angle = 5.5
-engine_power = 500.0
+engine_power = 400.0
 drag = 0.0
 slip_speed = 800.0
-drift_boost_factor = 20.0
+drift_boost_factor = 30.0
 drift_boost_timer = NodePath("DriftBoostTimer")
 current_surface = NodePath("../AsphaltSurface")
 
@@ -66,6 +66,7 @@ visible = false
 position = Vector2(2, -2)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath("../DirtSurface3")
+traction_fast = 0.8
 traction_slow = 5.0
 friction = -40.0
 metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
@@ -78,9 +79,9 @@ visible = false
 position = Vector2(455, 0)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath("../AsphaltSurface")
-traction_fast = 0.25
-traction_slow = 1.5
-friction = -90.0
+traction_fast = 0.1
+traction_slow = 1.0
+friction = -100.0
 metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DirtSurface"]
@@ -91,9 +92,9 @@ visible = false
 position = Vector2(-443, 0)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath("../AsphaltSurface")
-traction_fast = 0.25
-traction_slow = 1.5
-friction = -90.0
+traction_fast = 0.1
+traction_slow = 1.0
+friction = -100.0
 metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DirtSurface2"]
@@ -104,9 +105,9 @@ visible = false
 position = Vector2(-1804, 0)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath(".")
-traction_fast = 0.25
-traction_slow = 1.5
-friction = -90.0
+traction_fast = 0.1
+traction_slow = 1.0
+friction = -100.0
 metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DirtSurface3"]
@@ -219,6 +220,14 @@ position = Vector2(771, -3)
 script = ExtResource("8_0rg8l")
 activator = NodePath("../PelletManager")
 activate_signal = &"all_pellets_collected"
+
+[node name="ColorRect" type="ColorRect" parent="WinZone"]
+visible = false
+offset_left = -82.0
+offset_top = -23.0
+offset_right = 84.0
+offset_bottom = 24.0
+color = Color(1, 1, 0, 0.376471)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone"]
 shape = SubResource("RectangleShape2D_maq6b")
