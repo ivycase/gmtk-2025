@@ -62,7 +62,7 @@ func calculate_steering(delta):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 	else:
-		modulate = Color.WHITE
+		modulate = Color.YELLOW
 	var d = new_heading.dot(velocity.normalized())
 	if d > 0:
 		velocity = lerp(velocity, new_heading * velocity.length(), traction * delta)

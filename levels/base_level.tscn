@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=16 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
 [ext_resource type="Script" uid="uid://yjgchr2eobev" path="res://pickups/pellet_visual.gd" id="5_p5284"]
 [ext_resource type="Script" uid="uid://biwk66orvq2re" path="res://zone/win_zone.gd" id="8_0rg8l"]
+[ext_resource type="Script" uid="uid://b7ixqrjqliu2j" path="res://zone/lose_zone.gd" id="9_6w4ab"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
 radius = 20.0
@@ -20,6 +21,12 @@ radius = 16.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
 size = Vector2(166, 47)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6w4ab"]
+radius = 100.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6w4ab"]
+size = Vector2(200, 200)
 
 [node name="Level" type="Node2D"]
 
@@ -37,7 +44,8 @@ texture = ExtResource("1_satuh")
 texture = ExtResource("1_satuh")
 
 [node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer", "current_surface")]
-position = Vector2(-451, -318)
+position = Vector2(-831, -441)
+rotation = 0.830178
 motion_mode = 1
 script = ExtResource("1_wevqg")
 wheel_base = 20.0
@@ -232,6 +240,315 @@ color = Color(1, 1, 0, 0.376471)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone"]
 shape = SubResource("RectangleShape2D_maq6b")
 
+[node name="LoseZone2" type="Area2D" parent="."]
+position = Vector2(449, 0)
+scale = Vector2(1.535, 1.535)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone2"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone2"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone6" type="Area2D" parent="."]
+position = Vector2(604, -524)
+scale = Vector2(0.672877, 0.672877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone6"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone6"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone7" type="Area2D" parent="."]
+position = Vector2(973, -275)
+scale = Vector2(0.942016, 0.942016)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone7"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone7"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone8" type="Area2D" parent="."]
+position = Vector2(880, -477)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone8"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone8"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone9" type="Area2D" parent="."]
+position = Vector2(674, -552)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone9"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone9"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone10" type="Area2D" parent="."]
+position = Vector2(960, -174)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone10"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone10"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone12" type="Area2D" parent="."]
+position = Vector2(-946, 352)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone12"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone12"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone13" type="Area2D" parent="."]
+position = Vector2(-916, 410)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone13"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone13"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone14" type="Area2D" parent="."]
+position = Vector2(634, 541)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone14"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone14"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone15" type="Area2D" parent="."]
+position = Vector2(687, 491)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone15"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone15"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone16" type="Area2D" parent="."]
+position = Vector2(956, 199)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone16"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone16"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone17" type="Area2D" parent="."]
+position = Vector2(634, 477)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone17"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone17"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone18" type="Area2D" parent="."]
+position = Vector2(-551, 80)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone18"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone18"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone19" type="Area2D" parent="."]
+position = Vector2(-512, 68)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone19"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone19"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone20" type="Area2D" parent="."]
+position = Vector2(-5, -313)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone20"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone20"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone21" type="Area2D" parent="."]
+position = Vector2(-60, -327)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone21"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone21"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone22" type="Area2D" parent="."]
+position = Vector2(-79, -378)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone22"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone22"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone11" type="Area2D" parent="."]
+position = Vector2(929, -227)
+scale = Vector2(0.472877, 0.472877)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone11"]
+shape = SubResource("CircleShape2D_6w4ab")
+
+[node name="Visual" type="Node2D" parent="LoseZone11"]
+script = ExtResource("5_p5284")
+color = Color(0, 0.313726, 1, 0.447059)
+radius = 125.0
+
+[node name="LoseZone3" type="Area2D" parent="."]
+position = Vector2(0, -563)
+scale = Vector2(1.745, 1.745)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone3"]
+rotation = -0.785397
+shape = SubResource("RectangleShape2D_6w4ab")
+
+[node name="ColorRect" type="ColorRect" parent="LoseZone3"]
+offset_left = -161.0
+offset_top = 2.0
+offset_right = -121.0
+offset_bottom = 42.0
+rotation = -0.785397
+scale = Vector2(5.69519, 5.69519)
+color = Color(0, 0.313726, 1, 0.447059)
+
+[node name="LoseZone4" type="Area2D" parent="."]
+position = Vector2(-1068, 593)
+scale = Vector2(4.07669, 1.71004)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone4"]
+rotation = -0.785397
+shape = SubResource("RectangleShape2D_6w4ab")
+
+[node name="ColorRect" type="ColorRect" parent="LoseZone4"]
+offset_left = -161.0
+offset_top = 2.0
+offset_right = -121.0
+offset_bottom = 42.0
+rotation = -0.785397
+scale = Vector2(5.69519, 5.69519)
+color = Color(0, 0.313726, 1, 0.447059)
+
+[node name="LoseZone5" type="Area2D" parent="."]
+position = Vector2(959, 536)
+scale = Vector2(2.11, 2.11)
+script = ExtResource("9_6w4ab")
+is_activated = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoseZone5"]
+rotation = -0.785397
+shape = SubResource("RectangleShape2D_6w4ab")
+
+[node name="ColorRect" type="ColorRect" parent="LoseZone5"]
+offset_left = -161.0
+offset_top = 2.0
+offset_right = -121.0
+offset_bottom = 42.0
+rotation = -0.785397
+scale = Vector2(5.69519, 5.69519)
+color = Color(0, 0.313726, 1, 0.447059)
+
 [connection signal="body_entered" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_entered"]
 [connection signal="body_exited" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_exited"]
 [connection signal="body_entered" from="DirtSurface" to="DirtSurface" method="_on_body_entered"]
@@ -250,3 +567,24 @@ shape = SubResource("RectangleShape2D_maq6b")
 [connection signal="body_entered" from="PelletManager/PelletPickup8" to="PelletManager/PelletPickup8" method="_on_body_entered"]
 [connection signal="body_entered" from="PelletManager/PelletPickup9" to="PelletManager/PelletPickup9" method="_on_body_entered"]
 [connection signal="body_entered" from="WinZone" to="WinZone" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone2" to="LoseZone2" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone6" to="LoseZone6" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone7" to="LoseZone7" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone8" to="LoseZone8" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone9" to="LoseZone9" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone10" to="LoseZone10" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone12" to="LoseZone12" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone13" to="LoseZone13" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone14" to="LoseZone14" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone15" to="LoseZone15" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone16" to="LoseZone16" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone17" to="LoseZone17" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone18" to="LoseZone18" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone19" to="LoseZone19" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone20" to="LoseZone20" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone21" to="LoseZone21" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone22" to="LoseZone22" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone11" to="LoseZone11" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone3" to="LoseZone3" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone4" to="LoseZone4" method="_on_body_entered"]
+[connection signal="body_entered" from="LoseZone5" to="LoseZone5" method="_on_body_entered"]
