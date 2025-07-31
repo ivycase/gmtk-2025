@@ -6,10 +6,10 @@
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface.gd" id="3_63c5o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
-radius = 30.0
+radius = 20.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_63c5o"]
-radius = 672.26
+radius = 450.0
 
 [node name="Level" type="Node2D"]
 
@@ -27,18 +27,19 @@ texture = ExtResource("1_satuh")
 position = Vector2(-451, -318)
 motion_mode = 1
 script = ExtResource("1_wevqg")
-wheel_base = 40.0
-steering_angle = 6.0
-engine_power = 1100.0
+wheel_base = 20.0
+steering_angle = 5.0
+engine_power = 700.0
 drag = 0.0
-drift_boost_factor = 30.0
+slip_speed = 750.0
+drift_boost_factor = 20.0
 drift_boost_timer = NodePath("DriftBoostTimer")
 current_surface = NodePath("../AsphaltSurface")
 fallback_surface = NodePath("../DirtSurface")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 rotation = 1.5708
-scale = Vector2(0.4, 0.612)
+scale = Vector2(0.25, 0.382)
 texture = ExtResource("2_ew5uy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
@@ -49,11 +50,19 @@ wait_time = 0.5
 one_shot = true
 
 [node name="AsphaltSurface" type="Area2D" parent="."]
-position = Vector2(-925, 0)
+position = Vector2(-416, -2)
 script = ExtResource("3_63c5o")
 metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AsphaltSurface"]
+shape = SubResource("CircleShape2D_63c5o")
+
+[node name="AsphaltSurface2" type="Area2D" parent="."]
+position = Vector2(420, -2)
+script = ExtResource("3_63c5o")
+metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AsphaltSurface2"]
 shape = SubResource("CircleShape2D_63c5o")
 
 [node name="DirtSurface" type="Area2D" parent="."]
@@ -69,3 +78,5 @@ shape = SubResource("CircleShape2D_63c5o")
 
 [connection signal="body_entered" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_entered"]
 [connection signal="body_exited" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_exited"]
+[connection signal="body_entered" from="AsphaltSurface2" to="AsphaltSurface2" method="_on_body_entered"]
+[connection signal="body_exited" from="AsphaltSurface2" to="AsphaltSurface2" method="_on_body_exited"]

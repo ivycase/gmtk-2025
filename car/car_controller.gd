@@ -61,7 +61,7 @@ func calculate_steering(delta):
 	var new_heading = rear_wheel.direction_to(front_wheel)
 	var traction = current_surface.traction_slow
 	if velocity.length() > slip_speed or Input.is_action_pressed("brake"):
-		modulate = Color.RED
+		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 	else:
 		modulate = Color.WHITE
