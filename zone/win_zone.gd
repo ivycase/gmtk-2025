@@ -22,6 +22,7 @@ func _ready() -> void:
 func activate() -> void:
 	is_activated = true
 	set_deferred("monitoring", is_activated)
+	$ColorRect.show()
 	
 func deactivate() -> void:
 	is_activated = false
