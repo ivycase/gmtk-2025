@@ -32,28 +32,28 @@ texture = ExtResource("1_satuh")
 [node name="Background2" type="Sprite2D" parent="."]
 texture = ExtResource("1_satuh")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer", "current_surface")]
+[node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer", "current_surface")]
 position = Vector2(-451, -318)
 motion_mode = 1
 script = ExtResource("1_wevqg")
 wheel_base = 20.0
-steering_angle = 5.0
-engine_power = 700.0
+steering_angle = 5.5
+engine_power = 500.0
 drag = 0.0
-slip_speed = 750.0
+slip_speed = 500.0
 drift_boost_factor = 20.0
 drift_boost_timer = NodePath("DriftBoostTimer")
 current_surface = NodePath("../AsphaltSurface")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+[node name="Sprite2D" type="Sprite2D" parent="Car"]
 rotation = 1.5708
 scale = Vector2(0.25, 0.382)
 texture = ExtResource("2_ew5uy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car"]
 shape = SubResource("CircleShape2D_4y4yw")
 
-[node name="DriftBoostTimer" type="Timer" parent="CharacterBody2D"]
+[node name="DriftBoostTimer" type="Timer" parent="Car"]
 wait_time = 0.5
 one_shot = true
 

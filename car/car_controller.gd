@@ -6,7 +6,6 @@ extends CharacterBody2D
 @export var steering_angle: float = 15.0
 @export var engine_power: float = 900.0
 @export var drag: float = -0.06
-@export var max_speed_reverse: float = 250.0
 @export var slip_speed: float = 900.0
 @export var drift_boost_factor: float = 5.0
 
@@ -67,7 +66,5 @@ func calculate_steering(delta):
 	var d = new_heading.dot(velocity.normalized())
 	if d > 0:
 		velocity = lerp(velocity, new_heading * velocity.length(), traction * delta)
-	if d < 0:
-		velocity = -new_heading * min(velocity.length(), max_speed_reverse)
 #	velocity = new_heading * velocity.length()
 	rotation = new_heading.angle()
