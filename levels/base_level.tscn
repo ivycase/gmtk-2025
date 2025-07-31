@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=7 format=3 uid="uid://dpnbj6kisgyq0"]
 
+[ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface.gd" id="3_63c5o"]
@@ -13,10 +14,17 @@ radius = 672.26
 [node name="Level" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(0.5, 0.5)
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_satuh")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer", "current_surface", "fallback_surface")]
-position = Vector2(-1225, -425)
+position = Vector2(-451, -318)
 motion_mode = 1
 script = ExtResource("1_wevqg")
 wheel_base = 40.0
