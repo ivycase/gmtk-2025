@@ -1,30 +1,32 @@
-[gd_scene load_steps=4 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=6 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
+[ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface.gd" id="3_63c5o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
 radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_63c5o"]
+radius = 672.26
 
 [node name="Level" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(0.5, 0.5)
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer")]
-position = Vector2(-821, -345)
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer", "current_surface", "fallback_surface")]
+position = Vector2(-1225, -425)
 motion_mode = 1
 script = ExtResource("1_wevqg")
 wheel_base = 50.0
 steering_angle = 7.5
 engine_power = 1100.0
-friction = -45.0
 drag = 0.0
-slip_speed = 900.0
-traction_fast = 1.0
-traction_slow = 2.5
 drift_boost_factor = 30.0
 drift_boost_timer = NodePath("DriftBoostTimer")
+current_surface = NodePath("../AsphaltSurface")
+fallback_surface = NodePath("../DirtSurface")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 rotation = 1.5708
@@ -37,3 +39,25 @@ shape = SubResource("CircleShape2D_4y4yw")
 [node name="DriftBoostTimer" type="Timer" parent="CharacterBody2D"]
 wait_time = 0.5
 one_shot = true
+
+[node name="AsphaltSurface" type="Area2D" parent="."]
+position = Vector2(-925, 0)
+script = ExtResource("3_63c5o")
+metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AsphaltSurface"]
+shape = SubResource("CircleShape2D_63c5o")
+
+[node name="DirtSurface" type="Area2D" parent="."]
+position = Vector2(2408, 0)
+script = ExtResource("3_63c5o")
+traction_fast = 0.25
+traction_slow = 1.5
+friction = -75.0
+metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DirtSurface"]
+shape = SubResource("CircleShape2D_63c5o")
+
+[connection signal="body_entered" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_entered"]
+[connection signal="body_exited" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_exited"]
