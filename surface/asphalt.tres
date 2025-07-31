@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_877vb")
-traction_fast = 1.0
-traction_slow = 2.5
-friction = -45.0
+traction_fast = 0.8
+traction_slow = 5.0
+friction = -40.0
 metadata/_custom_type_script = "uid://bjn7p2nl3eirk"
