@@ -1,15 +1,21 @@
-[gd_scene load_steps=7 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=11 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface.gd" id="3_63c5o"]
+[ext_resource type="Script" uid="uid://dg5dk6ur6mov5" path="res://pickups/pellet_pickup.gd" id="5_46036"]
+[ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
+[ext_resource type="Script" uid="uid://yjgchr2eobev" path="res://pickups/pellet_visual.gd" id="5_p5284"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
 radius = 20.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_63c5o"]
 radius = 204.377
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_satuh"]
+radius = 16.0
 
 [node name="Level" type="Node2D"]
 
@@ -52,6 +58,7 @@ wait_time = 0.5
 one_shot = true
 
 [node name="AsphaltSurface" type="Area2D" parent="." node_paths=PackedStringArray("fallback_surface")]
+visible = false
 position = Vector2(2, -2)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath("../DirtSurface3")
@@ -61,6 +68,7 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 polygon = PackedVector2Array(556.5, 421.5, 562.6, 421.5, 676.6, 370.5, 680.3, 370.5, 780.3, 281.5, 783.3, 281.5, 851.3, 163.5, 854.7, 163.5, 874.5, 65.9, 874.5, -64.3, 868.5, -114.5, 868.5, -120.8, 806.5, -247.9, 806.5, -251.6, 708.5, -349.7, 708.5, -352.7, 587.5, -412.8, 587.5, -415.8, 530.5, -426.5, 377.7, -426.5, 280.3, -402.5, 275.6, -402.5, 173.6, -338.5, 170.4, -338.5, 0, -169.2, -149.5, -318.7, -149.5, -320.7, -231.5, -378.8, -231.5, -381.4, -341.5, -422.5, -341.5, -425.7, -351.5, -426.5, -515, -426.5, -615.5, -402.5, -620.5, -402.5, -738.4, -324.5, -742.4, -324.5, -829.4, -210.5, -832.9, -210.5, -874.5, -75.6, -874.5, 95.5, -818.5, 228.5, -818.5, 232.4, -720.5, 339.4, -720.5, 342.6, -584.5, 412.6, -584.5, 415.8, -526.4, 426.5, -383, 426.5, -273.2, 398.5, -268.5, 398.5, -167.4, 332.5, -164.4, 332.5, 0, 168.1, 158.5, 325.6, 158.5, 328, 263.5, 394, 263.5, 397.4, 385.2, 426.5, 507.8, 426.5)
 
 [node name="DirtSurface" type="Area2D" parent="." node_paths=PackedStringArray("fallback_surface")]
+visible = false
 position = Vector2(455, 0)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath("../AsphaltSurface")
@@ -73,6 +81,7 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 shape = SubResource("CircleShape2D_63c5o")
 
 [node name="DirtSurface2" type="Area2D" parent="." node_paths=PackedStringArray("fallback_surface")]
+visible = false
 position = Vector2(-443, 0)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath("../AsphaltSurface")
@@ -85,6 +94,7 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 shape = SubResource("CircleShape2D_63c5o")
 
 [node name="DirtSurface3" type="Area2D" parent="." node_paths=PackedStringArray("fallback_surface")]
+visible = false
 position = Vector2(-1804, 0)
 script = ExtResource("3_63c5o")
 fallback_surface = NodePath(".")
@@ -96,6 +106,162 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DirtSurface3"]
 shape = SubResource("CircleShape2D_63c5o")
 
+[node name="PelletManager" type="Node2D" parent="."]
+script = ExtResource("5_maq6b")
+
+[node name="PelletPickup" type="Area2D" parent="PelletManager"]
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup2" type="Area2D" parent="PelletManager"]
+position = Vector2(146, 132)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup2"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup2"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup3" type="Area2D" parent="PelletManager"]
+position = Vector2(338, 296)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup3"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup3"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup4" type="Area2D" parent="PelletManager"]
+position = Vector2(675, 220)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup4"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup4"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup5" type="Area2D" parent="PelletManager"]
+position = Vector2(750, -29)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup5"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup5"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup6" type="Area2D" parent="PelletManager"]
+position = Vector2(569, -254)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup6"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup6"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup7" type="Area2D" parent="PelletManager"]
+position = Vector2(254, -212)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup7"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup7"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup8" type="Area2D" parent="PelletManager"]
+position = Vector2(-111, 127)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup8"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup8"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup9" type="Area2D" parent="PelletManager"]
+position = Vector2(-353, 332)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup9"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup9"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup10" type="Area2D" parent="PelletManager"]
+position = Vector2(-593, 269)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup10"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup10"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup11" type="Area2D" parent="PelletManager"]
+position = Vector2(-736, 62)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup11"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup11"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup12" type="Area2D" parent="PelletManager"]
+position = Vector2(-686, -201)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup12"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup12"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup13" type="Area2D" parent="PelletManager"]
+position = Vector2(-193, -207)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup13"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup13"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
+[node name="PelletPickup14" type="Area2D" parent="PelletManager"]
+position = Vector2(-193, -207)
+script = ExtResource("5_46036")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PelletManager/PelletPickup14"]
+shape = SubResource("CircleShape2D_satuh")
+
+[node name="Visual" type="Node2D" parent="PelletManager/PelletPickup14"]
+script = ExtResource("5_p5284")
+radius = 12.0
+
 [connection signal="body_entered" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_entered"]
 [connection signal="body_exited" from="AsphaltSurface" to="AsphaltSurface" method="_on_body_exited"]
 [connection signal="body_entered" from="DirtSurface" to="DirtSurface" method="_on_body_entered"]
@@ -104,3 +270,17 @@ shape = SubResource("CircleShape2D_63c5o")
 [connection signal="body_exited" from="DirtSurface2" to="DirtSurface2" method="_on_body_exited"]
 [connection signal="body_entered" from="DirtSurface3" to="DirtSurface3" method="_on_body_entered"]
 [connection signal="body_exited" from="DirtSurface3" to="DirtSurface3" method="_on_body_exited"]
+[connection signal="body_entered" from="PelletManager/PelletPickup" to="PelletManager/PelletPickup" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup2" to="PelletManager/PelletPickup2" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup3" to="PelletManager/PelletPickup3" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup4" to="PelletManager/PelletPickup4" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup5" to="PelletManager/PelletPickup5" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup6" to="PelletManager/PelletPickup6" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup7" to="PelletManager/PelletPickup7" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup8" to="PelletManager/PelletPickup8" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup9" to="PelletManager/PelletPickup9" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup10" to="PelletManager/PelletPickup10" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup11" to="PelletManager/PelletPickup11" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup12" to="PelletManager/PelletPickup12" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup13" to="PelletManager/PelletPickup13" method="_on_body_entered"]
+[connection signal="body_entered" from="PelletManager/PelletPickup14" to="PelletManager/PelletPickup14" method="_on_body_entered"]
