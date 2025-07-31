@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CarStats" load_steps=2 format=3 uid="uid://cjfmnk21rvupm"]
+
+[ext_resource type="Script" uid="uid://32wrepn1jeoe" path="res://car/resources/car_stats.gd" id="1_c7tco"]
+
+[resource]
+script = ExtResource("1_c7tco")
+wheel_base = 20.0
+steering_angle = 5.5
+engine_power = 400.0
+slip_speed = 800.0
+drift_boost_factor = 30.0
+metadata/_custom_type_script = "uid://32wrepn1jeoe"

@@ -4,14 +4,7 @@
 class_name Car
 extends CharacterBody2D
 
-@export_group("Data")
-@export var wheel_base: float = 70.0
-@export var steering_angle: float = 15.0
-@export var engine_power: float = 900.0
-@export var slip_speed: float = 900.0
-@export var drift_boost_factor: float = 5.0
-
-@export_group("Nodes")
+@export var stats: CarStats
 @export var drift_boost_timer: Timer
 @export var current_surface: Surface
 
@@ -43,10 +36,10 @@ func apply_friction(delta):
 	
 func get_input():
 	var turn = Input.get_axis("steer_left", "steer_right")
-	steer_direction = turn * deg_to_rad(steering_angle)
+	steer_direction = turn * deg_to_rad(stats.steering_angle)
 	
 	if Input.is_action_pressed("accelerate"):
-		acceleration = transform.x * engine_power
+		acceleration = transform.x * stats.engine_power
 		
 	if Input.is_action_just_pressed("brake"):
 		drift_boost_timer.start()
@@ -54,12 +47,12 @@ func get_input():
 	if Input.is_action_just_released("brake"):
 		drift_boost_timer.stop()
 		if do_drift_boost:
-			acceleration += transform.x * engine_power * drift_boost_factor
+			acceleration += transform.x * stats.engine_power * stats.drift_boost_factor
 		do_drift_boost = false
 	
 func calculate_steering(delta):
-	var rear_wheel = position - transform.x * wheel_base / 2.0
-	var front_wheel = position + transform.x * wheel_base / 2.0
+	var rear_wheel = position - transform.x * stats.wheel_base / 2.0
+	var front_wheel = position + transform.x * stats.wheel_base / 2.0
 	
 	rear_wheel += velocity * delta
 	front_wheel += velocity.rotated(steer_direction) * delta
@@ -67,7 +60,7 @@ func calculate_steering(delta):
 	var new_heading = rear_wheel.direction_to(front_wheel)
 	var traction = current_surface.traction_slow
 	
-	if velocity.length() > slip_speed or Input.is_action_pressed("brake"):
+	if velocity.length() > stats.slip_speed or Input.is_action_pressed("brake"):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 		

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Surface" load_steps=2 format=3 uid="uid://c2l53f44rk65h"]
 
-[ext_resource type="Script" uid="uid://bjn7p2nl3eirk" path="res://surface/surface.gd" id="1_877vb"]
+[ext_resource type="Script" uid="uid://bjn7p2nl3eirk" path="res://surface/resources/surface.gd" id="1_877vb"]
 
 [resource]
 script = ExtResource("1_877vb")

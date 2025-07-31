@@ -1,14 +1,15 @@
-[gd_scene load_steps=18 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=19 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
+[ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="3_5mwf5"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface_area.gd" id="3_63c5o"]
 [ext_resource type="Script" uid="uid://dg5dk6ur6mov5" path="res://pickups/pellet_pickup.gd" id="5_46036"]
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
-[ext_resource type="Resource" uid="uid://c2l53f44rk65h" path="res://surface/asphalt.tres" id="5_n8wy4"]
+[ext_resource type="Resource" uid="uid://c2l53f44rk65h" path="res://surface/resources/asphalt.tres" id="5_n8wy4"]
 [ext_resource type="Script" uid="uid://yjgchr2eobev" path="res://pickups/pellet_visual.gd" id="5_p5284"]
-[ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/dirt.tres" id="6_dx6c5"]
+[ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="6_dx6c5"]
 [ext_resource type="Script" uid="uid://biwk66orvq2re" path="res://zone/win_zone.gd" id="8_0rg8l"]
 [ext_resource type="Script" uid="uid://b7ixqrjqliu2j" path="res://zone/lose_zone.gd" id="9_6w4ab"]
 
@@ -50,11 +51,7 @@ position = Vector2(-847, 443)
 rotation = -0.785397
 motion_mode = 1
 script = ExtResource("1_wevqg")
-wheel_base = 20.0
-steering_angle = 5.5
-engine_power = 400.0
-slip_speed = 800.0
-drift_boost_factor = 30.0
+stats = ExtResource("3_5mwf5")
 drift_boost_timer = NodePath("DriftBoostTimer")
 current_surface = ExtResource("6_dx6c5")
 
