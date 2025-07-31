@@ -19,8 +19,8 @@ zoom = Vector2(0.5, 0.5)
 position = Vector2(-1225, -425)
 motion_mode = 1
 script = ExtResource("1_wevqg")
-wheel_base = 50.0
-steering_angle = 7.5
+wheel_base = 40.0
+steering_angle = 6.0
 engine_power = 1100.0
 drag = 0.0
 drift_boost_factor = 30.0
@@ -30,7 +30,7 @@ fallback_surface = NodePath("../DirtSurface")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 rotation = 1.5708
-scale = Vector2(0.5, 0.765)
+scale = Vector2(0.4, 0.612)
 texture = ExtResource("2_ew5uy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
