@@ -1,6 +1,7 @@
 class_name Zone
 extends Area2D
 
+@export var visuals: CanvasItem
 @export var behavior: ZoneBehavior
 
 @export var is_activated: bool = false
@@ -12,22 +13,28 @@ extends Area2D
 @export var deactivate_signal: StringName = ""
 
 func _ready() -> void:
-	if activator:
+	if activator and activate_signal:
 		activator.connect(activate_signal, activate)
 		
-	if deactivator:
+	if deactivator and deactivate_signal:
 		deactivator.connect(deactivate_signal, deactivate)
 		
-	set_deferred("monitoring", is_activated)
+	if is_activated:
+		activate()
+	else:
+		deactivate()
 	
 func activate() -> void:
 	is_activated = true
 	set_deferred("monitoring", is_activated)
-	$ColorRect.show()
+	if visuals:
+		visuals.show()
 	
 func deactivate() -> void:
 	is_activated = false
 	set_deferred("monitoring", is_activated)
+	if get_node("ColorRect"):
+		visuals.hide()
 
 func _on_body_entered(body: Node2D) -> void:
 	behavior.resolve(body)
