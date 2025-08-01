@@ -15,7 +15,6 @@
 [ext_resource type="Resource" uid="uid://cliuqt40n7gke" path="res://zone/resources/lose_zone.tres" id="13_upde5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
-radius = 20.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
 size = Vector2(166, 47)
@@ -88,6 +87,7 @@ scale = Vector2(0.25, 0.382)
 texture = ExtResource("2_ew5uy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Car"]
+position = Vector2(11, -2.44339e-05)
 shape = SubResource("CircleShape2D_4y4yw")
 
 [node name="DriftBoostTimer" type="Timer" parent="Car"]
