@@ -189,7 +189,8 @@ position = Vector2(-1783.5, -391)
 polygon = PackedVector2Array(-167, 45, -78, 214, 48, 32)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
-position = Vector2(-976.5, -484)
+position = Vector2(-950, -509)
+rotation = 0.523598
 polygon = PackedVector2Array(-129, 73, 55, 86, -151, -34)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/PolyZones"]
