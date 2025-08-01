@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_c7tco")
 wheel_base = 20.0
-steering_angle = 6.5
+steering_angle = 6.0
 engine_power = 300.0
 slip_speed = 800.0
 drift_boost_factor = 30.0
