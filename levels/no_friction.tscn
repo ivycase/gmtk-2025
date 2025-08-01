@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5pig2skr4exy"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_ues0l"]
+[ext_resource type="Resource" uid="uid://k01r7s6etink" path="res://surface/resources/ice.tres" id="2_m2ntp"]
+[ext_resource type="Resource" uid="uid://d3gjpc38a2dx5" path="res://surface/resources/snow.tres" id="3_1fsxt"]
+
+[node name="NoFriction" type="Node2D"]
+
+[node name="Level" parent="." instance=ExtResource("1_ues0l")]
+
+[node name="Car" parent="Level" index="2"]
+current_surface = ExtResource("3_1fsxt")
+
+[node name="StreetSurface" parent="Level/Surfaces" index="0"]
+surface = ExtResource("2_m2ntp")
+fallback_surface = ExtResource("3_1fsxt")
+
+[node name="WorldSurface" parent="Level/Surfaces" index="1"]
+surface = ExtResource("3_1fsxt")
+fallback_surface = ExtResource("2_m2ntp")
+
+[editable path="Level"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Surface" load_steps=2 format=3 uid="uid://k01r7s6etink"]
+
+[ext_resource type="Script" uid="uid://bjn7p2nl3eirk" path="res://surface/resources/surface.gd" id="1_copep"]
+
+[resource]
+script = ExtResource("1_copep")
+traction_fast = 0.3
+traction_slow = 0.5
+friction = -20.0
+metadata/_custom_type_script = "uid://bjn7p2nl3eirk"
