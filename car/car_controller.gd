@@ -41,6 +41,9 @@ func get_input() -> void:
 	if Input.is_action_pressed("accelerate"):
 		acceleration = transform.x * stats.engine_power
 		
+	if Input.is_action_pressed("reverse"):
+		acceleration = -transform.x * stats.engine_power / 2.0
+		
 	if Input.is_action_just_pressed("brake"):
 		drift_boost_timer.start()
 		
@@ -60,7 +63,7 @@ func calculate_steering(delta: float) -> void:
 	var new_heading: Vector2 = rear_wheel.direction_to(front_wheel)
 	var traction: float = current_surface.traction_slow
 	
-	if velocity.length() > stats.slip_speed or Input.is_action_pressed("brake"):
+	if velocity.length() > stats.slip_speed or Input.is_action_pressed("brake") or Input.is_action_pressed("reverse"):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 		
