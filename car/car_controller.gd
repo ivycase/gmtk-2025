@@ -15,7 +15,7 @@ var do_drift_boost: bool
 func _ready() -> void:
 	drift_boost_timer.timeout.connect(set_deferred.bind("do_drift_boost", true))
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	acceleration = Vector2.ZERO
 	
 	get_input()
@@ -26,16 +26,16 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
-func apply_friction(delta):
+func apply_friction(delta: float) -> void:
 	if acceleration == Vector2.ZERO and velocity.length() < 50:
 		velocity = Vector2.ZERO
 		
-	var friction_force = velocity * current_surface.friction * delta
+	var friction_force: Vector2 = velocity * current_surface.friction * delta
 	
 	acceleration += friction_force
 	
-func get_input():
-	var turn = Input.get_axis("steer_left", "steer_right")
+func get_input() -> void:
+	var turn: float = Input.get_axis("steer_left", "steer_right")
 	steer_direction = turn * deg_to_rad(stats.steering_angle)
 	
 	if Input.is_action_pressed("accelerate"):
@@ -50,15 +50,15 @@ func get_input():
 			acceleration += transform.x * stats.engine_power * stats.drift_boost_factor
 		do_drift_boost = false
 	
-func calculate_steering(delta):
-	var rear_wheel = position - transform.x * stats.wheel_base / 2.0
-	var front_wheel = position + transform.x * stats.wheel_base / 2.0
+func calculate_steering(delta: float) -> void:
+	var rear_wheel: Vector2 = position - transform.x * stats.wheel_base / 2.0
+	var front_wheel: Vector2 = position + transform.x * stats.wheel_base / 2.0
 	
 	rear_wheel += velocity * delta
 	front_wheel += velocity.rotated(steer_direction) * delta
 	
-	var new_heading = rear_wheel.direction_to(front_wheel)
-	var traction = current_surface.traction_slow
+	var new_heading: Vector2 = rear_wheel.direction_to(front_wheel)
+	var traction: float = current_surface.traction_slow
 	
 	if velocity.length() > stats.slip_speed or Input.is_action_pressed("brake"):
 		modulate = Color.GREEN
@@ -67,7 +67,7 @@ func calculate_steering(delta):
 	else:
 		modulate = Color.YELLOW
 		
-	var drift = new_heading.dot(velocity.normalized())
+	var drift: float = new_heading.dot(velocity.normalized())
 	if drift > 0:
 		velocity = lerp(velocity, new_heading * velocity.length(), traction * delta)
 
