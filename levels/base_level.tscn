@@ -153,8 +153,8 @@ script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
 [node name="WinZone" type="Area2D" parent="." node_paths=PackedStringArray("visuals", "activator")]
-position = Vector2(741, 136)
-rotation = 0.434875
+position = Vector2(873, -2)
+rotation = 1.57079
 script = ExtResource("11_5mwf5")
 visuals = NodePath("ColorRect")
 behavior = ExtResource("12_5mwf5")
