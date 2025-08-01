@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0n8cx60eyf6x"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_cibak"]
+[ext_resource type="PackedScene" uid="uid://dmvsu7rx3f1d" path="res://pickups/random_stats/random_stats_pickup.tscn" id="2_4xq6d"]
+
+[node name="RandomStats" type="Node2D"]
+
+[node name="Level" parent="." instance=ExtResource("1_cibak")]
+
+[node name="PickupSpawn" parent="Level/PelletManager" index="0"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn2" parent="Level/PelletManager" index="1"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn3" parent="Level/PelletManager" index="2"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn4" parent="Level/PelletManager" index="3"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn5" parent="Level/PelletManager" index="4"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn6" parent="Level/PelletManager" index="5"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn7" parent="Level/PelletManager" index="6"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn8" parent="Level/PelletManager" index="7"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn9" parent="Level/PelletManager" index="8"]
+pickup = ExtResource("2_4xq6d")
+
+[node name="PickupSpawn10" parent="Level/PelletManager" index="9"]
+pickup = ExtResource("2_4xq6d")
+
+[editable path="Level"]

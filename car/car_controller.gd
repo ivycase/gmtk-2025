@@ -25,6 +25,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	acceleration = Vector2.ZERO
 	
+	if stats.surface_override:
+		current_surface = stats.surface_override
+	
 	get_input()
 	apply_friction(delta)
 	calculate_steering(delta)
@@ -70,7 +73,7 @@ func calculate_steering(delta: float) -> void:
 	var new_heading: Vector2 = rear_wheel.direction_to(front_wheel)
 	var traction: float = current_surface.traction_slow
 	
-	if velocity.length() > stats.slip_speed or Input.is_action_pressed(brake) or Input.is_action_pressed(reverse):
+	if Input.is_action_pressed(brake) or Input.is_action_pressed(reverse):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 		
