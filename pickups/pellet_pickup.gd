@@ -1,4 +1,4 @@
-class_name Pellet
+class_name Pickup
 extends Area2D
 
 @export var is_collectible: bool = true
