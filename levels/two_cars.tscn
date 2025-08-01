@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://cf1q6r5uifm42"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_5ux5l"]
+[ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="2_eja1n"]
+[ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="3_i81db"]
+[ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="4_2da1i"]
+[ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="5_wtfqs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
+
+[node name="TwoCars" type="Node2D"]
+
+[node name="Level" parent="." instance=ExtResource("1_5ux5l")]
+
+[node name="Car2" type="CharacterBody2D" parent="Level" node_paths=PackedStringArray("drift_boost_timer")]
+position = Vector2(767, -446)
+rotation = 2.87979
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("2_eja1n")
+stats = ExtResource("3_i81db")
+drift_boost_timer = NodePath("DriftBoostTimer")
+current_surface = ExtResource("4_2da1i")
+turn_left = &"steer_right"
+turn_right = &"steer_left"
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Car2"]
+rotation = 1.5708
+scale = Vector2(0.25, 0.382)
+texture = ExtResource("5_wtfqs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Car2"]
+position = Vector2(11, -2.44339e-05)
+shape = SubResource("CircleShape2D_4y4yw")
+
+[node name="DriftBoostTimer" type="Timer" parent="Level/Car2"]
+wait_time = 0.5
+one_shot = true
+
+[editable path="Level"]

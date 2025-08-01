@@ -8,6 +8,13 @@ extends CharacterBody2D
 @export var drift_boost_timer: Timer
 @export var current_surface: Surface
 
+@export_group("Inputs")
+@export var turn_left: StringName = "steer_left"
+@export var turn_right: StringName = "steer_right"
+@export var accelerate: StringName = "accelerate"
+@export var reverse: StringName = "reverse"
+@export var brake: StringName = "brake"
+
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
 var do_drift_boost: bool
@@ -35,19 +42,19 @@ func apply_friction(delta: float) -> void:
 	acceleration += friction_force
 	
 func get_input() -> void:
-	var turn: float = Input.get_axis("steer_left", "steer_right")
+	var turn: float = Input.get_axis(turn_left, turn_right)
 	steer_direction = turn * deg_to_rad(stats.steering_angle)
 	
-	if Input.is_action_pressed("accelerate"):
+	if Input.is_action_pressed(accelerate):
 		acceleration = transform.x * stats.engine_power
 		
-	if Input.is_action_pressed("reverse"):
+	if Input.is_action_pressed(reverse):
 		acceleration = -transform.x * stats.engine_power / 2.0
 		
-	if Input.is_action_just_pressed("brake"):
+	if Input.is_action_just_pressed(brake):
 		drift_boost_timer.start()
 		
-	if Input.is_action_just_released("brake"):
+	if Input.is_action_just_released(brake):
 		drift_boost_timer.stop()
 		if do_drift_boost:
 			acceleration += transform.x * stats.engine_power * stats.drift_boost_factor
@@ -63,7 +70,7 @@ func calculate_steering(delta: float) -> void:
 	var new_heading: Vector2 = rear_wheel.direction_to(front_wheel)
 	var traction: float = current_surface.traction_slow
 	
-	if velocity.length() > stats.slip_speed or Input.is_action_pressed("brake") or Input.is_action_pressed("reverse"):
+	if velocity.length() > stats.slip_speed or Input.is_action_pressed(brake) or Input.is_action_pressed(reverse):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 		

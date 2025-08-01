@@ -75,6 +75,7 @@ texture = ExtResource("1_satuh")
 [node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer")]
 position = Vector2(-767, -446)
 rotation = 0.261799
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_wevqg")
 stats = ExtResource("3_5mwf5")
@@ -133,7 +134,7 @@ script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
 [node name="PickupSpawn8" type="Marker2D" parent="PelletManager"]
-position = Vector2(678, -239)
+position = Vector2(780, 2)
 script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
@@ -189,7 +190,7 @@ rotation = 0.523598
 polygon = PackedVector2Array(-193.961, 202.05, -27.9257, 79.6313, -119.772, -17.452)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/PolyZones"]
-position = Vector2(-30.8212, -517.802)
+position = Vector2(-125, -612)
 rotation = 2.01
 shape = SubResource("RectangleShape2D_upde5")
 
@@ -204,8 +205,8 @@ rotation = -2.12971
 polygon = PackedVector2Array(-93, -182, 162.529, -97.68, -155.006, 108.282)
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
-position = Vector2(-404.5, -25)
-rotation = -2.12971
+position = Vector2(-425, -45)
+rotation = -2.3467
 polygon = PackedVector2Array(-59, 87, 164, 29, 13, 153)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
