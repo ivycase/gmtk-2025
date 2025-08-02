@@ -14,8 +14,8 @@
 level_name = &"Eight Wheel Drive"
 
 [node name="Car2" type="CharacterBody2D" parent="Level" node_paths=PackedStringArray("drift_boost_timer")]
-position = Vector2(767, -446)
-rotation = 2.87979
+position = Vector2(445, 69)
+rotation = 4.71238
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("2_ck235")
