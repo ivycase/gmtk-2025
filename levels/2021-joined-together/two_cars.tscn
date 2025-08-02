@@ -6,17 +6,21 @@
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="4_ojrar"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="5_7nuw5"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
+size = Vector2(42.5, 32)
 
 [node name="TwoCars" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_toc1d")]
 level_name = &"Eight Wheel Drive"
 
+[node name="CollisionShape2D" parent="Level/Car" index="1"]
+position = Vector2(4.50001, -3.05176e-05)
+
 [node name="Car2" type="CharacterBody2D" parent="Level" node_paths=PackedStringArray("drift_boost_timer")]
-position = Vector2(445, 69)
-rotation = 4.71238
-collision_mask = 0
+position = Vector2(971, 0)
+rotation = 3.14159
+collision_mask = 2
 motion_mode = 1
 script = ExtResource("2_ck235")
 stats = ExtResource("3_41h58")
@@ -25,15 +29,18 @@ current_surface = ExtResource("4_ojrar")
 
 [node name="Sprite2D" type="Sprite2D" parent="Level/Car2"]
 rotation = 1.5708
-scale = Vector2(0.25, 0.382)
+scale = Vector2(0.318595, 0.505356)
 texture = ExtResource("5_7nuw5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Car2"]
-position = Vector2(11, -2.44339e-05)
-shape = SubResource("CircleShape2D_4y4yw")
+position = Vector2(4.50001, -3.05176e-05)
+shape = SubResource("RectangleShape2D_upde5")
 
 [node name="DriftBoostTimer" type="Timer" parent="Level/Car2"]
 wait_time = 0.5
 one_shot = true
+
+[node name="CollisionShape2D10" parent="Level/SubZones/CircleZones" index="2"]
+position = Vector2(-1601.71, -723.601)
 
 [editable path="Level"]

@@ -53,7 +53,7 @@ func get_input() -> void:
 		acceleration = transform.x * (stats.engine_power * active_boost_amount)
 		
 	if reverse_key and Input.is_action_pressed(reverse_key):
-		acceleration = -transform.x * stats.engine_power / 2.0
+		acceleration = -transform.x * stats.engine_power * 0.75
 		
 	if brake_key and Input.is_action_just_pressed(brake_key):
 		drift_boost_timer.start()

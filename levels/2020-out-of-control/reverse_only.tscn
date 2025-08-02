@@ -8,6 +8,7 @@
 level_name = &"Look Behind You!"
 
 [node name="Car" parent="Level" index="2"]
+rotation = 3.14159
 accelerate_key = &""
 
 [node name="CollisionShape2D" parent="Level/Car" index="1"]
