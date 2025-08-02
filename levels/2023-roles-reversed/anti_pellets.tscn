@@ -7,7 +7,7 @@
 [node name="Level" parent="." instance=ExtResource("1_7dc5j")]
 level_name = &"Proceed With Caution"
 
-[node name="WinZone" parent="Level" index="4" node_paths=PackedStringArray("deactivator")]
+[node name="WinZone" parent="Level" index="5" node_paths=PackedStringArray("deactivator")]
 is_activated = true
 activate_signal = &""
 deactivator = NodePath("../PelletManager")

@@ -18,6 +18,7 @@ extends CharacterBody2D
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
 var do_drift_boost: bool
+var active_boost_amount: float = 1.0
 
 func _ready() -> void:
 	drift_boost_timer.timeout.connect(set_deferred.bind("do_drift_boost", true))
@@ -49,7 +50,7 @@ func get_input() -> void:
 	steer_direction = turn * deg_to_rad(stats.steering_angle)
 	
 	if Input.is_action_pressed(accelerate):
-		acceleration = transform.x * stats.engine_power
+		acceleration = transform.x * (stats.engine_power * active_boost_amount)
 		
 	if Input.is_action_pressed(reverse):
 		acceleration = -transform.x * stats.engine_power / 2.0
@@ -60,7 +61,9 @@ func get_input() -> void:
 	if Input.is_action_just_released(brake):
 		drift_boost_timer.stop()
 		if do_drift_boost:
-			acceleration += transform.x * stats.engine_power * stats.drift_boost_factor
+			var tween: Tween = get_tree().create_tween()
+			tween.tween_property(self, "active_boost_amount", stats.drift_boost_factor, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tween.tween_property(self, "active_boost_amount", 1.0, 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 		do_drift_boost = false
 	
 func calculate_steering(delta: float) -> void:
@@ -76,6 +79,10 @@ func calculate_steering(delta: float) -> void:
 	if Input.is_action_pressed(brake) or Input.is_action_pressed(reverse):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
+		
+	elif velocity.length() >= current_surface.slip_speed:
+		modulate = Color.ORANGE
+		traction = lerpf(traction, current_surface.traction_fast, 0.5)
 		
 	else:
 		modulate = Color.YELLOW
