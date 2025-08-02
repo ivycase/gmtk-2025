@@ -6,6 +6,6 @@
 script = ExtResource("1_c7tco")
 wheel_base = 20.0
 steering_angle = 6.0
-engine_power = 350.0
+engine_power = 300.0
 drift_boost_factor = 1.5
 metadata/_custom_type_script = "uid://32wrepn1jeoe"

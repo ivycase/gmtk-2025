@@ -10,7 +10,7 @@ script = ExtResource("2_infus")
 wheel_base = 20.0
 steering_angle = 30.0
 engine_power = 100.0
-drift_boost_factor = 1.5
+drift_boost_factor = 1.25
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
 
 [sub_resource type="Resource" id="Resource_y16j6"]
@@ -18,7 +18,7 @@ script = ExtResource("2_infus")
 wheel_base = 5.0
 steering_angle = 1.0
 engine_power = 400.0
-drift_boost_factor = 1.5
+drift_boost_factor = 1.25
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
 
 [sub_resource type="Resource" id="Resource_infus"]
@@ -34,7 +34,7 @@ script = ExtResource("2_infus")
 wheel_base = 20.0
 steering_angle = 10.0
 engine_power = 100.0
-drift_boost_factor = 1.5
+drift_boost_factor = 1.25
 surface_override = ExtResource("3_infus")
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
 
