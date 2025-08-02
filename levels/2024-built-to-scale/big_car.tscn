@@ -5,19 +5,20 @@
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="3_y7wn6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ue6df"]
-size = Vector2(25.0043, 118.952)
+size = Vector2(185.702, 54.1256)
 
 [node name="BigCar" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_rmavi")]
-level_name = &"Box Truck"
+level_name = &"Limousine"
 
-[node name="Car" parent="Level" index="2"]
+[node name="Car" parent="Level" index="3"]
 stats = ExtResource("2_xsigp")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Level/Car" index="1"]
+position = Vector2(-94.1409, -0.000340789)
 rotation = 1.5708
-scale = Vector2(1.04072, 0.720829)
+scale = Vector2(0.594123, 2.19178)
 texture = ExtResource("3_y7wn6")
 
 [node name="CollisionShape2D" parent="Level/Car" index="2"]
@@ -25,7 +26,7 @@ visible = false
 disabled = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Level/Car" index="3"]
-position = Vector2(19.2057, -0.277374)
+position = Vector2(-86.0479, -0.277145)
 scale = Vector2(1.30996, 0.802476)
 shape = SubResource("RectangleShape2D_ue6df")
 

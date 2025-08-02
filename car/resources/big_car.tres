@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_t5rxi")
-wheel_base = 40.0
-steering_angle = 7.0
-engine_power = 200.0
-drift_boost_factor = 5.0
+wheel_base = 70.0
+steering_angle = 15.0
+engine_power = 250.0
+drift_boost_factor = 1.5
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
