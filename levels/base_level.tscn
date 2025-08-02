@@ -1,8 +1,9 @@
-[gd_scene load_steps=30 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=31 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
+[ext_resource type="Texture2D" uid="uid://mimqkcwtv6y0" path="res://levels/Screenshot 2025-08-01 203802.png" id="2_406qh"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="3_5mwf5"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface_area.gd" id="3_63c5o"]
@@ -73,9 +74,27 @@ lose_signal = &"resolved"
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -874.5
+offset_top = -426.5
+offset_right = 874.5
+offset_bottom = 426.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_satuh")
+
+[node name="DebugBG" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_406qh")
 
 [node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer")]
 position = Vector2(-767, -446)
