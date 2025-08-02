@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://7q4107ok3a8"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_nlr80"]
+[ext_resource type="Texture2D" uid="uid://cpjlitrunydmg" path="res://levels/2023-roles-reversed/horror_frame.png" id="2_arnma"]
+
+[node name="HorrorZoom" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_arnma")
+
+[node name="Level" parent="." instance=ExtResource("1_nlr80")]
+
+[node name="Camera2D" parent="Level" index="0"]
+enabled = false
+
+[node name="ZoomCam" type="Camera2D" parent="Level/Car" index="0"]
+zoom = Vector2(2, 2)
+
+[editable path="Level"]
