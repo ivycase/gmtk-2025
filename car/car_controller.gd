@@ -76,7 +76,7 @@ func calculate_steering(delta: float) -> void:
 	var new_heading: Vector2 = rear_wheel.direction_to(front_wheel)
 	var traction: float = current_surface.traction_slow
 	
-	if (brake_key and Input.is_action_pressed(brake_key)) or (reverse_key and Input.is_action_pressed(reverse_key)):
+	if (brake_key and Input.is_action_pressed(brake_key)):
 		modulate = Color.GREEN
 		traction = current_surface.traction_fast
 		
@@ -90,5 +90,8 @@ func calculate_steering(delta: float) -> void:
 	var drift: float = new_heading.dot(velocity.normalized())
 	if drift > 0:
 		velocity = lerp(velocity, new_heading * velocity.length(), traction * delta)
+		
+	if traction <= 0:
+		acceleration = Vector2.ZERO
 
 	rotation = new_heading.angle()

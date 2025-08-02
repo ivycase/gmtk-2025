@@ -10,6 +10,7 @@ func _on_body_entered(body: Node2D) -> void:
 		
 	body.current_surface = surface
 	print(body.current_surface)
+	print("enter!")
 
 func _on_body_exited(body: Node2D) -> void:
 	if !(body is Car):
