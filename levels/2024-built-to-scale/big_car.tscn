@@ -1,23 +1,24 @@
 [gd_scene load_steps=5 format=3 uid="uid://b2ccsogl6qx4b"]
 
-[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_k3d0p"]
-[ext_resource type="Resource" uid="uid://dyc8thnj76pwp" path="res://car/resources/big_car.tres" id="2_7p8es"]
-[ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ue6df"]
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_rmavi"]
+[ext_resource type="Resource" uid="uid://dyc8thnj76pwp" path="res://car/resources/big_car.tres" id="2_xsigp"]
+[ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="3_y7wn6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ue6df"]
 size = Vector2(25.0043, 118.952)
 
 [node name="BigCar" type="Node2D"]
 
-[node name="Level" parent="." instance=ExtResource("1_k3d0p")]
+[node name="Level" parent="." instance=ExtResource("1_rmavi")]
+level_name = &"Box Truck"
 
 [node name="Car" parent="Level" index="2"]
-stats = ExtResource("2_7p8es")
+stats = ExtResource("2_xsigp")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Level/Car" index="1"]
 rotation = 1.5708
 scale = Vector2(1.04072, 0.720829)
-texture = ExtResource("2_ue6df")
+texture = ExtResource("3_y7wn6")
 
 [node name="CollisionShape2D" parent="Level/Car" index="2"]
 visible = false

@@ -7,6 +7,7 @@
 [node name="NoFriction" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_ues0l")]
+level_name = &"Iced Out"
 
 [node name="Car" parent="Level" index="2"]
 current_surface = ExtResource("3_1fsxt")

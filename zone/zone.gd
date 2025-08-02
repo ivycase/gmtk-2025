@@ -1,8 +1,10 @@
 class_name Zone
 extends Area2D
 
+signal resolved
+
 @export var visuals: CanvasItem
-@export var behavior: ZoneBehavior
+#@export var behavior: ZoneBehavior
 
 @export var is_activated: bool = false
 
@@ -37,4 +39,5 @@ func deactivate() -> void:
 		visuals.hide()
 
 func _on_body_entered(body: Node2D) -> void:
-	behavior.resolve(body)
+	#behavior.resolve(body)
+	resolved.emit()

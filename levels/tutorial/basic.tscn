@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dp8e665t3yotr"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_pl2o3"]
+
+[node name="Basic" type="Node2D"]
+
+[node name="Level" parent="." instance=ExtResource("1_pl2o3")]
+level_name = &"Collectathon"

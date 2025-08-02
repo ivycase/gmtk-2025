@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://yjgchr2eobev" path="res://pickups/pellet_visual.gd" id="2_t5psk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_satuh"]
-radius = 16.0
+radius = 20.0
 
 [node name="PelletPickup" type="Area2D"]
 script = ExtResource("1_aukix")

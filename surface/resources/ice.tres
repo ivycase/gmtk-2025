@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_copep")
-traction_fast = 0.1
-traction_slow = 0.2
+traction_fast = 0.3
+traction_slow = 0.8
 friction = -20.0
 metadata/_custom_type_script = "uid://bjn7p2nl3eirk"

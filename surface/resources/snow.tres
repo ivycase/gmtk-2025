@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_skgi4")
 traction_fast = 2.0
-traction_slow = 5.0
-friction = -150.0
+traction_slow = 7.5
+friction = -110.0
 metadata/_custom_type_script = "uid://bjn7p2nl3eirk"
