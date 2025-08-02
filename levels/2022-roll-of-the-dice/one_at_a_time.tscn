@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmgy6bkgwgntf"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_p327n"]
+[ext_resource type="Script" uid="uid://cwt2o5h0abuvb" path="res://pickups/pickup_spawn.gd" id="2_juh1r"]
+[ext_resource type="PackedScene" uid="uid://qfutotxh5wob" path="res://pickups/pellet_pickup.tscn" id="3_ppdej"]
+
+[node name="OneAtATime" type="Node2D"]
+
+[node name="Level" parent="." instance=ExtResource("1_p327n")]
+level_name = &"Scavenger Hunt"
+
+[node name="PelletManager" parent="Level" index="3"]
+do_randomizer = true
+bonus_pellets = 4
+
+[node name="PickupSpawn" parent="Level/PelletManager" index="0"]
+position = Vector2(-900, -465)
+
+[node name="PickupSpawn2" parent="Level/PelletManager" index="1"]
+position = Vector2(-447, -100)
+
+[node name="PickupSpawn6" parent="Level/PelletManager" index="2"]
+position = Vector2(-39, -491)
+
+[node name="PickupSpawn8" parent="Level/PelletManager" index="3"]
+position = Vector2(459, -4)
+
+[node name="PickupSpawn9" parent="Level/PelletManager" index="4"]
+position = Vector2(1, 292)
+
+[node name="PickupSpawn10" type="Marker2D" parent="Level/PelletManager" index="5"]
+position = Vector2(686, -450)
+script = ExtResource("2_juh1r")
+pickup = ExtResource("3_ppdej")
+
+[node name="PickupSpawn11" type="Marker2D" parent="Level/PelletManager" index="6"]
+position = Vector2(752, 383)
+script = ExtResource("2_juh1r")
+pickup = ExtResource("3_ppdej")
+
+[node name="PickupSpawn12" type="Marker2D" parent="Level/PelletManager" index="7"]
+script = ExtResource("2_juh1r")
+pickup = ExtResource("3_ppdej")
+
+[node name="PickupSpawn13" type="Marker2D" parent="Level/PelletManager" index="8"]
+position = Vector2(-889, 160)
+script = ExtResource("2_juh1r")
+pickup = ExtResource("3_ppdej")
+
+[editable path="Level"]

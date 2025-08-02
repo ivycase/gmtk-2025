@@ -16,6 +16,7 @@ grow_vertical = 2
 texture = ExtResource("2_arnma")
 
 [node name="Level" parent="." instance=ExtResource("1_nlr80")]
+level_name = &"New Genre..."
 
 [node name="Camera2D" parent="Level" index="0"]
 enabled = false

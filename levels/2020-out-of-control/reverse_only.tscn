@@ -10,4 +10,7 @@ level_name = &"Look Behind You!"
 [node name="Car" parent="Level" index="2"]
 accelerate_key = &""
 
+[node name="CollisionShape2D" parent="Level/Car" index="1"]
+position = Vector2(-9, 1.99914e-05)
+
 [editable path="Level"]

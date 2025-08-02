@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cxhce3gebsu52"]
+[gd_scene load_steps=12 format=3 uid="uid://cxhce3gebsu52"]
 
 [ext_resource type="Script" uid="uid://cw8wcdvnibc0f" path="res://levels/level_manager.gd" id="1_06ee0"]
 [ext_resource type="PackedScene" uid="uid://dp8e665t3yotr" path="res://levels/tutorial/basic.tscn" id="2_70sce"]
@@ -8,8 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://d0n8cx60eyf6x" path="res://levels/2022-roll-of-the-dice/random_stats.tscn" id="5_h8gg8"]
 [ext_resource type="PackedScene" uid="uid://dg3qymx4lo06a" path="res://levels/2023-roles-reversed/anti_pellets.tscn" id="6_i14i6"]
 [ext_resource type="PackedScene" uid="uid://b2ccsogl6qx4b" path="res://levels/2024-built-to-scale/big_car.tscn" id="7_5fy3c"]
+[ext_resource type="PackedScene" uid="uid://7q4107ok3a8" path="res://levels/2023-roles-reversed/horror_zoom.tscn" id="8_wbro4"]
 [ext_resource type="PackedScene" uid="uid://cpxu6scvlv1ib" path="res://levels/2024-built-to-scale/road_gap.tscn" id="9_lhrwy"]
+[ext_resource type="PackedScene" uid="uid://bmgy6bkgwgntf" path="res://levels/2022-roll-of-the-dice/one_at_a_time.tscn" id="11_bjrio"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_06ee0")
-level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("6_i14i6"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy")])
+level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy"), ExtResource("11_bjrio")])
