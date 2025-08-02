@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="3_5mwf5"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface_area.gd" id="3_63c5o"]
+[ext_resource type="Texture2D" uid="uid://hwjpvjpt5tjw" path="res://levels/Screenshot 2025-08-02 020930.png" id="3_406qh"]
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
 [ext_resource type="Resource" uid="uid://c2l53f44rk65h" path="res://surface/resources/asphalt.tres" id="5_n8wy4"]
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="6_dx6c5"]
@@ -14,13 +15,11 @@
 [ext_resource type="Script" uid="uid://b081wd2jnf51c" path="res://zone/zone.gd" id="11_5mwf5"]
 [ext_resource type="Script" uid="uid://0awg1rgda5sj" path="res://ui/title_label.gd" id="13_upde5"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_4y4yw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
+size = Vector2(33, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
 size = Vector2(166, 47)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
-size = Vector2(159.643, 629.642)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jldy4"]
 radius = 150.0
@@ -72,10 +71,22 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_satuh")
 
+[node name="Background2" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -874.5
+offset_top = -426.5
+offset_right = 874.5
+offset_bottom = 426.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_406qh")
+
 [node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer")]
 position = Vector2(-445, 69)
 rotation = -1.57079
-collision_mask = 0
+collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_wevqg")
 stats = ExtResource("3_5mwf5")
@@ -88,8 +99,8 @@ scale = Vector2(0.25, 0.382)
 texture = ExtResource("2_ew5uy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Car"]
-position = Vector2(11, -2.44339e-05)
-shape = SubResource("CircleShape2D_4y4yw")
+position = Vector2(4.50001, -3.05176e-05)
+shape = SubResource("RectangleShape2D_upde5")
 
 [node name="DriftBoostTimer" type="Timer" parent="Car"]
 wait_time = 0.5
@@ -167,11 +178,6 @@ position = Vector2(-950, -509)
 rotation = 0.523598
 polygon = PackedVector2Array(-178.614, 166.631, 27.2775, 81.2461, -77.2654, -25.8276)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/PolyZones"]
-position = Vector2(-125, -612)
-rotation = 2.01
-shape = SubResource("RectangleShape2D_upde5")
-
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(-657.5, -378)
 rotation = 2.01
@@ -208,6 +214,10 @@ shape = SubResource("CircleShape2D_jldy4")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="SubZones/CircleZones"]
 position = Vector2(-151.573, -515.471)
+shape = SubResource("CircleShape2D_qeex7")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-1601.71, -723.601)
 shape = SubResource("CircleShape2D_qeex7")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="SubZones/CircleZones"]
@@ -262,7 +272,7 @@ polygon = PackedVector2Array(556.5, 421.5, 562.6, 421.5, 676.6, 370.5, 680.3, 37
 [node name="TitleLabel" type="RichTextLabel" parent="." node_paths=PackedStringArray("level")]
 offset_left = -755.0
 offset_top = 438.0
-offset_right = 66.0
+offset_right = 903.0
 offset_bottom = 533.0
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true

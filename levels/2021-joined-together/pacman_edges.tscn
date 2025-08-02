@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://pvnhd7qikk2q"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_ggtjv"]
+[ext_resource type="Script" uid="uid://big8xlld204uk" path="res://zone/resources/teleport_behavior.gd" id="2_fdwn8"]
+
+[sub_resource type="Resource" id="Resource_fdwn8"]
+script = ExtResource("2_fdwn8")
+metadata/_custom_type_script = "uid://big8xlld204uk"
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_fdwn8"]
+a = Vector2(0, -700)
+b = Vector2(0, 700)
+
+[node name="PacmanEdges" type="Node2D"]
+
+[node name="Level" parent="." node_paths=PackedStringArray("lose_objects") instance=ExtResource("1_ggtjv")]
+level_name = &"Two Halves, Still Whole"
+lose_objects = [NodePath("SubZones/PolyZones"), NodePath("SubZones/CircleZones")]
+
+[node name="WallZones" parent="Level/SubZones" index="2"]
+behavior = SubResource("Resource_fdwn8")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Level/SubZones/WallZones" index="0"]
+position = Vector2(0, -1)
+shape = SubResource("SegmentShape2D_fdwn8")
+
+[editable path="Level"]
