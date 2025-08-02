@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=29 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
@@ -21,9 +21,6 @@ size = Vector2(166, 47)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
 size = Vector2(159.643, 629.642)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_hd0gu"]
-radius = 100.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jldy4"]
 radius = 150.0
@@ -170,10 +167,10 @@ is_activated = true
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(78, -341)
-polygon = PackedVector2Array(-92, 74, -33, 125, -49, -28)
+polygon = PackedVector2Array(-127, 12, -69, 112, -49, -28)
 
 [node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
-position = Vector2(-414, 378)
+position = Vector2(-384, 382)
 polygon = PackedVector2Array(-224, 58, -61, 132, -180, 136)
 
 [node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
@@ -215,12 +212,8 @@ rotation = 2.01
 script = ExtResource("11_5mwf5")
 is_activated = true
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-179.29, -369.866)
-shape = SubResource("CircleShape2D_hd0gu")
-
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-8.16641, -379.55)
+position = Vector2(-18.3716, -401.272)
 shape = SubResource("CircleShape2D_jldy4")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="SubZones/CircleZones"]
@@ -228,7 +221,7 @@ position = Vector2(-596.573, -1114.61)
 shape = SubResource("CircleShape2D_e78uj")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-141.368, -493.749)
+position = Vector2(-151.573, -515.471)
 shape = SubResource("CircleShape2D_qeex7")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="SubZones/CircleZones"]

@@ -12,7 +12,7 @@ size = Vector2(185.702, 54.1256)
 [node name="Level" parent="." instance=ExtResource("1_rmavi")]
 level_name = &"Limousine"
 
-[node name="Car" parent="Level" index="3"]
+[node name="Car" parent="Level" index="2"]
 stats = ExtResource("2_xsigp")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Level/Car" index="1"]

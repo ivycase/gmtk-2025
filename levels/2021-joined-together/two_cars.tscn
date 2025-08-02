@@ -22,8 +22,6 @@ script = ExtResource("2_ck235")
 stats = ExtResource("3_41h58")
 drift_boost_timer = NodePath("DriftBoostTimer")
 current_surface = ExtResource("4_ojrar")
-turn_left = &"steer_right"
-turn_right = &"steer_left"
 
 [node name="Sprite2D" type="Sprite2D" parent="Level/Car2"]
 rotation = 1.5708
