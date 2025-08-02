@@ -17,3 +17,4 @@ func _on_body_entered(body: Node2D) -> void:
 	var next_stat: CarStats = stat_pool.pop_back()
 	stat_pool.push_back(body.stats)
 	body.stats = next_stat
+	body.resize()

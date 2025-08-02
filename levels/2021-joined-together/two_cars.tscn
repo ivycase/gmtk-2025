@@ -1,46 +1,18 @@
-[gd_scene load_steps=7 format=3 uid="uid://cf1q6r5uifm42"]
+[gd_scene load_steps=3 format=3 uid="uid://cf1q6r5uifm42"]
 
 [ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_toc1d"]
-[ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="2_ck235"]
-[ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="3_41h58"]
-[ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="4_ojrar"]
-[ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="5_7nuw5"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
-size = Vector2(42.5, 32)
+[ext_resource type="PackedScene" uid="uid://c8q7udip015kh" path="res://car/car.tscn" id="2_e4c1q"]
 
 [node name="TwoCars" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_toc1d")]
 level_name = &"Eight Wheel Drive"
 
-[node name="CollisionShape2D" parent="Level/Car" index="1"]
-position = Vector2(4.50001, -3.05176e-05)
-
-[node name="Car2" type="CharacterBody2D" parent="Level" node_paths=PackedStringArray("drift_boost_timer")]
-position = Vector2(971, 0)
-rotation = 3.14159
-collision_mask = 2
-motion_mode = 1
-script = ExtResource("2_ck235")
-stats = ExtResource("3_41h58")
-drift_boost_timer = NodePath("DriftBoostTimer")
-current_surface = ExtResource("4_ojrar")
-
-[node name="Sprite2D" type="Sprite2D" parent="Level/Car2"]
-rotation = 1.5708
-scale = Vector2(0.318595, 0.505356)
-texture = ExtResource("5_7nuw5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Car2"]
-position = Vector2(4.50001, -3.05176e-05)
-shape = SubResource("RectangleShape2D_upde5")
-
-[node name="DriftBoostTimer" type="Timer" parent="Level/Car2"]
-wait_time = 0.5
-one_shot = true
-
 [node name="CollisionShape2D10" parent="Level/SubZones/CircleZones" index="2"]
 position = Vector2(-1601.71, -723.601)
+
+[node name="Car2" parent="Level" instance=ExtResource("2_e4c1q")]
+position = Vector2(971, 0)
+rotation = 3.14159
 
 [editable path="Level"]

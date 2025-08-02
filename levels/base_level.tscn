@@ -1,11 +1,9 @@
-[gd_scene load_steps=26 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=23 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
-[ext_resource type="Texture2D" uid="uid://uga76l4nu500" path="res://levels/LoopTrack.png" id="1_satuh"]
-[ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_wevqg"]
-[ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="2_ew5uy"]
-[ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="3_5mwf5"]
+[ext_resource type="Texture2D" uid="uid://fap4le7yfe6w" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface_area.gd" id="3_63c5o"]
+[ext_resource type="PackedScene" uid="uid://c8q7udip015kh" path="res://car/car.tscn" id="3_dx6c5"]
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
 [ext_resource type="Resource" uid="uid://c2l53f44rk65h" path="res://surface/resources/asphalt.tres" id="5_n8wy4"]
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="6_dx6c5"]
@@ -13,9 +11,6 @@
 [ext_resource type="Script" uid="uid://cwt2o5h0abuvb" path="res://pickups/pickup_spawn.gd" id="10_upde5"]
 [ext_resource type="Script" uid="uid://b081wd2jnf51c" path="res://zone/zone.gd" id="11_5mwf5"]
 [ext_resource type="Script" uid="uid://0awg1rgda5sj" path="res://ui/title_label.gd" id="13_upde5"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
-size = Vector2(42.5, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
 size = Vector2(166, 47)
@@ -71,27 +66,9 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_satuh")
 
-[node name="Car" type="CharacterBody2D" parent="." node_paths=PackedStringArray("drift_boost_timer")]
+[node name="Car" parent="." instance=ExtResource("3_dx6c5")]
 position = Vector2(-971, 0)
-collision_mask = 2
-motion_mode = 1
-script = ExtResource("1_wevqg")
-stats = ExtResource("3_5mwf5")
-drift_boost_timer = NodePath("DriftBoostTimer")
-current_surface = ExtResource("6_dx6c5")
-
-[node name="Sprite2D" type="Sprite2D" parent="Car"]
-rotation = 1.5708
-scale = Vector2(0.318595, 0.505356)
-texture = ExtResource("2_ew5uy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Car"]
-position = Vector2(5.25001, -6.10352e-05)
-shape = SubResource("RectangleShape2D_upde5")
-
-[node name="DriftBoostTimer" type="Timer" parent="Car"]
-wait_time = 0.5
-one_shot = true
+rotation = 0.0
 
 [node name="PelletManager" type="Node2D" parent="."]
 modulate = Color(1, 1, 0, 1)

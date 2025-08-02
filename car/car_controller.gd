@@ -15,6 +15,13 @@ extends CharacterBody2D
 @export var reverse_key: StringName = "reverse"
 @export var brake_key: StringName = "brake"
 
+@export_group("Visuals")
+@export var front_axle: CanvasItem
+@export var rear_axle: CanvasItem
+@export var chassis: CanvasItem
+@export var front_window: CanvasItem
+@export var rear_window: CanvasItem
+
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
 var do_drift_boost: bool
@@ -22,6 +29,7 @@ var active_boost_amount: float = 1.0
 
 func _ready() -> void:
 	drift_boost_timer.timeout.connect(set_deferred.bind("do_drift_boost", true))
+	resize()
 
 func _physics_process(delta: float) -> void:
 	acceleration = Vector2.ZERO
@@ -30,12 +38,28 @@ func _physics_process(delta: float) -> void:
 		current_surface = stats.surface_override
 	
 	get_input()
+	
+	front_axle.rotation = steer_direction
+	
 	apply_friction(delta)
 	calculate_steering(delta)
 	
 	velocity += acceleration * delta
 	
 	move_and_slide()
+	
+func resize() -> void:
+	rear_axle.global_position = global_position - transform.x * stats.wheel_base / 2.0
+	rear_window.global_position = rear_axle.global_position
+	
+	front_axle.global_position = global_position + transform.x * stats.wheel_base / 2.0
+	front_window.global_position = front_axle.global_position
+	
+	chassis.scale.x = stats.wheel_base / 30.0
+	chassis.scale.y = lerpf(1.2, 1.0, 30 / stats.wheel_base) 
+	$CollisionShape2D.scale = chassis.scale
+	rear_axle.scale.y = chassis.scale.y
+	front_axle.scale.y = chassis.scale.y
 	
 func apply_friction(delta: float) -> void:
 	if acceleration == Vector2.ZERO and velocity.length() < 50:
@@ -69,7 +93,7 @@ func get_input() -> void:
 func calculate_steering(delta: float) -> void:
 	var rear_wheel: Vector2 = position - transform.x * stats.wheel_base / 2.0
 	var front_wheel: Vector2 = position + transform.x * stats.wheel_base / 2.0
-	
+
 	rear_wheel += velocity * delta
 	front_wheel += velocity.rotated(steer_direction) * delta
 	

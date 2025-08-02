@@ -14,19 +14,13 @@ pickup = ExtResource("2_u3c61")
 [node name="PickupSpawn2" parent="Level/PelletManager" index="1"]
 pickup = ExtResource("2_u3c61")
 
-[node name="PickupSpawn4" parent="Level/PelletManager" index="2"]
+[node name="PickupSpawn6" parent="Level/PelletManager" index="2"]
 pickup = ExtResource("2_u3c61")
 
-[node name="PickupSpawn5" parent="Level/PelletManager" index="3"]
+[node name="PickupSpawn8" parent="Level/PelletManager" index="3"]
 pickup = ExtResource("2_u3c61")
 
-[node name="PickupSpawn6" parent="Level/PelletManager" index="4"]
-pickup = ExtResource("2_u3c61")
-
-[node name="PickupSpawn8" parent="Level/PelletManager" index="5"]
-pickup = ExtResource("2_u3c61")
-
-[node name="PickupSpawn9" parent="Level/PelletManager" index="6"]
+[node name="PickupSpawn9" parent="Level/PelletManager" index="4"]
 pickup = ExtResource("2_u3c61")
 
 [editable path="Level"]
