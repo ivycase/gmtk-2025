@@ -10,4 +10,4 @@
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_06ee0")
-level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("6_i14i6"), ExtResource("3_h8gg8"), ExtResource("4_i14i6"), ExtResource("7_5fy3c"), ExtResource("5_h8gg8")])
+level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("6_i14i6"), ExtResource("7_5fy3c")])
