@@ -24,6 +24,7 @@ extends CharacterBody2D
 @export var tire_track_1: Trail
 @export var tire_track_2: Trail
 @export var track_trail_scene: PackedScene
+@export var dust_particles: CPUParticles2D
 
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
@@ -55,10 +56,12 @@ func _physics_process(delta: float) -> void:
 	
 func draw_trail() -> void:
 	if brake_key and Input.is_action_pressed(brake_key):
+		dust_particles.emitting = true
 		tire_track_1.tracking = true
 		tire_track_2.tracking = true
 		
 	if brake_key and Input.is_action_just_released(brake_key):
+		dust_particles.emitting = false
 		tire_track_1.tracking = false
 		tire_track_2.tracking = false
 		
@@ -139,9 +142,10 @@ func calculate_steering(delta: float) -> void:
 	elif velocity.length() >= current_surface.slip_speed:
 		#modulate = Color.ORANGE
 		traction = lerpf(traction, current_surface.traction_fast, 0.5)
+		dust_particles.emitting = true
 		
-	#else:
-		#modulate = Color.YELLOW
+	else:
+		dust_particles.emitting = false
 		
 	var drift: float = new_heading.dot(velocity.normalized())
 	if drift > 0:

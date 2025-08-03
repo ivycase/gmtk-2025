@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c8q7udip015kh"]
+[gd_scene load_steps=11 format=3 uid="uid://c8q7udip015kh"]
 
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_jpe8o"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="2_h3fet"]
@@ -11,7 +11,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
 size = Vector2(48, 28)
 
-[node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window", "tire_track_1", "tire_track_2")]
+[sub_resource type="Gradient" id="Gradient_xhmyn"]
+offsets = PackedFloat32Array(0.146953, 0.179211)
+colors = PackedColorArray(0, 0, 0, 0.392157, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vl2bd"]
+gradient = SubResource("Gradient_xhmyn")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.8)
+
+[node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window", "tire_track_1", "tire_track_2", "dust_particles")]
 z_index = 5
 rotation = -1.5708
 scale = Vector2(1.25, 1.25)
@@ -29,6 +39,7 @@ rear_window = NodePath("Visuals/Detail2")
 tire_track_1 = NodePath("TrailPos/TireTrack")
 tire_track_2 = NodePath("TrailPos2/TireTrack")
 track_trail_scene = ExtResource("7_xhmyn")
+dust_particles = NodePath("DustParticles")
 
 [node name="Visuals" type="Node2D" parent="."]
 
@@ -143,3 +154,18 @@ position = Vector2(-20.7999, -19.2001)
 position = Vector2(-20.8001, 19.9999)
 
 [node name="TireTrack" parent="TrailPos2" instance=ExtResource("7_xhmyn")]
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-28, -0.00010136)
+amount = 4
+texture = SubResource("GradientTexture2D_vl2bd")
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(5, 20)
+direction = Vector2(-1, 0)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+damping_min = 50.0
+damping_max = 50.0
