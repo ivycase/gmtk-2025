@@ -21,6 +21,9 @@ extends CharacterBody2D
 @export var chassis: CanvasItem
 @export var front_window: CanvasItem
 @export var rear_window: CanvasItem
+@export var tire_track_1: Trail
+@export var tire_track_2: Trail
+@export var track_trail_scene: PackedScene
 
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
@@ -32,6 +35,8 @@ func _ready() -> void:
 	resize()
 
 func _physics_process(delta: float) -> void:
+	draw_trail()
+	
 	acceleration = Vector2.ZERO
 	
 	if stats.surface_override:
@@ -47,6 +52,27 @@ func _physics_process(delta: float) -> void:
 	velocity += acceleration * delta
 	
 	move_and_slide()
+	
+func draw_trail() -> void:
+	if brake_key and Input.is_action_pressed(brake_key):
+		tire_track_1.tracking = true
+		tire_track_2.tracking = true
+		
+	if brake_key and Input.is_action_just_released(brake_key):
+		tire_track_1.tracking = false
+		tire_track_2.tracking = false
+		
+		var old_parent_1: Node2D = tire_track_1.get_parent()
+		var old_parent_2: Node2D = tire_track_2.get_parent()
+		
+		tire_track_1.reparent.call_deferred(get_parent())
+		tire_track_2.reparent.call_deferred(get_parent())
+		
+		tire_track_1 = track_trail_scene.instantiate()
+		tire_track_2 = track_trail_scene.instantiate()
+		
+		old_parent_1.add_child.call_deferred(tire_track_1)
+		old_parent_2.add_child.call_deferred(tire_track_2)
 	
 func resize() -> void:
 	rear_axle.global_position = global_position - transform.x * stats.wheel_base / 2.0

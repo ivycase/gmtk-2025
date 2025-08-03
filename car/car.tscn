@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c8q7udip015kh"]
+[gd_scene load_steps=9 format=3 uid="uid://c8q7udip015kh"]
 
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_jpe8o"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="2_h3fet"]
@@ -6,11 +6,13 @@
 [ext_resource type="Material" uid="uid://cve80og6qc05h" path="res://car/outline_wobble.tres" id="4_h3fet"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="4_xhmyn"]
 [ext_resource type="Texture2D" uid="uid://b1iyi71mus74m" path="res://car/outline_texture.tres" id="5_bkrhx"]
+[ext_resource type="PackedScene" uid="uid://d323ei8vt0mr" path="res://effects/tire_tracks/tire_track.tscn" id="7_xhmyn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
 size = Vector2(48, 28)
 
-[node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window")]
+[node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window", "tire_track_1", "tire_track_2")]
+z_index = 5
 rotation = -1.5708
 scale = Vector2(1.25, 1.25)
 collision_mask = 2
@@ -24,6 +26,9 @@ rear_axle = NodePath("Visuals/RearAxle")
 chassis = NodePath("Visuals/Chassis")
 front_window = NodePath("Visuals/Detail1")
 rear_window = NodePath("Visuals/Detail2")
+tire_track_1 = NodePath("TrailPos/TireTrack")
+tire_track_2 = NodePath("TrailPos2/TireTrack")
+track_trail_scene = ExtResource("7_xhmyn")
 
 [node name="Visuals" type="Node2D" parent="."]
 
@@ -128,3 +133,13 @@ shape = SubResource("RectangleShape2D_upde5")
 [node name="DriftBoostTimer" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true
+
+[node name="TrailPos" type="Marker2D" parent="."]
+position = Vector2(-20.7999, -19.2001)
+
+[node name="TireTrack" parent="TrailPos" instance=ExtResource("7_xhmyn")]
+
+[node name="TrailPos2" type="Marker2D" parent="."]
+position = Vector2(-20.8001, 19.9999)
+
+[node name="TireTrack" parent="TrailPos2" instance=ExtResource("7_xhmyn")]
