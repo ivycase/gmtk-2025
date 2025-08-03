@@ -60,7 +60,7 @@ exit_color = Color(0.764706, 0.870588, 0.921569, 1)
 
 [node name="PelletManager" parent="Level" index="3"]
 do_randomizer = true
-bonus_pellets = 4
+bonus_pellets = 5
 
 [node name="PickupSpawn" parent="Level/PelletManager" index="0"]
 position = Vector2(-716, -407)

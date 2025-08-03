@@ -1,8 +1,147 @@
-[gd_scene load_steps=2 format=3 uid="uid://dp8e665t3yotr"]
+[gd_scene load_steps=9 format=3 uid="uid://dp8e665t3yotr"]
 
 [ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_pl2o3"]
+[ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="2_unc6r"]
+[ext_resource type="FontFile" uid="uid://bo5gbom2n0qix" path="res://ui/fonts/AzeretMono-Light.ttf" id="3_up0gd"]
+[ext_resource type="FontFile" uid="uid://cfkjmmh45ecbo" path="res://ui/fonts/AzeretMono-SemiBold.ttf" id="4_1oxwy"]
+
+[sub_resource type="Gradient" id="Gradient_406qh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.0647773, 0.251012, 0.421053, 0.582996, 0.805668)
+colors = PackedColorArray(0.544725, 0.544725, 0.544725, 1, 1, 1, 1, 1, 0.652441, 0.652441, 0.652441, 1, 0.82622, 0.82622, 0.82622, 1, 0.412152, 0.412152, 0.412152, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jldy4"]
+noise_type = 0
+frequency = 0.0185
+offset = Vector3(-664.97, 363.63, 0)
+fractal_type = 3
+fractal_octaves = 1
+fractal_lacunarity = 12.86
+fractal_gain = 3.575
+fractal_weighted_strength = 1.0
+fractal_ping_pong_strength = 0.09
+cellular_distance_function = 2
+domain_warp_type = 2
+domain_warp_amplitude = -4.055
+domain_warp_frequency = 24.085
+domain_warp_fractal_octaves = 1
+domain_warp_fractal_lacunarity = 2.925
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qeex7"]
+width = 7827
+height = 1
+color_ramp = SubResource("Gradient_406qh")
+noise = SubResource("FastNoiseLite_jldy4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_up0gd"]
+resource_local_to_scene = true
+shader = ExtResource("2_unc6r")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
+shader_parameter/shaking = true
+shader_parameter/amplitude = 24.34
+shader_parameter/noise_scale = 50.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/frames = 3
+shader_parameter/do_override = true
+shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 
 [node name="Basic" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_pl2o3")]
 level_name = &"Charging The Time Vortex"
+
+[node name="PolyZones" parent="Level/SubZones" index="0"]
+material = SubResource("ShaderMaterial_up0gd")
+
+[node name="ColorRect" type="ColorRect" parent="Level"]
+offset_left = -567.0
+offset_top = -38.0
+offset_right = -495.0
+offset_bottom = 34.0
+color = Color(0, 0, 0, 0.196078)
+
+[node name="ColorRect2" type="ColorRect" parent="Level"]
+offset_left = -484.0
+offset_top = -38.0
+offset_right = -412.0
+offset_bottom = 34.0
+color = Color(0, 0, 0, 0.196078)
+
+[node name="ColorRect3" type="ColorRect" parent="Level"]
+offset_left = -399.0
+offset_top = -38.0
+offset_right = -327.0
+offset_bottom = 34.0
+color = Color(0, 0, 0, 0.196078)
+
+[node name="ColorRect4" type="ColorRect" parent="Level"]
+offset_left = -484.0
+offset_top = -115.0
+offset_right = -412.0
+offset_bottom = -43.0
+color = Color(0, 0, 0, 0.196078)
+
+[node name="ColorRect5" type="ColorRect" parent="Level"]
+offset_left = 397.0
+offset_top = -45.0
+offset_right = 619.0
+offset_bottom = 31.0
+color = Color(0, 0, 0, 0.196078)
+
+[node name="ControlsLabel" type="RichTextLabel" parent="Level"]
+offset_left = -817.0
+offset_top = -206.0
+offset_right = -81.0
+offset_bottom = 135.0
+theme_override_fonts/normal_font = ExtResource("3_up0gd")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "W
+A S D"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsLabel3" type="RichTextLabel" parent="Level"]
+offset_left = 143.0
+offset_top = -177.0
+offset_right = 879.0
+offset_bottom = 164.0
+theme_override_fonts/normal_font = ExtResource("3_up0gd")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "SPACE"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsLabel2" type="RichTextLabel" parent="Level"]
+offset_left = -818.0
+offset_top = -116.0
+offset_right = -82.0
+offset_bottom = 225.0
+theme_override_fonts/normal_font = ExtResource("4_1oxwy")
+bbcode_enabled = true
+text = "(or arrow keys)"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsLabel4" type="RichTextLabel" parent="Level"]
+offset_left = 135.0
+offset_top = -123.0
+offset_right = 871.0
+offset_bottom = 218.0
+theme_override_fonts/normal_font = ExtResource("4_1oxwy")
+bbcode_enabled = true
+text = "to drift!!"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="Level"]

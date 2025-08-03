@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dmvsu7rx3f1d"]
+[gd_scene load_steps=9 format=3 uid="uid://dmvsu7rx3f1d"]
 
 [ext_resource type="Script" uid="uid://bdhl5us6fbytd" path="res://pickups/random_stats/random_stats_pickup.gd" id="1_7twil"]
 [ext_resource type="Script" uid="uid://32wrepn1jeoe" path="res://car/resources/car_stats.gd" id="2_infus"]
@@ -9,10 +9,10 @@
 script = ExtResource("2_infus")
 wheel_base = 20.0
 steering_angle = 30.0
-engine_power = 100.0
-drift_boost_factor = 1.25
-light_color = Color(0.886275, 0.717647, 0.745098, 1)
-dark_color = Color(0.756863, 0.611765, 0.686275, 1)
+engine_power = 150.0
+drift_boost_factor = 5.0
+light_color = Color(0.784314, 0.862745, 0.745098, 1)
+dark_color = Color(0.529412, 0.686275, 0.733333, 1)
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
 
 [sub_resource type="Resource" id="Resource_y16j6"]
@@ -21,18 +21,8 @@ wheel_base = 15.0
 steering_angle = 5.0
 engine_power = 400.0
 drift_boost_factor = 1.25
-light_color = Color(0.886275, 0.717647, 0.745098, 1)
-dark_color = Color(0.756863, 0.611765, 0.686275, 1)
-metadata/_custom_type_script = "uid://32wrepn1jeoe"
-
-[sub_resource type="Resource" id="Resource_infus"]
-script = ExtResource("2_infus")
-wheel_base = 35.0
-steering_angle = 15.0
-engine_power = 1.0
-drift_boost_factor = 1000.0
-light_color = Color(0.886275, 0.717647, 0.745098, 1)
-dark_color = Color(0.756863, 0.611765, 0.686275, 1)
+light_color = Color(0.709804, 0.647059, 0.827451, 1)
+dark_color = Color(0.882353, 0.713726, 0.858824, 1)
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
 
 [sub_resource type="Resource" id="Resource_px2l0"]
@@ -42,8 +32,8 @@ steering_angle = 10.0
 engine_power = 100.0
 drift_boost_factor = 1.25
 surface_override = ExtResource("3_infus")
-light_color = Color(0.886275, 0.717647, 0.745098, 1)
-dark_color = Color(0.756863, 0.611765, 0.686275, 1)
+light_color = Color(0.678431, 0.639216, 0.72549, 1)
+dark_color = Color(0.490196, 0.45098, 0.564706, 1)
 metadata/_custom_type_script = "uid://32wrepn1jeoe"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_satuh"]
@@ -51,13 +41,49 @@ radius = 16.0
 
 [node name="RandomizerPickup" type="Area2D"]
 script = ExtResource("1_7twil")
-stat_pool = Array[ExtResource("2_infus")]([SubResource("Resource_uquhc"), SubResource("Resource_y16j6"), SubResource("Resource_infus"), SubResource("Resource_px2l0")])
+stat_pool = Array[ExtResource("2_infus")]([SubResource("Resource_uquhc"), SubResource("Resource_y16j6"), SubResource("Resource_px2l0")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_satuh")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("2_y16j6")
-radius = 12.0
+radius = 15.0
+
+[node name="Visual2" type="Node2D" parent="Visual"]
+position = Vector2(-8, -9)
+script = ExtResource("2_y16j6")
+color = Color(0.490196, 0.45098, 0.564706, 1)
+radius = 2.0
+
+[node name="Visual3" type="Node2D" parent="Visual"]
+position = Vector2(8, -9)
+script = ExtResource("2_y16j6")
+color = Color(0.490196, 0.45098, 0.564706, 1)
+radius = 2.0
+
+[node name="Visual4" type="Node2D" parent="Visual"]
+position = Vector2(-8, -1)
+script = ExtResource("2_y16j6")
+color = Color(0.490196, 0.45098, 0.564706, 1)
+radius = 2.0
+
+[node name="Visual5" type="Node2D" parent="Visual"]
+position = Vector2(8, -1)
+script = ExtResource("2_y16j6")
+color = Color(0.490196, 0.45098, 0.564706, 1)
+radius = 2.0
+
+[node name="Visual6" type="Node2D" parent="Visual"]
+position = Vector2(-8, 8)
+script = ExtResource("2_y16j6")
+color = Color(0.490196, 0.45098, 0.564706, 1)
+radius = 2.0
+
+[node name="Visual7" type="Node2D" parent="Visual"]
+position = Vector2(8, 8)
+script = ExtResource("2_y16j6")
+color = Color(0.490196, 0.45098, 0.564706, 1)
+radius = 2.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
