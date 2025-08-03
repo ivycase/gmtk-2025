@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 	
 func _update_text(level: Level) -> void:
 	title_label.text = "[shake rate=2.0]%s" % level.level_name.to_lower()
-	lap_label.text = "lap %s / ∞" % (level_manager.current_level_index + 1)
+	lap_label.text = "lap %s / 1" % (level_manager.current_level_index + 1)
 	year_label.text = "%s" % level_manager.year_group
 	theme_label.text = "theme: %s" % level_manager.themes[level_manager.year_group].to_lower()
 	
