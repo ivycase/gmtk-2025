@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=30 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://cow214dku2yx8" path="res://levels/LoopTrack.png" id="1_satuh"]
@@ -83,6 +83,17 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qeex7"]
 normal = Vector2(-1, 0)
 
+[sub_resource type="Gradient" id="Gradient_qeex7"]
+offsets = PackedFloat32Array(0.078853, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hd0gu"]
+gradient = SubResource("Gradient_qeex7")
+width = 32
+height = 32
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
 [node name="Level" type="Node2D" node_paths=PackedStringArray("win_object", "lose_objects", "street", "ground", "poly_group", "circle_group", "pickup_group", "exit")]
 script = ExtResource("1_406qh")
 win_object = NodePath("WinZone")
@@ -130,10 +141,6 @@ offset_bottom = 426.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_satuh")
-
-[node name="Car" parent="." instance=ExtResource("3_dx6c5")]
-position = Vector2(-971, 0)
-rotation = 0.0
 
 [node name="PelletManager" type="Node2D" parent="."]
 modulate = Color(1, 0.898039, 0.729412, 1)
@@ -358,6 +365,23 @@ metadata/_custom_type_script = "uid://c7wk8rkp5gi73"
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Surfaces/StreetSurface"]
 visible = false
 polygon = PackedVector2Array(556.5, 421.5, 562.6, 421.5, 676.6, 370.5, 680.3, 370.5, 780.3, 281.5, 783.3, 281.5, 851.3, 163.5, 854.7, 163.5, 874.5, 65.9, 874.5, -64.3, 868.5, -114.5, 868.5, -120.8, 806.5, -247.9, 806.5, -251.6, 708.5, -349.7, 708.5, -352.7, 587.5, -412.8, 587.5, -415.8, 530, -426, 478, -204, 554, -173, 613, -127, 638, -58, 657, 17, 628, 94, 579, 162, 482, 205, 403, 203, 318, 168, 263, 108, 240, 28, 247, -58, 283, -125, 334, -177, 401, -203, 474, -206, 521, -430, 393, -428, 280.3, -402.5, 275.6, -402.5, 173.6, -338.5, 170.4, -338.5, 0, -169.2, -149.5, -318.7, -149.5, -320.7, -231.5, -378.8, -231.5, -381.4, -342, -412, -341.5, -425.7, -416, -212, -329, -173, -256, -84, -240, 6, -255, 81, -299, 150, -359, 195, -415, 208, -487, 207, -554, 190, -615, 132, -647, 57, -650, -31, -627, -106, -572, -172, -506, -202, -425, -214, -353, -413, -501, -424, -615.5, -402.5, -620.5, -402.5, -738.4, -324.5, -742.4, -324.5, -829.4, -210.5, -832.9, -210.5, -874.5, -75.6, -874.5, 95.5, -818.5, 228.5, -818.5, 232.4, -720.5, 339.4, -720.5, 342.6, -584.5, 412.6, -584.5, 415.8, -526.4, 426.5, -383, 426.5, -273.2, 398.5, -268.5, 398.5, -167.4, 332.5, -164.4, 332.5, 0, 168.1, 158.5, 325.6, 158.5, 328, 263.5, 394, 263.5, 397.4, 385.2, 426.5, 507.8, 426.5)
+
+[node name="Gradient" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.431373)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1386.0
+offset_top = -676.0
+offset_right = 1386.0
+offset_bottom = 676.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_hd0gu")
+
+[node name="Car" parent="." instance=ExtResource("3_dx6c5")]
+position = Vector2(-971, 0)
+rotation = 0.0
 
 [node name="TitleLabel" type="RichTextLabel" parent="." node_paths=PackedStringArray("level")]
 offset_left = -755.0
