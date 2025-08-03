@@ -15,10 +15,6 @@ run/main_scene="uid://cxhce3gebsu52"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
-[autoload]
-
-ez_sound="*res://addons/ez_sound/ez_sound.tscn"
-
 [debug]
 
 gdscript/warnings/untyped_declaration=2
@@ -33,17 +29,6 @@ window/stretch/mode="viewport"
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/ez_sound/plugin.cfg")
-
-[ez_sound]
-
-ez_sound_path="res://sound/"
-ez_sound_randomize_pitch=true
-ez_sound_rand_pitch_min=0.9
-ez_sound_rand_pitch_max=1.05
 
 [input]
 
