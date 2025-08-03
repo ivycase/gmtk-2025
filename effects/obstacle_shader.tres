@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="1_xwdqb"]
 
-[sub_resource type="Gradient" id="Gradient_406qh"]
+[sub_resource type="Gradient" id="Gradient_3dr8p"]
 offsets = PackedFloat32Array(0.339056, 1)
 colors = PackedColorArray(0.490196, 0.45098, 0.564706, 1, 0.545098, 0.560784, 0.690196, 1)
 
@@ -13,7 +13,7 @@ domain_warp_type = 2
 domain_warp_amplitude = 14.645
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jldy4"]
-color_ramp = SubResource("Gradient_406qh")
+color_ramp = SubResource("Gradient_3dr8p")
 noise = SubResource("FastNoiseLite_406qh")
 
 [resource]
@@ -22,7 +22,7 @@ shader = ExtResource("1_xwdqb")
 shader_parameter/shaking = true
 shader_parameter/amplitude = 10.0
 shader_parameter/noise_scale = 2.0
-shader_parameter/noise_speed = 5.0
-shader_parameter/frames = 5
+shader_parameter/noise_speed = 3.0
+shader_parameter/frames = 2
 shader_parameter/do_override = true
 shader_parameter/override_texture = SubResource("NoiseTexture2D_jldy4")

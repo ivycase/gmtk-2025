@@ -51,8 +51,8 @@ shader = ExtResource("10_jldy4")
 shader_parameter/shaking = true
 shader_parameter/amplitude = 24.34
 shader_parameter/noise_scale = 50.0
-shader_parameter/noise_speed = 10.0
-shader_parameter/frames = 10
+shader_parameter/noise_speed = 2.0
+shader_parameter/frames = 2
 shader_parameter/do_override = true
 shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 

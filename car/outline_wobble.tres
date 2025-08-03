@@ -5,7 +5,8 @@
 [resource]
 shader = ExtResource("1_buthb")
 shader_parameter/shaking = true
-shader_parameter/amplitude = 10.0
+shader_parameter/amplitude = 15.0
 shader_parameter/noise_scale = 2.0
-shader_parameter/noise_speed = 5.0
+shader_parameter/noise_speed = 10.0
 shader_parameter/frames = 5
+shader_parameter/do_override = false

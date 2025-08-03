@@ -10,3 +10,7 @@ func _ready() -> void:
 	new_polygon.polygon = poly
 	new_polygon.material = get_parent().material
 	get_parent().add_child.call_deferred(new_polygon)
+	
+	var new_outline: Line2D = load("res://effects/outline.tscn").instantiate()
+	new_outline.points = poly
+	get_parent().add_child.call_deferred(new_outline)
