@@ -289,7 +289,7 @@ script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(-949, -509)
-polygon = PackedVector2Array(-170, 89, 27.2775, 81.2461, -77.2654, -25.8276)
+polygon = PackedVector2Array(-170, 89, 1, 52, -77.2654, -25.8276)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
@@ -299,7 +299,7 @@ script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(-442.5, 0)
-polygon = PackedVector2Array(104.5, -174, 165.5, -65, -58.5, -157)
+polygon = PackedVector2Array(104.5, -174, 139.5, -100, -58.5, -157)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="SubZones/PolyZones"]

@@ -49,7 +49,7 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="RoadGap" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_2ac2y")]
-level_name = &"Cliffjumper"
+level_name = &"Cliffjumper 96"
 year = 2024
 street_color = Color(0, 0, 0, 1)
 ground_color = Color(0.956863, 0.823529, 0.803922, 1)

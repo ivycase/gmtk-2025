@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cxhce3gebsu52"]
+[gd_scene load_steps=27 format=3 uid="uid://cxhce3gebsu52"]
 
 [ext_resource type="Script" uid="uid://cw8wcdvnibc0f" path="res://levels/level_manager.gd" id="1_06ee0"]
 [ext_resource type="PackedScene" uid="uid://dp8e665t3yotr" path="res://levels/tutorial/basic.tscn" id="2_70sce"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bmgy6bkgwgntf" path="res://levels/2022-roll-of-the-dice/one_at_a_time.tscn" id="11_bjrio"]
 [ext_resource type="PackedScene" uid="uid://pvnhd7qikk2q" path="res://levels/2021-joined-together/pacman_edges.tscn" id="12_bjrio"]
 [ext_resource type="PackedScene" uid="uid://c1i2ppo5rctxs" path="res://ui/ui.tscn" id="13_58oqp"]
+[ext_resource type="PackedScene" uid="uid://cgcvjwy8ya3qe" path="res://levels/2025-loop/credits_level.tscn" id="13_xirnc"]
 [ext_resource type="Script" uid="uid://dlainabuipn86" path="res://ui/transition_panel.gd" id="14_i4b5w"]
 [ext_resource type="Script" uid="uid://dtb7iigtxn485" path="res://ui/transition_glow.gd" id="15_u0b1e"]
 [ext_resource type="Texture2D" uid="uid://cvk8bu2ubsl0d" path="res://ui/logos/GMTK-2020.png" id="16_agmgf"]
@@ -36,7 +37,7 @@ themes = Dictionary[int, String]({
 2024: "Built to Scale",
 2025: "Loop"
 })
-level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("12_bjrio"), ExtResource("5_h8gg8"), ExtResource("11_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy")])
+level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("12_bjrio"), ExtResource("5_h8gg8"), ExtResource("11_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy"), ExtResource("13_xirnc")])
 death_sound = NodePath("DeathPlayer")
 next_level_sound = NodePath("NextLevelPlayer")
 new_year_sound = NodePath("NewYearPlayer")
