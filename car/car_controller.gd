@@ -129,7 +129,7 @@ func get_input() -> void:
 		drift_sound.playing = true
 		
 		var tween: Tween = get_tree().create_tween()
-		tween.tween_property(drift_sound, "volume_db", 0.0, 0.2).set_ease(Tween.EASE_OUT)
+		tween.tween_property(drift_sound, "volume_db", 6.0, 0.2).set_ease(Tween.EASE_OUT)
 		
 		thunk_sound.play()
 		

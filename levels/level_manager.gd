@@ -37,8 +37,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("mute_music"):
 		AudioServer.set_bus_mute(2, !AudioServer.is_bus_mute(2))
 		
-	if Input.is_action_just_pressed("mute_sfx"):
-		AudioServer.set_bus_mute(1, !AudioServer.is_bus_mute(1))
+	if Input.is_action_just_pressed("mute_master"):
+		AudioServer.set_bus_mute(0, !AudioServer.is_bus_mute(0))
 		
 func get_time() -> float:
 	return time_elapsed
