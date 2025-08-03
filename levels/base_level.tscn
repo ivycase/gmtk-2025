@@ -70,13 +70,12 @@ corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
 
 [sub_resource type="Gradient" id="Gradient_hd0gu"]
-offsets = PackedFloat32Array(0, 0.390681, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.690196, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.197133, 0.444444, 1)
+colors = PackedColorArray(1, 1, 1, 0.0487197, 1, 1, 1, 0.666667, 1, 1, 1, 0.690196, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_e78uj"]
 gradient = SubResource("Gradient_hd0gu")
-fill = 1
-fill_from = Vector2(0.5, 0.3)
+fill_from = Vector2(0.5, 0.17094)
 fill_to = Vector2(0.5, 1)
 
 [sub_resource type="Gradient" id="Gradient_406qh"]
@@ -212,7 +211,6 @@ script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
 [node name="WinZone" type="Area2D" parent="." node_paths=PackedStringArray("visuals", "activator")]
-modulate = Color(1, 0.898039, 0.729412, 1)
 material = SubResource("ShaderMaterial_u35x1")
 position = Vector2(979, -2)
 rotation = 1.57079
@@ -248,9 +246,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -22.0
-offset_top = -24.0001
+offset_top = -24.0
 offset_right = 42.0
-offset_bottom = 39.9999
+offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.687354, 1.91919)

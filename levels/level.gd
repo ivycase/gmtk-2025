@@ -57,10 +57,12 @@ func _ready() -> void:
 	exit.material.set_shader_parameter("mix_amount", 0.75)
 
 func win() -> void:
-	car.queue_free()
+	if car:
+		car.queue_free()
 	get_tree().current_scene.next_level() # uhh just assuming it's a level manager ig
 	
 func restart() -> void:
-	car.queue_free()
+	if car:
+		car.queue_free()
 	get_tree().current_scene.restart_level() # uhh just assuming it's a level manager ig
 	

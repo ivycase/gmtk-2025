@@ -49,7 +49,7 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="Level" parent="." instance=ExtResource("1_7dc5j")]
 level_name = &"Proceed With Caution"
 year = 2023
-pickup_color = Color(0.709804, 0.647059, 0.827451, 1)
+pickup_color = Color(0.921569, 0.682353, 0.737255, 1)
 
 [node name="WinZone" parent="Level" index="4" node_paths=PackedStringArray("deactivator")]
 is_activated = true
