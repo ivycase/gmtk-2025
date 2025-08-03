@@ -8,7 +8,7 @@
 [node name="Level" parent="." instance=ExtResource("1_rmavi")]
 level_name = &"Limousine"
 
-[node name="Car" parent="Level" index="2"]
+[node name="Car" parent="Level" index="3"]
 stats = ExtResource("2_xsigp")
 
 [editable path="Level"]

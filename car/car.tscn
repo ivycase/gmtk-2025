@@ -1,18 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://c8q7udip015kh"]
+[gd_scene load_steps=8 format=3 uid="uid://c8q7udip015kh"]
 
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_jpe8o"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="2_h3fet"]
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="3_bkrhx"]
 [ext_resource type="Material" uid="uid://cve80og6qc05h" path="res://car/outline_wobble.tres" id="4_h3fet"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="4_xhmyn"]
-
-[sub_resource type="Gradient" id="Gradient_h3fet"]
-offsets = PackedFloat32Array(0.985915, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bkrhx"]
-gradient = SubResource("Gradient_h3fet")
-fill_to = Vector2(1, 1)
+[ext_resource type="Texture2D" uid="uid://b1iyi71mus74m" path="res://car/outline_texture.tres" id="5_bkrhx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
 size = Vector2(48, 28)
@@ -45,7 +38,7 @@ points = PackedVector2Array(8, -21, -8, -21, -8, 21, 8, 21)
 closed = true
 width = 4.0
 default_color = Color(0, 0, 0, 1)
-texture = SubResource("GradientTexture2D_bkrhx")
+texture = ExtResource("5_bkrhx")
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2
@@ -63,7 +56,7 @@ points = PackedVector2Array(8, -21, -8, -21, -8, 21, 8, 21)
 closed = true
 width = 4.0
 default_color = Color(0, 0, 0, 1)
-texture = SubResource("GradientTexture2D_bkrhx")
+texture = ExtResource("5_bkrhx")
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2
@@ -80,7 +73,7 @@ points = PackedVector2Array(-32.0002, -15.9995, -31.9998, 16.0005, 0.000268604, 
 closed = true
 width = 4.0
 default_color = Color(0, 0, 0, 1)
-texture = SubResource("GradientTexture2D_bkrhx")
+texture = ExtResource("5_bkrhx")
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2
@@ -98,7 +91,7 @@ points = PackedVector2Array(-11.5998, -12.0002, -11.6002, 11.9998, -0.400164, 8.
 closed = true
 width = 4.0
 default_color = Color(0, 0, 0, 1)
-texture = SubResource("GradientTexture2D_bkrhx")
+texture = ExtResource("5_bkrhx")
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2
@@ -116,7 +109,7 @@ points = PackedVector2Array(-5.39985, -8.00016, -5.40015, 7.99984, 1.79979, 11.2
 closed = true
 width = 4.0
 default_color = Color(0, 0, 0, 1)
-texture = SubResource("GradientTexture2D_bkrhx")
+texture = ExtResource("5_bkrhx")
 texture_mode = 1
 joint_mode = 2
 begin_cap_mode = 2

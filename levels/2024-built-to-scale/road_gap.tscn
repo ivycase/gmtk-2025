@@ -9,7 +9,7 @@
 [node name="Level" parent="." instance=ExtResource("1_2ac2y")]
 level_name = &"Cliffjumper"
 
-[node name="Car" parent="Level" index="2"]
+[node name="Car" parent="Level" index="3"]
 current_surface = ExtResource("3_w1ud3")
 
 [node name="StreetSurface" parent="Level/Surfaces" index="0"]

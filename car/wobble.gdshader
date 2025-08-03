@@ -5,6 +5,8 @@ uniform float amplitude    = 1.0;
 uniform float noise_scale  = 20.0;
 uniform float noise_speed  = 20.0;
 uniform int frames : hint_range(1, 10); //Frames of the effect
+uniform bool do_override = false;
+uniform sampler2D override_texture;
 
 float clock(float time){
 	float fframes = float(frames);
@@ -29,9 +31,14 @@ float noise(vec2 p) {
 }
 
 void fragment() {
+  vec4 tex = texture(TEXTURE, UV);
+  if (do_override) {
+	tex = texture(override_texture, SCREEN_UV);
+  }
+	
   if (shaking) {
     vec2 uv = UV;
-    vec4 orig = texture(TEXTURE, uv);
+    vec4 orig = tex;
     if (orig.a <= 0.0) {
       discard;
     }
@@ -51,5 +58,9 @@ void fragment() {
     // Offset along a random direction
     vec2 uv2 = uv + rand_dir * off * TEXTURE_PIXEL_SIZE;
     COLOR = texture(TEXTURE, uv2);
+    if (do_override) {
+	  uv2 = SCREEN_UV + rand_dir * off * SCREEN_PIXEL_SIZE;
+	  COLOR = texture(override_texture, uv2);
+    }
   }
 }

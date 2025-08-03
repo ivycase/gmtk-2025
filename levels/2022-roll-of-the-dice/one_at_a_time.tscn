@@ -9,7 +9,7 @@
 [node name="Level" parent="." instance=ExtResource("1_p327n")]
 level_name = &"Scavenger Hunt"
 
-[node name="PelletManager" parent="Level" index="3"]
+[node name="PelletManager" parent="Level" index="4"]
 do_randomizer = true
 bonus_pellets = 4
 

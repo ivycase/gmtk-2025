@@ -61,6 +61,12 @@ func resize() -> void:
 	rear_axle.scale.y = chassis.scale.y
 	front_axle.scale.y = chassis.scale.y
 	
+	chassis.color = stats.light_color
+	front_axle.color = stats.dark_color
+	rear_axle.color = stats.dark_color
+	front_window.color = stats.dark_color
+	rear_window.color = stats.dark_color
+	
 func apply_friction(delta: float) -> void:
 	if acceleration == Vector2.ZERO and velocity.length() < 50:
 		velocity = Vector2.ZERO
@@ -101,15 +107,15 @@ func calculate_steering(delta: float) -> void:
 	var traction: float = current_surface.traction_slow
 	
 	if (brake_key and Input.is_action_pressed(brake_key)):
-		modulate = Color.GREEN
+		#modulate = Color.GREEN
 		traction = current_surface.traction_fast
 		
 	elif velocity.length() >= current_surface.slip_speed:
-		modulate = Color.ORANGE
+		#modulate = Color.ORANGE
 		traction = lerpf(traction, current_surface.traction_fast, 0.5)
 		
-	else:
-		modulate = Color.YELLOW
+	#else:
+		#modulate = Color.YELLOW
 		
 	var drift: float = new_heading.dot(velocity.normalized())
 	if drift > 0:
