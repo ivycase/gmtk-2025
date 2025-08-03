@@ -1,7 +1,7 @@
 [gd_scene load_steps=28 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
-[ext_resource type="Texture2D" uid="uid://q84w0itcap64" path="res://levels/LoopTrack.png" id="1_satuh"]
+[ext_resource type="Texture2D" uid="uid://cow214dku2yx8" path="res://levels/LoopTrack.png" id="1_satuh"]
 [ext_resource type="Shader" uid="uid://df8vkrvb21cvq" path="res://effects/tile_grid.gdshader" id="2_jldy4"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface_area.gd" id="3_63c5o"]
 [ext_resource type="PackedScene" uid="uid://c8q7udip015kh" path="res://car/car.tscn" id="3_dx6c5"]
