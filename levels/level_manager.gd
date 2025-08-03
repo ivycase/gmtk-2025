@@ -27,6 +27,19 @@ func _physics_process(delta: float) -> void:
 	if time_started: 
 		time_elapsed += delta
 		
+	var vol: float = AudioServer.get_bus_volume_db(0)
+	if Input.is_action_just_pressed("volume_up"):
+		AudioServer.set_bus_volume_db(0, clampf(vol + 1.0, -20.0, 10.0))
+		
+	if Input.is_action_just_pressed("volume_down"):
+		AudioServer.set_bus_volume_db(0, clampf(vol - 1.0, -20.0, 10.0))
+		
+	if Input.is_action_just_pressed("mute_music"):
+		AudioServer.set_bus_mute(2, !AudioServer.is_bus_mute(2))
+		
+	if Input.is_action_just_pressed("mute_sfx"):
+		AudioServer.set_bus_mute(1, !AudioServer.is_bus_mute(1))
+		
 func get_time() -> float:
 	return time_elapsed
 
