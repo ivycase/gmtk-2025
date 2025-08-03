@@ -143,7 +143,6 @@ func get_input() -> void:
 		do_drift_boost = false
 		
 		drift_sound.volume_db = -80.0
-		thunk_sound.play()
 	
 func calculate_steering(delta: float) -> void:
 	var rear_wheel: Vector2 = position - transform.x * stats.wheel_base / 2.0
