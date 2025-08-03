@@ -1,0 +1,267 @@
+[gd_scene load_steps=11 format=3 uid="uid://cgcvjwy8ya3qe"]
+
+[ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_u5jds"]
+[ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="2_0s65d"]
+[ext_resource type="Script" uid="uid://cwt2o5h0abuvb" path="res://pickups/pickup_spawn.gd" id="2_munu5"]
+[ext_resource type="PackedScene" uid="uid://qfutotxh5wob" path="res://pickups/pellet_pickup.tscn" id="3_cbo01"]
+[ext_resource type="FontFile" uid="uid://cfkjmmh45ecbo" path="res://ui/fonts/AzeretMono-SemiBold.ttf" id="3_gu064"]
+[ext_resource type="AudioStream" uid="uid://cde0uadv08d54" path="res://sound/talk3.wav" id="4_ba0r7"]
+
+[sub_resource type="Gradient" id="Gradient_406qh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.0647773, 0.251012, 0.421053, 0.582996, 0.805668)
+colors = PackedColorArray(0.544725, 0.544725, 0.544725, 1, 1, 1, 1, 1, 0.652441, 0.652441, 0.652441, 1, 0.82622, 0.82622, 0.82622, 1, 0.412152, 0.412152, 0.412152, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jldy4"]
+noise_type = 0
+frequency = 0.0185
+offset = Vector3(-664.97, 363.63, 0)
+fractal_type = 3
+fractal_octaves = 1
+fractal_lacunarity = 12.86
+fractal_gain = 3.575
+fractal_weighted_strength = 1.0
+fractal_ping_pong_strength = 0.09
+cellular_distance_function = 2
+domain_warp_type = 2
+domain_warp_amplitude = -4.055
+domain_warp_frequency = 24.085
+domain_warp_fractal_octaves = 1
+domain_warp_fractal_lacunarity = 2.925
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qeex7"]
+width = 7827
+height = 1
+color_ramp = SubResource("Gradient_406qh")
+noise = SubResource("FastNoiseLite_jldy4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gu064"]
+resource_local_to_scene = true
+shader = ExtResource("2_0s65d")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
+shader_parameter/shaking = true
+shader_parameter/amplitude = 24.34
+shader_parameter/noise_scale = 50.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/frames = 3
+shader_parameter/do_override = true
+shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
+
+[node name="CreditsLevel" type="Node2D"]
+
+[node name="Level" parent="." node_paths=PackedStringArray("lose_objects") instance=ExtResource("1_u5jds")]
+level_name = &"the end?"
+lose_objects = []
+lose_signal = &""
+
+[node name="PelletManager" parent="Level" index="3" node_paths=PackedStringArray("finale_text", "type_sound")]
+do_finale = true
+finale_text = NodePath("../CreditsLabel")
+type_sound = NodePath("../ClickPlayer")
+
+[node name="PickupSpawn3" type="Marker2D" parent="Level/PelletManager" index="1"]
+position = Vector2(-763, -116)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn4" type="Marker2D" parent="Level/PelletManager" index="2"]
+position = Vector2(-763, -116)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn5" type="Marker2D" parent="Level/PelletManager" index="3"]
+position = Vector2(-766, -227)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn7" type="Marker2D" parent="Level/PelletManager" index="4"]
+position = Vector2(-636, -230)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn10" type="Marker2D" parent="Level/PelletManager" index="5"]
+position = Vector2(-591, -349)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn11" type="Marker2D" parent="Level/PelletManager" index="6"]
+position = Vector2(-490, -252)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn12" type="Marker2D" parent="Level/PelletManager" index="7"]
+position = Vector2(-368, -363)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn13" type="Marker2D" parent="Level/PelletManager" index="8"]
+position = Vector2(-234, -157)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn14" type="Marker2D" parent="Level/PelletManager" index="9"]
+position = Vector2(-86, -180)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn15" type="Marker2D" parent="Level/PelletManager" index="10"]
+position = Vector2(-141, -29)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn16" type="Marker2D" parent="Level/PelletManager" index="11"]
+position = Vector2(173, -68)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn17" type="Marker2D" parent="Level/PelletManager" index="12"]
+position = Vector2(202, 116)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn18" type="Marker2D" parent="Level/PelletManager" index="13"]
+position = Vector2(-197, 97)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn19" type="Marker2D" parent="Level/PelletManager" index="14"]
+position = Vector2(293, -349)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn20" type="Marker2D" parent="Level/PelletManager" index="15"]
+position = Vector2(419, -264)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn21" type="Marker2D" parent="Level/PelletManager" index="16"]
+position = Vector2(538, -386)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn22" type="Marker2D" parent="Level/PelletManager" index="17"]
+position = Vector2(596, -223)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn23" type="Marker2D" parent="Level/PelletManager" index="18"]
+position = Vector2(675, -117)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn24" type="Marker2D" parent="Level/PelletManager" index="19"]
+position = Vector2(789, -151)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn25" type="Marker2D" parent="Level/PelletManager" index="20"]
+position = Vector2(821, 58)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn26" type="Marker2D" parent="Level/PelletManager" index="21"]
+position = Vector2(686, 166)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn27" type="Marker2D" parent="Level/PelletManager" index="22"]
+position = Vector2(721, 285)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn28" type="Marker2D" parent="Level/PelletManager" index="23"]
+position = Vector2(549, 243)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn29" type="Marker2D" parent="Level/PelletManager" index="24"]
+position = Vector2(530, 388)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn30" type="Marker2D" parent="Level/PelletManager" index="25"]
+position = Vector2(238, 324)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn31" type="Marker2D" parent="Level/PelletManager" index="26"]
+position = Vector2(299, 208)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn32" type="Marker2D" parent="Level/PelletManager" index="27"]
+position = Vector2(99, 189)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn33" type="Marker2D" parent="Level/PelletManager" index="28"]
+position = Vector2(-329, 224)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn34" type="Marker2D" parent="Level/PelletManager" index="29"]
+position = Vector2(-331, 358)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn35" type="Marker2D" parent="Level/PelletManager" index="30"]
+position = Vector2(-502, 269)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn36" type="Marker2D" parent="Level/PelletManager" index="31"]
+position = Vector2(-642, 337)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn37" type="Marker2D" parent="Level/PelletManager" index="32"]
+position = Vector2(-637, 187)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn38" type="Marker2D" parent="Level/PelletManager" index="33"]
+position = Vector2(-761, 226)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn39" type="Marker2D" parent="Level/PelletManager" index="34"]
+position = Vector2(-711, 84)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn40" type="Marker2D" parent="Level/PelletManager" index="35"]
+position = Vector2(-832, 32)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PickupSpawn41" type="Marker2D" parent="Level/PelletManager" index="36"]
+position = Vector2(-832, 32)
+script = ExtResource("2_munu5")
+pickup = ExtResource("3_cbo01")
+
+[node name="PolyZones" parent="Level/SubZones" index="0"]
+material = SubResource("ShaderMaterial_gu064")
+
+[node name="CreditsLabel" type="RichTextLabel" parent="Level"]
+offset_left = -827.0
+offset_top = -445.0
+offset_right = 809.0
+offset_bottom = 545.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_gu064")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "thank you so much for playing our game! you're listening to the sweet sounds of Drifter 95 by QuenchedDisorder. it has been such a privelege to be able to contribute to my 6th GMTK Game Jam in a row! i'm so grateful to Mark Brown, the moderators, itch staff, and the game jam community for making this such a wonderful event every year. and i'm especially honored that you played this silly game all the way to the end. with such a good time, too! -ivy c"
+scroll_active = false
+horizontal_alignment = 3
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="ClickPlayer" type="AudioStreamPlayer" parent="Level"]
+stream = ExtResource("4_ba0r7")
+volume_db = 10.0
+max_polyphony = 10
+
+[editable path="Level"]

@@ -10,6 +10,11 @@ signal any_pellets_collected
 @export var do_randomizer: bool = false
 @export var bonus_pellets: int = 0
 
+@export_group("Finale")
+@export var do_finale: bool = false
+@export var finale_text: RichTextLabel
+@export var type_sound: AudioStreamPlayer
+
 var pellet_total: int
 var pellet_count: int
 
@@ -34,8 +39,9 @@ func _ready() -> void:
 func collect_pellet() -> void:
 	any_pellets_collected.emit()
 	
-	pickup_sound.pitch_scale += 0.1
-	pickup_sound.play()
+	if !do_finale:
+		pickup_sound.pitch_scale += 0.1
+		pickup_sound.play()
 	
 	pellet_count += 1
 	if pellet_count >= pellet_total:
@@ -45,6 +51,11 @@ func collect_pellet() -> void:
 		
 	elif do_randomizer and randomizer_pool:
 		reveal_random()
+		
+	if do_finale:
+		finale_text.visible_ratio = pellet_count / float(pellet_total)
+		type_sound.pitch_scale = randf_range(0.8, 1.2)
+		type_sound.play()
 		
 func reveal_random() -> void:
 	randomizer_pool.shuffle()

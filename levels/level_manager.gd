@@ -45,8 +45,8 @@ func get_time() -> float:
 
 func next_level(skip_transition: bool = false) -> void:
 	if current_level_index >= len(level_order) - 1:
-		return
-	
+		current_level_index = -1
+
 	next_level_sound.play()
 	
 	if !skip_transition:
