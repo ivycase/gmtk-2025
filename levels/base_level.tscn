@@ -33,20 +33,25 @@ size = Vector2(166, 47)
 
 [sub_resource type="Gradient" id="Gradient_406qh"]
 interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.352227, 0.619433)
-colors = PackedColorArray(0.412152, 0.412152, 0.412152, 1, 0.652441, 0.652441, 0.652441, 1, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0.0647773, 0.251012, 0.421053, 0.582996, 0.805668)
+colors = PackedColorArray(0.544725, 0.544725, 0.544725, 1, 1, 1, 1, 1, 0.652441, 0.652441, 0.652441, 1, 0.82622, 0.82622, 0.82622, 1, 0.412152, 0.412152, 0.412152, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jldy4"]
-noise_type = 2
-frequency = 0.0015
+noise_type = 0
+frequency = 0.0185
+offset = Vector3(-664.97, 363.63, 0)
+fractal_type = 3
 fractal_octaves = 1
-fractal_lacunarity = 11.685
-fractal_gain = 2.47
+fractal_lacunarity = 12.86
+fractal_gain = 3.575
+fractal_weighted_strength = 1.0
+fractal_ping_pong_strength = 0.09
 cellular_distance_function = 2
-domain_warp_enabled = true
 domain_warp_type = 2
 domain_warp_amplitude = -4.055
 domain_warp_frequency = 24.085
+domain_warp_fractal_octaves = 1
+domain_warp_fractal_lacunarity = 2.925
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qeex7"]
 width = 7827
