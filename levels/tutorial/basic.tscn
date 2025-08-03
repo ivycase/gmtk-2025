@@ -5,4 +5,4 @@
 [node name="Basic" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_pl2o3")]
-level_name = &"Collectathon"
+level_name = &"Charging The Time Vortex"

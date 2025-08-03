@@ -59,12 +59,12 @@ b = Vector2(0, 700)
 level_name = &"Waka Walk Away"
 year = 2021
 lose_objects = [NodePath("SubZones/PolyZones"), NodePath("SubZones/CircleZones")]
-
-[node name="Line2D" type="Line2D" parent="Level"]
-position = Vector2(0, 125)
-points = PackedVector2Array(0, -957, 0, 955)
-width = 8.0
-default_color = Color(0.490196, 0.45098, 0.564706, 1)
+street_color = Color(1, 0.898039, 0.729412, 1)
+ground_color = Color(0.615686, 0.8, 0.843137, 1)
+poly_color = Color(0.882353, 0.713726, 0.858824, 1)
+circle_color = Color(0.627451, 0.792157, 0.760784, 1)
+pickup_color = Color(0.709804, 0.647059, 0.827451, 1)
+exit_color = Color(0.709804, 0.647059, 0.827451, 1)
 
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_rwf0u")
@@ -75,5 +75,11 @@ behavior = SubResource("Resource_fdwn8")
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Level/SubZones/WallZones" index="0"]
 position = Vector2(0, -1)
 shape = SubResource("SegmentShape2D_fdwn8")
+
+[node name="Line2D" type="Line2D" parent="Level"]
+position = Vector2(0, 125)
+points = PackedVector2Array(0, -957, 0, 955)
+width = 8.0
+default_color = Color(0.490196, 0.45098, 0.564706, 1)
 
 [editable path="Level"]

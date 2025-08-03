@@ -49,8 +49,14 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="NoFriction" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_ues0l")]
-level_name = &"Iced Out"
+level_name = &"Snow Day"
 year = 2020
+street_color = Color(0.764706, 0.870588, 0.921569, 1)
+ground_color = Color(0.898039, 0.85098, 0.882353, 1)
+poly_color = Color(0.65098, 0.780392, 0.905882, 1)
+circle_color = Color(0.709804, 0.647059, 0.827451, 1)
+pickup_color = Color(0.490196, 0.45098, 0.564706, 1)
+exit_color = Color(0.490196, 0.45098, 0.564706, 1)
 
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_qlvjj")

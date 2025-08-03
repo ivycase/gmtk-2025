@@ -80,6 +80,12 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_jldy4")
 [node name="Level" parent="." instance=ExtResource("1_kj2sn")]
 level_name = &"Roll For Stats"
 year = 2022
+street_color = Color(0.756863, 0.611765, 0.686275, 1)
+ground_color = Color(0.65098, 0.780392, 0.905882, 1)
+poly_color = Color(0.921569, 0.682353, 0.737255, 1)
+circle_color = Color(0.529412, 0.686275, 0.733333, 1)
+pickup_color = Color(0.784314, 0.862745, 0.745098, 1)
+exit_color = Color(0.784314, 0.862745, 0.745098, 1)
 
 [node name="PickupSpawn" parent="Level/PelletManager" index="0"]
 pickup = ExtResource("2_u3c61")

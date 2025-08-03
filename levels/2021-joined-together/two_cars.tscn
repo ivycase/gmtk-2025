@@ -50,6 +50,12 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="Level" parent="." instance=ExtResource("1_toc1d")]
 level_name = &"Eight Wheel Drive"
 year = 2021
+street_color = Color(0.796078, 0.74902, 0.811765, 1)
+ground_color = Color(0.529412, 0.686275, 0.733333, 1)
+poly_color = Color(0.921569, 0.682353, 0.737255, 1)
+circle_color = Color(0.545098, 0.560784, 0.690196, 1)
+pickup_color = Color(1, 0.792157, 0.733333, 1)
+exit_color = Color(1, 0.792157, 0.733333, 1)
 
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_fqm5a")

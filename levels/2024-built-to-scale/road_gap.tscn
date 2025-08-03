@@ -51,6 +51,12 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="Level" parent="." instance=ExtResource("1_2ac2y")]
 level_name = &"Cliffjumper"
 year = 2024
+street_color = Color(0, 0, 0, 1)
+ground_color = Color(0.956863, 0.823529, 0.803922, 1)
+poly_color = Color(0.921569, 0.682353, 0.737255, 1)
+circle_color = Color(0.752941, 0.615686, 0.764706, 1)
+pickup_color = Color(1, 0.968627, 0.941176, 1)
+exit_color = Color(1, 0.968627, 0.941176, 1)
 
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_vkfb2")

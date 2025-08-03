@@ -50,6 +50,12 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="Level" parent="." instance=ExtResource("1_rmavi")]
 level_name = &"Limousine"
 year = 2024
+street_color = Color(1, 0.898039, 0.729412, 1)
+ground_color = Color(0.709804, 0.647059, 0.827451, 1)
+poly_color = Color(0.65098, 0.780392, 0.905882, 1)
+circle_color = Color(0.784314, 0.862745, 0.745098, 1)
+pickup_color = Color(0.921569, 0.682353, 0.737255, 1)
+exit_color = Color(0.921569, 0.682353, 0.737255, 1)
 
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_xsigp")

@@ -51,19 +51,25 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="Level" parent="." instance=ExtResource("1_p327n")]
 level_name = &"Scavenger Hunt"
 year = 2022
+street_color = Color(0.752941, 0.615686, 0.764706, 1)
+ground_color = Color(0.756863, 0.611765, 0.686275, 1)
+poly_color = Color(0.615686, 0.8, 0.843137, 1)
+circle_color = Color(1, 0.792157, 0.733333, 1)
+pickup_color = Color(0.764706, 0.870588, 0.921569, 1)
+exit_color = Color(0.764706, 0.870588, 0.921569, 1)
 
 [node name="PelletManager" parent="Level" index="3"]
 do_randomizer = true
 bonus_pellets = 4
 
 [node name="PickupSpawn" parent="Level/PelletManager" index="0"]
-position = Vector2(-900, -465)
+position = Vector2(-716, -407)
 
 [node name="PickupSpawn2" parent="Level/PelletManager" index="1"]
 position = Vector2(-447, -100)
 
 [node name="PickupSpawn6" parent="Level/PelletManager" index="2"]
-position = Vector2(-39, -491)
+position = Vector2(62, -361)
 
 [node name="PickupSpawn8" parent="Level/PelletManager" index="3"]
 position = Vector2(459, -4)

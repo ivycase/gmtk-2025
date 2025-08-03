@@ -50,6 +50,10 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 [node name="Level" parent="." instance=ExtResource("1_nlr80")]
 level_name = &"New Genre..."
 year = 2023
+street_color = Color(0.33624, 0.3168, 0.36, 1)
+ground_color = Color(0.3081, 0.39, 0.374985, 1)
+poly_color = Color(0.4, 0.3154, 0.292, 1)
+circle_color = Color(0.2698, 0.306533, 0.38, 1)
 
 [node name="Camera2D" parent="Level" index="0"]
 enabled = false
