@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cxhce3gebsu52"]
+[gd_scene load_steps=22 format=3 uid="uid://cxhce3gebsu52"]
 
 [ext_resource type="Script" uid="uid://cw8wcdvnibc0f" path="res://levels/level_manager.gd" id="1_06ee0"]
 [ext_resource type="PackedScene" uid="uid://dp8e665t3yotr" path="res://levels/tutorial/basic.tscn" id="2_70sce"]
@@ -14,10 +14,16 @@
 [ext_resource type="PackedScene" uid="uid://pvnhd7qikk2q" path="res://levels/2021-joined-together/pacman_edges.tscn" id="12_bjrio"]
 [ext_resource type="PackedScene" uid="uid://c1i2ppo5rctxs" path="res://ui/ui.tscn" id="13_58oqp"]
 [ext_resource type="Script" uid="uid://dlainabuipn86" path="res://ui/transition_panel.gd" id="14_i4b5w"]
+[ext_resource type="Script" uid="uid://dtb7iigtxn485" path="res://ui/transition_glow.gd" id="15_u0b1e"]
+[ext_resource type="Texture2D" uid="uid://cvk8bu2ubsl0d" path="res://ui/logos/GMTK-2020.png" id="16_agmgf"]
+[ext_resource type="Texture2D" uid="uid://dgf8vhdrwicih" path="res://ui/logos/GMTK-2021.png" id="17_ww3ek"]
+[ext_resource type="Texture2D" uid="uid://uhj26jc23lro" path="res://ui/logos/GMTK-2022.png" id="18_y00e4"]
+[ext_resource type="Texture2D" uid="uid://c3x7b3ufvy8sq" path="res://ui/logos/GMTK-2023.png" id="19_yv1x2"]
+[ext_resource type="Texture2D" uid="uid://ofwmy2bnvx0r" path="res://ui/logos/GMTK-2024.png" id="20_qnyxi"]
+[ext_resource type="Texture2D" uid="uid://b3qbualb611di" path="res://ui/logos/GMTK-2025.png" id="21_y00e4"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_06ee0")
-year_group = 2025
 themes = Dictionary[int, String]({
 2020: "Out of Control",
 2021: "Joined Together",
@@ -36,21 +42,9 @@ follow_viewport_enabled = true
 
 [node name="UI" parent="CanvasLayer" instance=ExtResource("13_58oqp")]
 
-[node name="ColorRect10" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6033.0
-offset_top = 51.0
-offset_right = 7113.0
-offset_bottom = -829.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.2871, 0.264, 0.33, 1)
-script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+[node name="Regular Transition" type="Node" parent="CanvasLayer"]
 
-[node name="ColorRect3" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -62,88 +56,144 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.490196, 0.45098, 0.564706, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
 
-[node name="ColorRect6" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect10" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6033.0
+offset_top = 112.0
+offset_right = 7113.0
+offset_bottom = -768.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2871, 0.264, 0.33, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../../..")
+
+[node name="ColorRect6" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 6902.0
-offset_top = 651.0
+offset_top = 712.0
 offset_right = 7982.0
-offset_bottom = -229.0
+offset_bottom = -168.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.709804, 0.647059, 0.827451, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
 
-[node name="ColorRect7" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect7" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 3165.0
-offset_top = -67.0
+offset_top = -6.0
 offset_right = 4245.0
-offset_bottom = -947.0
+offset_bottom = -886.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.709804, 0.647059, 0.827451, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
 
-[node name="ColorRect4" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect4" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 5375.0
-offset_top = 281.0
+offset_top = 342.0
 offset_right = 6455.0
-offset_bottom = -599.0
+offset_bottom = -538.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.2871, 0.264, 0.33, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
 
-[node name="ColorRect9" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect9" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 4191.0
-offset_top = 1324.0
+offset_top = 1385.0
 offset_right = 5271.0
-offset_bottom = 444.0
+offset_bottom = 505.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.2871, 0.264, 0.33, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
 
-[node name="ColorRect5" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect5" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 3950.0
-offset_top = -407.0
+offset_top = -346.0
 offset_right = 5030.0
-offset_bottom = -1287.0
+offset_bottom = -1226.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.1392, 0.128, 0.16, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
 
-[node name="ColorRect8" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+[node name="ColorRect8" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 5541.0
-offset_top = 1036.0
+offset_top = 1097.0
 offset_right = 6621.0
-offset_bottom = 156.0
+offset_bottom = 217.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.1392, 0.128, 0.16, 1)
 script = ExtResource("14_i4b5w")
-level_manager = NodePath("../..")
+level_manager = NodePath("../../..")
+
+[node name="Year Transition" type="Node" parent="CanvasLayer"]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Year Transition" node_paths=PackedStringArray("level_manager", "logo")]
+modulate = Color(1, 1, 1, 0)
+offset_left = -463.0
+offset_top = -379.0
+offset_right = 2537.0
+offset_bottom = 1621.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("15_u0b1e")
+level_manager = NodePath("../../..")
+logo = NodePath("Logo")
+logo_by_year = Dictionary[int, Texture2D]({
+2020: ExtResource("16_agmgf"),
+2021: ExtResource("17_ww3ek"),
+2022: ExtResource("18_y00e4"),
+2023: ExtResource("19_yv1x2"),
+2024: ExtResource("20_qnyxi"),
+2025: ExtResource("21_y00e4")
+})
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/Year Transition/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = 1465.0
+offset_right = 960.0
+offset_bottom = 2427.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 0
+texture = ExtResource("16_agmgf")
+expand_mode = 3
+stretch_mode = 5

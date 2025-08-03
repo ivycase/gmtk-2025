@@ -32,5 +32,5 @@ func _format_time(time: float) -> String:
 func _on_skip_button_pressed() -> void:
 	level_manager.next_level()
 	skip_button.disabled = true
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	skip_button.disabled = false

@@ -3,9 +3,9 @@ extends Node2D
 
 signal start_level(new_level: Level)
 signal transition(duration: float)
+signal year_transition(duration: float)
 
-@export var year_group: int
-@export var years: Array[int] = [2020, 2021, 2022, 2023, 2024, 2025]
+@export var year_group: int = 2025
 @export var themes: Dictionary[int, String]
 @export var level_order: Array[PackedScene]
 
@@ -16,7 +16,7 @@ var time_started: bool
 var time_elapsed: float
 
 func _ready() -> void:
-	next_level()
+	next_level(true)
 	
 func _physics_process(delta: float) -> void:
 	if time_started: 
@@ -25,13 +25,14 @@ func _physics_process(delta: float) -> void:
 func get_time() -> float:
 	return time_elapsed
 
-func next_level() -> void:
-	if current_level:
+func next_level(skip_transition: bool = false) -> void:
+	if !skip_transition:
 		time_started = false
 		transition.emit(1.0)
-		await get_tree().create_timer(0.5).timeout
-		current_level.queue_free()
+		await get_tree().create_timer(0.2).timeout
 		time_started = true
+	if current_level:
+		current_level.queue_free()
 		
 	current_level_index += 1
 	
@@ -43,8 +44,16 @@ func next_level() -> void:
 	new_level.global_position = global_position
 	add_child.call_deferred(new_level)
 	current_level = new_level.get_child(0)
+	
+	if current_level.year != year_group and !skip_transition:
+		year_group = current_level.year
+		time_started = false
+		year_transition.emit(3.8)
+		await get_tree().create_timer(1.0).timeout
+		time_started = true
+	
 	start_level.emit(current_level)
 
 func restart_level() -> void:
 	current_level_index -= 1
-	next_level()
+	next_level(true)

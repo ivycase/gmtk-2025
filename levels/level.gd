@@ -4,6 +4,9 @@ class_name Level
 extends Node2D
 
 @export var level_name: StringName # should act as a clue
+@export var year: int = 2025
+
+@export var car: Car
 
 @export var win_object: Node
 @export var win_signal: StringName
@@ -54,8 +57,10 @@ func _ready() -> void:
 	exit.material.set_shader_parameter("mix_amount", 0.75)
 
 func win() -> void:
+	car.queue_free()
 	get_tree().current_scene.next_level() # uhh just assuming it's a level manager ig
 	
 func restart() -> void:
+	car.queue_free()
 	get_tree().current_scene.restart_level() # uhh just assuming it's a level manager ig
 	

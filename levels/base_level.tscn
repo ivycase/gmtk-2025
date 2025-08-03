@@ -131,8 +131,9 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qeex7"]
 normal = Vector2(-1, 0)
 
-[node name="Level" type="Node2D" node_paths=PackedStringArray("win_object", "lose_objects", "street", "ground", "poly_group", "circle_group", "pickup_group", "exit")]
+[node name="Level" type="Node2D" node_paths=PackedStringArray("car", "win_object", "lose_objects", "street", "ground", "poly_group", "circle_group", "pickup_group", "exit")]
 script = ExtResource("1_406qh")
+car = NodePath("Car")
 win_object = NodePath("WinZone")
 win_signal = &"resolved"
 lose_objects = [NodePath("SubZones/PolyZones"), NodePath("SubZones/CircleZones"), NodePath("SubZones/WallZones")]
