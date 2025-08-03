@@ -1,0 +1,150 @@
+[gd_scene load_steps=10 format=3 uid="uid://c1i2ppo5rctxs"]
+
+[ext_resource type="Texture2D" uid="uid://bkabeud5caqgp" path="res://ui/Reference.png" id="1_ks8t7"]
+[ext_resource type="Theme" uid="uid://bp4iswtqgpu6k" path="res://ui/flash_theme.tres" id="1_wl5ax"]
+[ext_resource type="Script" uid="uid://ct0du2hbdb8e8" path="res://ui/ui.gd" id="2_tf0e0"]
+[ext_resource type="FontFile" uid="uid://bo5gbom2n0qix" path="res://ui/fonts/AzeretMono-Light.ttf" id="3_tf0e0"]
+[ext_resource type="FontFile" uid="uid://5yhkhhaetate" path="res://ui/fonts/AzeretMono-LightItalic.ttf" id="3_vkava"]
+
+[sub_resource type="Gradient" id="Gradient_qeex7"]
+offsets = PackedFloat32Array(0.078853, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_obcwv"]
+gradient = SubResource("Gradient_qeex7")
+width = 32
+height = 32
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_vkava"]
+colors = PackedColorArray(0.2, 0.2, 0.2, 0.313726, 1, 1, 1, 0.588235)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tf0e0"]
+gradient = SubResource("Gradient_vkava")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[node name="UI" type="Control" node_paths=PackedStringArray("title_label", "lap_label", "year_label", "theme_label", "time_label", "skip_button")]
+layout_mode = 3
+anchor_right = 1.1
+anchor_bottom = 1.1
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wl5ax")
+script = ExtResource("2_tf0e0")
+title_label = NodePath("TitleLabel")
+lap_label = NodePath("LapLabel")
+year_label = NodePath("YearLabel")
+theme_label = NodePath("ThemeLabel")
+time_label = NodePath("TimeLabel")
+skip_button = NodePath("SkipButton")
+
+[node name="Gradient" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.431373)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1386.0
+offset_top = -676.0
+offset_right = 1386.0
+offset_bottom = 676.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_obcwv")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+texture = SubResource("GradientTexture2D_tf0e0")
+polygon = PackedVector2Array(-32, 1248, -32, 992, 1088, 992, 1184, 896, 2144, 896, 2144, 1248)
+uv = PackedVector2Array(0, 64, 0, 9.53674e-07, 16, 9.53674e-07, 64, 9.53674e-07, 64, 16, 64, 64)
+
+[node name="TitleLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 1024.0
+offset_right = 768.0
+offset_bottom = 1088.0
+bbcode_enabled = true
+text = "[shake rate=2.0]lorem ipsum dolor sit amet"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="LapLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 1024.0
+offset_right = 1152.0
+offset_bottom = 1088.0
+bbcode_enabled = true
+text = "lap 1 / ∞"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="YearLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 1088.0
+offset_right = 192.0
+offset_bottom = 1184.0
+theme_override_fonts/normal_font = ExtResource("3_vkava")
+bbcode_enabled = true
+text = "2020"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="ThemeLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 1088.0
+offset_right = 968.0
+offset_bottom = 1184.0
+theme_override_fonts/normal_font = ExtResource("3_vkava")
+bbcode_enabled = true
+text = "theme: out of control"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="TimeLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 1184.0
+offset_top = 992.0
+offset_right = 1920.0
+offset_bottom = 1184.0
+theme_override_fonts/normal_font = ExtResource("3_tf0e0")
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "00:00:00"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1920.0
+offset_top = 1056.0
+offset_right = 2080.0
+offset_bottom = 1184.0
+focus_mode = 0
+text = "skip"
+
+[node name="ref" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.505882)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ks8t7")
+
+[connection signal="pressed" from="SkipButton" to="." method="_on_skip_button_pressed"]

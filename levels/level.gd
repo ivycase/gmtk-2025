@@ -53,9 +53,7 @@ func _ready() -> void:
 
 func win() -> void:
 	get_tree().current_scene.next_level() # uhh just assuming it's a level manager ig
-	queue_free()
 	
 func restart() -> void:
 	get_tree().current_scene.restart_level() # uhh just assuming it's a level manager ig
-	queue_free()
 	

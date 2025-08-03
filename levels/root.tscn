@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cxhce3gebsu52"]
+[gd_scene load_steps=14 format=3 uid="uid://cxhce3gebsu52"]
 
 [ext_resource type="Script" uid="uid://cw8wcdvnibc0f" path="res://levels/level_manager.gd" id="1_06ee0"]
 [ext_resource type="PackedScene" uid="uid://dp8e665t3yotr" path="res://levels/tutorial/basic.tscn" id="2_70sce"]
@@ -12,7 +12,24 @@
 [ext_resource type="PackedScene" uid="uid://cpxu6scvlv1ib" path="res://levels/2024-built-to-scale/road_gap.tscn" id="9_lhrwy"]
 [ext_resource type="PackedScene" uid="uid://bmgy6bkgwgntf" path="res://levels/2022-roll-of-the-dice/one_at_a_time.tscn" id="11_bjrio"]
 [ext_resource type="PackedScene" uid="uid://pvnhd7qikk2q" path="res://levels/2021-joined-together/pacman_edges.tscn" id="12_bjrio"]
+[ext_resource type="PackedScene" uid="uid://c1i2ppo5rctxs" path="res://ui/ui.tscn" id="13_58oqp"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_06ee0")
+year_group = 2025
+themes = Dictionary[int, String]({
+2020: "Out of Control",
+2021: "Joined Together",
+2022: "Roll of the Dice",
+2023: "Roles Reversed",
+2024: "Built to Scale",
+2025: "Loop"
+})
 level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("12_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy"), ExtResource("11_bjrio")])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-1056, -594)
+transform = Transform2D(1, 0, 0, 1, -1056, -594)
+follow_viewport_enabled = true
+
+[node name="UI" parent="CanvasLayer" instance=ExtResource("13_58oqp")]
