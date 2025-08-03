@@ -52,11 +52,11 @@ func next_level(skip_transition: bool = false) -> void:
 	current_level = new_level.get_child(0)
 	
 	if current_level.year != year_group and !skip_transition:
+		new_year_sound.play()
 		year_group = current_level.year
 		time_started = false
 		year_transition.emit(2.8)
 		await get_tree().create_timer(1.0).timeout
-		new_year_sound.play()
 		time_started = true
 	
 	start_level.emit(current_level)

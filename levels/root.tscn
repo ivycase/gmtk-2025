@@ -24,7 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://codpgf4vsem3v" path="res://sound/[GMTK 2025] Drifter 95 (loop) (1).ogg" id="22_yv1x2"]
 [ext_resource type="AudioStream" uid="uid://cce7hf8t8q706" path="res://sound/target-hit.wav" id="23_tugfa"]
 [ext_resource type="AudioStream" uid="uid://clqliie5e70or" path="res://sound/zerog-bounce.wav" id="24_tugfa"]
-[ext_resource type="AudioStream" uid="uid://cp80spdt4ut4s" path="res://sound/bwoop.wav" id="25_lfknf"]
+[ext_resource type="AudioStream" uid="uid://bsm4q6y6hsflj" path="res://sound/Cure2.wav" id="25_lfknf"]
 
 [node name="Root" type="Node2D" node_paths=PackedStringArray("death_sound", "next_level_sound", "new_year_sound")]
 script = ExtResource("1_06ee0")
@@ -50,6 +50,20 @@ follow_viewport_enabled = true
 [node name="UI" parent="CanvasLayer" instance=ExtResource("13_58oqp")]
 
 [node name="Regular Transition" type="Node" parent="CanvasLayer"]
+
+[node name="ColorRect11" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5527.0
+offset_top = -407.0
+offset_right = 6607.0
+offset_bottom = 513.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.286275, 0.262745, 0.329412, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../../..")
 
 [node name="ColorRect3" type="ColorRect" parent="CanvasLayer/Regular Transition" node_paths=PackedStringArray("level_manager")]
 anchors_preset = 15
@@ -224,6 +238,6 @@ bus = &"SFX"
 
 [node name="NewYearPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("25_lfknf")
-volume_db = 5.0
-pitch_scale = 0.34
+volume_db = -3.0
+pitch_scale = 0.7
 bus = &"SFX"
