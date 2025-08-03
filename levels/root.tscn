@@ -36,7 +36,7 @@ themes = Dictionary[int, String]({
 2024: "Built to Scale",
 2025: "Loop"
 })
-level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("12_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy"), ExtResource("11_bjrio")])
+level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("12_bjrio"), ExtResource("5_h8gg8"), ExtResource("11_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy")])
 death_sound = NodePath("DeathPlayer")
 next_level_sound = NodePath("NextLevelPlayer")
 new_year_sound = NodePath("NewYearPlayer")

@@ -31,6 +31,9 @@ func get_time() -> float:
 	return time_elapsed
 
 func next_level(skip_transition: bool = false) -> void:
+	if current_level_index >= len(level_order) - 1:
+		return
+	
 	next_level_sound.play()
 	
 	if !skip_transition:
@@ -42,10 +45,6 @@ func next_level(skip_transition: bool = false) -> void:
 		current_level.queue_free()
 		
 	current_level_index += 1
-	
-	if current_level_index >= len(level_order):
-		print("game complete!")
-		current_level_index = 0
 		
 	var new_level: Node2D = level_order[current_level_index].instantiate()
 	new_level.global_position = global_position
@@ -61,6 +60,9 @@ func next_level(skip_transition: bool = false) -> void:
 		time_started = true
 	
 	start_level.emit(current_level)
+	
+	if current_level_index == len(level_order) - 1:
+		time_started = false
 
 func restart_level() -> void:
 	current_level_index -= 1
