@@ -116,13 +116,17 @@ func get_input() -> void:
 		
 	if brake_key and Input.is_action_just_pressed(brake_key):
 		drift_boost_timer.start()
+		scale = Vector2(1.25, 1.15)
 		
 	if brake_key and Input.is_action_just_released(brake_key):
 		drift_boost_timer.stop()
 		if do_drift_boost:
-			var tween: Tween = get_tree().create_tween()
+			var tween: Tween = get_tree().create_tween().set_parallel()
 			tween.tween_property(self, "active_boost_amount", stats.drift_boost_factor, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			tween.tween_property(self, "active_boost_amount", 1.0, 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+			tween.tween_property(self, "active_boost_amount", 1.0, 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT).set_delay(0.5)
+			tween.tween_property(self, "modulate", Color("ffcbd7"), 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tween.tween_property(self, "modulate", Color.WHITE, 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT).set_delay(0.5)
+		scale = Vector2(1.25, 1.25)
 		do_drift_boost = false
 	
 func calculate_steering(delta: float) -> void:
