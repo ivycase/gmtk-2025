@@ -187,7 +187,7 @@ modulate = Color(1, 0.898039, 0.729412, 1)
 script = ExtResource("5_maq6b")
 
 [node name="PickupSpawn" type="Marker2D" parent="PelletManager"]
-position = Vector2(-680, 238)
+position = Vector2(-201, 219)
 script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
@@ -207,7 +207,7 @@ script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
 [node name="PickupSpawn9" type="Marker2D" parent="PelletManager"]
-position = Vector2(212, 221)
+position = Vector2(427, 334)
 script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
 
@@ -292,7 +292,7 @@ script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(-445, -43)
-polygon = PackedVector2Array(-159, -17, -33, 117, -175, 113)
+polygon = PackedVector2Array(-159, -17, -58, 115, -175, 113)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
@@ -323,7 +323,7 @@ polygon = PackedVector2Array(127.503, 786.422, 40.5822, 627.278, 177.743, 542.95
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D12" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
-polygon = PackedVector2Array(-247.615, -228.385, -332.136, -394.181, -310.305, -408.857, -383.388, -566.768, -74.3637, -819.122, 253.467, -267.132, 2.30743, -112.675, -105.309, -285.298, -206.952, -226.497, -224.769, -247.958)
+polygon = PackedVector2Array(-241.996, -275.22, -306.848, -403.852, -271.179, -417.295, -383.388, -566.768, -74.3637, -819.122, 253.467, -267.132, 2.30743, -112.675, -105.309, -285.298, -175.274, -241.379, -196.972, -268.751)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D13" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
@@ -359,11 +359,11 @@ polygon = PackedVector2Array(-281.501, 242.737, -227.152, 233.777, -231.259, 163
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D20" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
-polygon = PackedVector2Array(-755.807, -722.156, -783.708, -788.598, -725.369, -796.119, -702.201, -737.397)
+polygon = PackedVector2Array(-764.585, -729.081, -796.641, -790.256, -736.437, -800.863, -713.05, -751.083)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D21" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
-polygon = PackedVector2Array(-701.429, -695.775, -679.543, -712.686, -693.423, -730.472, -716.214, -713.136)
+polygon = PackedVector2Array(-708.342, -705.786, -689.966, -725.467, -703.901, -741.017, -722.592, -726.712)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D22" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
