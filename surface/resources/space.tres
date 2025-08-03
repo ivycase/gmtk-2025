@@ -1,10 +1,13 @@
-[gd_resource type="Resource" script_class="Surface" load_steps=2 format=3 uid="uid://cn6pmbwgqvhsp"]
+[gd_resource type="Resource" script_class="Surface" load_steps=3 format=3 uid="uid://cn6pmbwgqvhsp"]
 
 [ext_resource type="Script" uid="uid://bjn7p2nl3eirk" path="res://surface/resources/surface.gd" id="1_0ax4j"]
+[ext_resource type="AudioStream" uid="uid://clqliie5e70or" path="res://sound/zerog-bounce.wav" id="1_i17o4"]
 
 [resource]
 script = ExtResource("1_0ax4j")
 traction_fast = 5.0
 traction_slow = 10.0
 friction = -5.0
+slip_speed = 400.0
+drift_sound = ExtResource("1_i17o4")
 metadata/_custom_type_script = "uid://bjn7p2nl3eirk"

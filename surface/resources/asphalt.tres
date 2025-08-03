@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Surface" load_steps=2 format=3 uid="uid://c2l53f44rk65h"]
+[gd_resource type="Resource" script_class="Surface" load_steps=3 format=3 uid="uid://c2l53f44rk65h"]
 
 [ext_resource type="Script" uid="uid://bjn7p2nl3eirk" path="res://surface/resources/surface.gd" id="1_877vb"]
+[ext_resource type="AudioStream" uid="uid://bq0er01u1wxto" path="res://sound/drift.wav" id="1_y4vnl"]
 
 [resource]
 script = ExtResource("1_877vb")
@@ -8,4 +9,5 @@ traction_fast = 0.25
 traction_slow = 10.0
 friction = -40.0
 slip_speed = 400.0
+drift_sound = ExtResource("1_y4vnl")
 metadata/_custom_type_script = "uid://bjn7p2nl3eirk"

@@ -125,6 +125,9 @@ func get_input() -> void:
 		drift_boost_timer.start()
 		scale = Vector2(1.25, 1.15)
 		
+		drift_sound.stream = current_surface.drift_sound
+		drift_sound.playing = true
+		
 		var tween: Tween = get_tree().create_tween()
 		tween.tween_property(drift_sound, "volume_db", 0.0, 0.2).set_ease(Tween.EASE_OUT)
 		
