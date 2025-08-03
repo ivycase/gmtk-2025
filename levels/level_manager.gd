@@ -56,4 +56,4 @@ func next_level(skip_transition: bool = false) -> void:
 
 func restart_level() -> void:
 	current_level_index -= 1
-	next_level(true)
+	next_level()
