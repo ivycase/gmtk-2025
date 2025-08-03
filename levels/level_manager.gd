@@ -48,7 +48,7 @@ func next_level(skip_transition: bool = false) -> void:
 	if current_level.year != year_group and !skip_transition:
 		year_group = current_level.year
 		time_started = false
-		year_transition.emit(3.8)
+		year_transition.emit(2.8)
 		await get_tree().create_timer(1.0).timeout
 		time_started = true
 	

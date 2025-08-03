@@ -50,6 +50,7 @@ shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 
 [node name="Level" parent="." instance=ExtResource("1_p327n")]
 level_name = &"Scavenger Hunt"
+year = 2022
 
 [node name="PelletManager" parent="Level" index="3"]
 do_randomizer = true

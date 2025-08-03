@@ -57,6 +57,7 @@ b = Vector2(0, 700)
 
 [node name="Level" parent="." node_paths=PackedStringArray("lose_objects") instance=ExtResource("1_ggtjv")]
 level_name = &"Two Halves, Still Whole"
+year = 2021
 lose_objects = [NodePath("SubZones/PolyZones"), NodePath("SubZones/CircleZones")]
 
 [node name="PolyZones" parent="Level/SubZones" index="0"]
