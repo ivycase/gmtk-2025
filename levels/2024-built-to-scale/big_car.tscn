@@ -1,14 +1,59 @@
-[gd_scene load_steps=3 format=3 uid="uid://b2ccsogl6qx4b"]
+[gd_scene load_steps=8 format=3 uid="uid://b2ccsogl6qx4b"]
 
 [ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_rmavi"]
+[ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="2_rmavi"]
 [ext_resource type="Resource" uid="uid://dyc8thnj76pwp" path="res://car/resources/big_car.tres" id="2_xsigp"]
+
+[sub_resource type="Gradient" id="Gradient_406qh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.0647773, 0.251012, 0.421053, 0.582996, 0.805668)
+colors = PackedColorArray(0.544725, 0.544725, 0.544725, 1, 1, 1, 1, 1, 0.652441, 0.652441, 0.652441, 1, 0.82622, 0.82622, 0.82622, 1, 0.412152, 0.412152, 0.412152, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jldy4"]
+noise_type = 0
+frequency = 0.0185
+offset = Vector3(-664.97, 363.63, 0)
+fractal_type = 3
+fractal_octaves = 1
+fractal_lacunarity = 12.86
+fractal_gain = 3.575
+fractal_weighted_strength = 1.0
+fractal_ping_pong_strength = 0.09
+cellular_distance_function = 2
+domain_warp_type = 2
+domain_warp_amplitude = -4.055
+domain_warp_frequency = 24.085
+domain_warp_fractal_octaves = 1
+domain_warp_fractal_lacunarity = 2.925
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qeex7"]
+width = 7827
+height = 1
+color_ramp = SubResource("Gradient_406qh")
+noise = SubResource("FastNoiseLite_jldy4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xsigp"]
+resource_local_to_scene = true
+shader = ExtResource("2_rmavi")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
+shader_parameter/shaking = true
+shader_parameter/amplitude = 24.34
+shader_parameter/noise_scale = 50.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/frames = 3
+shader_parameter/do_override = true
+shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 
 [node name="BigCar" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_rmavi")]
 level_name = &"Limousine"
 
-[node name="Car" parent="Level" index="3"]
+[node name="PolyZones" parent="Level/SubZones" index="0"]
+material = SubResource("ShaderMaterial_xsigp")
+
+[node name="Car" parent="Level" index="8"]
 stats = ExtResource("2_xsigp")
 
 [editable path="Level"]

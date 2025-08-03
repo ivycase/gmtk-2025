@@ -4,6 +4,8 @@
 
 [resource]
 shader = ExtResource("1_buthb")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
 shader_parameter/shaking = true
 shader_parameter/amplitude = 15.0
 shader_parameter/noise_scale = 2.0

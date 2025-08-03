@@ -1,16 +1,58 @@
-[gd_scene load_steps=4 format=3 uid="uid://cpxu6scvlv1ib"]
+[gd_scene load_steps=9 format=3 uid="uid://cpxu6scvlv1ib"]
 
 [ext_resource type="PackedScene" uid="uid://dpnbj6kisgyq0" path="res://levels/base_level.tscn" id="1_2ac2y"]
+[ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="2_wnudy"]
 [ext_resource type="Resource" uid="uid://cckqwpvhgaslq" path="res://surface/resources/void.tres" id="2_y5hkt"]
 [ext_resource type="Resource" uid="uid://c2l53f44rk65h" path="res://surface/resources/asphalt.tres" id="3_w1ud3"]
+
+[sub_resource type="Gradient" id="Gradient_406qh"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.0647773, 0.251012, 0.421053, 0.582996, 0.805668)
+colors = PackedColorArray(0.544725, 0.544725, 0.544725, 1, 1, 1, 1, 1, 0.652441, 0.652441, 0.652441, 1, 0.82622, 0.82622, 0.82622, 1, 0.412152, 0.412152, 0.412152, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jldy4"]
+noise_type = 0
+frequency = 0.0185
+offset = Vector3(-664.97, 363.63, 0)
+fractal_type = 3
+fractal_octaves = 1
+fractal_lacunarity = 12.86
+fractal_gain = 3.575
+fractal_weighted_strength = 1.0
+fractal_ping_pong_strength = 0.09
+cellular_distance_function = 2
+domain_warp_type = 2
+domain_warp_amplitude = -4.055
+domain_warp_frequency = 24.085
+domain_warp_fractal_octaves = 1
+domain_warp_fractal_lacunarity = 2.925
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qeex7"]
+width = 7827
+height = 1
+color_ramp = SubResource("Gradient_406qh")
+noise = SubResource("FastNoiseLite_jldy4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vkfb2"]
+resource_local_to_scene = true
+shader = ExtResource("2_wnudy")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
+shader_parameter/shaking = true
+shader_parameter/amplitude = 24.34
+shader_parameter/noise_scale = 50.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/frames = 3
+shader_parameter/do_override = true
+shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 
 [node name="RoadGap" type="Node2D"]
 
 [node name="Level" parent="." instance=ExtResource("1_2ac2y")]
 level_name = &"Cliffjumper"
 
-[node name="Car" parent="Level" index="3"]
-current_surface = ExtResource("3_w1ud3")
+[node name="PolyZones" parent="Level/SubZones" index="0"]
+material = SubResource("ShaderMaterial_vkfb2")
 
 [node name="StreetSurface" parent="Level/Surfaces" index="0"]
 surface = ExtResource("2_y5hkt")
@@ -18,5 +60,8 @@ fallback_surface = ExtResource("3_w1ud3")
 
 [node name="CollisionPolygon2D" parent="Level/Surfaces/StreetSurface" index="0"]
 polygon = PackedVector2Array(556.5, 421.5, 562.6, 421.5, 676.6, 370.5, 680.3, 370.5, 780.3, 281.5, 783.3, 281.5, 851.3, 163.5, 854.7, 163.5, 874.5, 65.9, 874.5, -64.3, 868.5, -114.5, 868.5, -120.8, 806.5, -247.9, 806.5, -251.6, 708.5, -349.7, 708.5, -352.7, 587.5, -412.8, 587.5, -415.8, 530, -426, 480, -210, 521, -199, 572, -173, 616, -130, 640, -95, 653, -50, 662, 15, 649, 79, 619, 130, 587, 165, 541, 197, 492, 212, 409, 214, 356, 196, 315, 172, 286, 144, 263, 108, 243, 66, 236, 20, 235, -14, 244, -59, 257, -96, 281, -129, 302, -154, 334, -177, 364, -194, 408, -207, 472, -211, 521, -430, 393, -428, 280.3, -402.5, 275.6, -402.5, 173.6, -338.5, 170.4, -338.5, 0, -169.2, -154, -313, -246, -377, -342, -412, -419, -212, -373, -199, -329, -173, -286, -138, -256, -84, -241, -49, -236, 2, -251, 80, -296, 150, -359, 195, -408, 213, -481, 215, -554, 190, -595, 158, -633, 112, -658, 55, -662, -23, -649, -81, -618, -128, -572, -172, -506, -202, -425, -214, -353, -413, -421, -425, -501, -424, -615.5, -402.5, -620.5, -402.5, -738.4, -324.5, -742.4, -324.5, -829.4, -210.5, -832.9, -210.5, -874.5, -75.6, -874.5, 95.5, -818.5, 228.5, -818.5, 232.4, -720.5, 339.4, -720.5, 342.6, -584.5, 412.6, -584.5, 415.8, -526.4, 426.5, -383, 426.5, -273.2, 398.5, -268.5, 398.5, -167.4, 332.5, -164.4, 332.5, 0, 168.1, 158.5, 325.6, 158.5, 328, 263.5, 394, 263.5, 397.4, 385.2, 426.5, 507.8, 426.5)
+
+[node name="Car" parent="Level" index="8"]
+current_surface = ExtResource("3_w1ud3")
 
 [editable path="Level"]
