@@ -30,6 +30,7 @@ extends CharacterBody2D
 @export var drift_sound: AudioStreamPlayer
 @export var thunk_sound: AudioStreamPlayer
 @export var boost_sound: AudioStreamPlayer
+@export var engine_sound: AudioStreamPlayer
 
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
@@ -56,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	calculate_steering(delta)
 	
 	velocity += acceleration * delta
+	engine_sound.pitch_scale = lerp(0.8, 2.0, velocity.length() / (stats.engine_power))
 	
 	move_and_slide()
 	
