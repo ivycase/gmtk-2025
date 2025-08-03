@@ -1,10 +1,20 @@
-[gd_scene load_steps=4 format=3 uid="uid://qfutotxh5wob"]
+[gd_scene load_steps=6 format=3 uid="uid://qfutotxh5wob"]
 
 [ext_resource type="Script" uid="uid://dg5dk6ur6mov5" path="res://pickups/pellet_pickup.gd" id="1_aukix"]
 [ext_resource type="Script" uid="uid://yjgchr2eobev" path="res://pickups/pellet_visual.gd" id="2_t5psk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_satuh"]
 radius = 20.0
+
+[sub_resource type="Gradient" id="Gradient_hd0gu"]
+offsets = PackedFloat32Array(0, 0.390681, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.408329, 0.408329, 0.408329, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_aukix"]
+gradient = SubResource("Gradient_hd0gu")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
 
 [node name="PelletPickup" type="Area2D"]
 script = ExtResource("1_aukix")
@@ -15,5 +25,10 @@ shape = SubResource("CircleShape2D_satuh")
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("2_t5psk")
 radius = 12.0
+
+[node name="PointLight2D" type="PointLight2D" parent="Visual"]
+color = Color(1, 0.898039, 0.729412, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_aukix")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

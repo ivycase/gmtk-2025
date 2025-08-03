@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=34 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://cow214dku2yx8" path="res://levels/LoopTrack.png" id="1_satuh"]
@@ -27,8 +27,57 @@ shader_parameter/dot_size = 0.1
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_qeex7"]
 gradient = SubResource("Gradient_jldy4")
 
+[sub_resource type="Gradient" id="Gradient_qeex7"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.267206, 0.538462)
+colors = PackedColorArray(0.393086, 0.393086, 0.393085, 1, 0.693349, 0.693349, 0.693348, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hd0gu"]
+noise_type = 5
+frequency = 0.0084
+offset = Vector3(200, -120, 0)
+fractal_type = 3
+fractal_ping_pong_strength = 17.165
+domain_warp_type = 2
+domain_warp_amplitude = 27.565
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_e78uj"]
+width = 1920
+height = 1080
+color_ramp = SubResource("Gradient_qeex7")
+noise = SubResource("FastNoiseLite_hd0gu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u35x1"]
+shader = ExtResource("10_jldy4")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
+shader_parameter/shaking = true
+shader_parameter/amplitude = 5.0
+shader_parameter/noise_scale = 2.0
+shader_parameter/noise_speed = 10.0
+shader_parameter/frames = 5
+shader_parameter/do_override = true
+shader_parameter/override_texture = SubResource("NoiseTexture2D_e78uj")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
 size = Vector2(166, 47)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubdnn"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="Gradient" id="Gradient_hd0gu"]
+offsets = PackedFloat32Array(0, 0.390681, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.408329, 0.408329, 0.408329, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e78uj"]
+gradient = SubResource("Gradient_hd0gu")
+fill = 1
+fill_from = Vector2(0.5, 0.3)
+fill_to = Vector2(0.5, 1)
 
 [sub_resource type="Gradient" id="Gradient_406qh"]
 interpolation_mode = 1
@@ -161,23 +210,39 @@ pickup = ExtResource("9_5mwf5")
 
 [node name="WinZone" type="Area2D" parent="." node_paths=PackedStringArray("visuals", "activator")]
 modulate = Color(1, 0.898039, 0.729412, 1)
+material = SubResource("ShaderMaterial_u35x1")
 position = Vector2(979, -2)
 rotation = 1.57079
 script = ExtResource("11_5mwf5")
-visuals = NodePath("ColorRect")
+visuals = NodePath("Panel")
 activator = NodePath("../PelletManager")
 activate_signal = &"all_pellets_collected"
 
-[node name="ColorRect" type="ColorRect" parent="WinZone"]
-visible = false
-offset_left = -82.0
-offset_top = -23.0
-offset_right = 84.0
-offset_bottom = 24.0
-color = Color(1, 1, 0, 0.376471)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone"]
 shape = SubResource("RectangleShape2D_maq6b")
+
+[node name="Panel" type="Panel" parent="WinZone"]
+use_parent_material = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.9999
+offset_top = -20.0004
+offset_right = -41.9999
+offset_bottom = 19.9996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ubdnn")
+
+[node name="PointLight2D" type="PointLight2D" parent="WinZone/Panel"]
+position = Vector2(21.7499, 61.3033)
+scale = Vector2(0.687354, 1.91919)
+color = Color(1, 0.898039, 0.729412, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_e78uj")
 
 [node name="SubZones" type="Node2D" parent="."]
 

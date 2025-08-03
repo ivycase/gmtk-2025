@@ -36,7 +36,7 @@ func activate() -> void:
 func deactivate() -> void:
 	is_activated = false
 	set_deferred("monitoring", is_activated)
-	if get_node("ColorRect"):
+	if visuals:
 		visuals.hide()
 
 func _on_body_entered(body: Node2D) -> void:

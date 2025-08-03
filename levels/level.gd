@@ -49,7 +49,9 @@ func _ready() -> void:
 	circle_group.material.set_shader_parameter("mix_amount", 0.75)
 	
 	pickup_group.modulate = pickup_color
-	exit.modulate = exit_color
+	
+	exit.material.set_shader_parameter("mix_color", exit_color)
+	exit.material.set_shader_parameter("mix_amount", 0.75)
 
 func win() -> void:
 	get_tree().current_scene.next_level() # uhh just assuming it's a level manager ig
