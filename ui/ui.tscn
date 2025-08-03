@@ -115,9 +115,9 @@ vertical_alignment = 1
 [node name="TimeLabel" type="RichTextLabel" parent="."]
 layout_mode = 0
 offset_left = 1184.0
-offset_top = 992.0
+offset_top = 960.0
 offset_right = 1920.0
-offset_bottom = 1184.0
+offset_bottom = 1152.0
 theme_override_fonts/normal_font = ExtResource("3_tf0e0")
 theme_override_font_sizes/normal_font_size = 128
 bbcode_enabled = true
@@ -129,10 +129,10 @@ vertical_alignment = 1
 
 [node name="SkipButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 1920.0
-offset_top = 1056.0
-offset_right = 2080.0
-offset_bottom = 1184.0
+offset_left = 1952.0
+offset_top = 1024.0
+offset_right = 2112.0
+offset_bottom = 1152.0
 focus_mode = 0
 text = "skip"
 
