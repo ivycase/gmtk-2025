@@ -1,7 +1,8 @@
-[gd_scene load_steps=32 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=34 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://q84w0itcap64" path="res://levels/LoopTrack.png" id="1_satuh"]
+[ext_resource type="Shader" uid="uid://df8vkrvb21cvq" path="res://effects/tile_grid.gdshader" id="2_jldy4"]
 [ext_resource type="Script" uid="uid://c7wk8rkp5gi73" path="res://surface/surface_area.gd" id="3_63c5o"]
 [ext_resource type="PackedScene" uid="uid://c8q7udip015kh" path="res://car/car.tscn" id="3_dx6c5"]
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
@@ -9,35 +10,43 @@
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="6_dx6c5"]
 [ext_resource type="PackedScene" uid="uid://qfutotxh5wob" path="res://pickups/pellet_pickup.tscn" id="9_5mwf5"]
 [ext_resource type="Script" uid="uid://cqohvrq1b11i3" path="res://levels/polygon_from_collider.gd" id="9_upde5"]
-[ext_resource type="Material" uid="uid://bgmg5speyenvg" path="res://effects/obstacle_shader.tres" id="10_406qh"]
 [ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="10_jldy4"]
 [ext_resource type="Script" uid="uid://cwt2o5h0abuvb" path="res://pickups/pickup_spawn.gd" id="10_upde5"]
 [ext_resource type="Script" uid="uid://b081wd2jnf51c" path="res://zone/zone.gd" id="11_5mwf5"]
+[ext_resource type="Material" uid="uid://bgmg5speyenvg" path="res://effects/obstacle_shader.tres" id="12_qeex7"]
 [ext_resource type="Script" uid="uid://0awg1rgda5sj" path="res://ui/title_label.gd" id="13_upde5"]
 
-[sub_resource type="Gradient" id="Gradient_dx6c5"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(1, 1, 1, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e78uj"]
+shader = ExtResource("2_jldy4")
+shader_parameter/background_color = Color(0.784314, 0.862745, 0.745098, 1)
+shader_parameter/foreground_color = Color(1, 0.968627, 0.941176, 1)
+shader_parameter/grid_size = 122.1
+shader_parameter/dot_size = 0.1
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_5mwf5"]
-gradient = SubResource("Gradient_dx6c5")
+[sub_resource type="Gradient" id="Gradient_jldy4"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qeex7"]
+gradient = SubResource("Gradient_jldy4")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_maq6b"]
 size = Vector2(166, 47)
 
 [sub_resource type="Gradient" id="Gradient_406qh"]
-offsets = PackedFloat32Array(0.339056, 1)
-colors = PackedColorArray(0.752941, 0.615686, 0.764706, 1, 0.921569, 0.682353, 0.737255, 1)
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.352227, 0.619433)
+colors = PackedColorArray(0.412152, 0.412152, 0.412152, 1, 0.652441, 0.652441, 0.652441, 1, 1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jldy4"]
 noise_type = 2
-frequency = 0.0352
-fractal_type = 3
+frequency = 0.0015
+fractal_octaves = 1
+fractal_lacunarity = 11.685
+fractal_gain = 2.47
 cellular_distance_function = 2
 domain_warp_enabled = true
 domain_warp_type = 2
-domain_warp_amplitude = 2.705
-domain_warp_frequency = 10.27
+domain_warp_amplitude = -4.055
+domain_warp_frequency = 24.085
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qeex7"]
 width = 7827
@@ -48,11 +57,13 @@ noise = SubResource("FastNoiseLite_jldy4")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hd0gu"]
 resource_local_to_scene = true
 shader = ExtResource("10_jldy4")
+shader_parameter/mix_color = Color(0, 0, 0, 1)
+shader_parameter/mix_amount = 0.0
 shader_parameter/shaking = true
 shader_parameter/amplitude = 24.34
 shader_parameter/noise_scale = 50.0
 shader_parameter/noise_speed = 2.0
-shader_parameter/frames = 2
+shader_parameter/frames = 3
 shader_parameter/do_override = true
 shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
 
@@ -85,18 +96,30 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qeex7"]
 normal = Vector2(-1, 0)
 
-[node name="Level" type="Node2D" node_paths=PackedStringArray("win_object", "lose_objects")]
+[node name="Level" type="Node2D" node_paths=PackedStringArray("win_object", "lose_objects", "street", "ground", "poly_group", "circle_group", "pickup_group", "exit")]
 script = ExtResource("1_406qh")
 win_object = NodePath("WinZone")
 win_signal = &"resolved"
 lose_objects = [NodePath("SubZones/PolyZones"), NodePath("SubZones/CircleZones"), NodePath("SubZones/WallZones")]
 lose_signal = &"resolved"
+street = NodePath("Street")
+street_color = Color(0.678431, 0.639216, 0.72549, 1)
+ground = NodePath("Background")
+ground_color = Color(0.627451, 0.792157, 0.760784, 1)
+poly_group = NodePath("SubZones/PolyZones")
+poly_color = Color(1, 0.792157, 0.733333, 1)
+circle_group = NodePath("SubZones/CircleZones")
+circle_color = Color(0.592157, 0.670588, 0.831373, 1)
+pickup_group = NodePath("PelletManager")
+pickup_color = Color(1, 0.898039, 0.729412, 1)
+exit = NodePath("WinZone")
+exit_color = Color(1, 0.898039, 0.729412, 1)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(0.9, 0.9)
 
 [node name="Background" type="TextureRect" parent="."]
-modulate = Color(0.627451, 0.792157, 0.760784, 1)
+material = SubResource("ShaderMaterial_e78uj")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -106,7 +129,7 @@ offset_right = 1386.0
 offset_bottom = 676.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_5mwf5")
+texture = SubResource("GradientTexture2D_qeex7")
 
 [node name="Street" type="TextureRect" parent="."]
 modulate = Color(0.678431, 0.639216, 0.72549, 1)
@@ -228,8 +251,15 @@ position = Vector2(-892.5, -350)
 polygon = PackedVector2Array(-122.5, 31, -1, 161, 20.5, 37)
 script = ExtResource("9_upde5")
 
+[node name="ColorRect2" type="ColorRect" parent="SubZones/PolyZones"]
+use_parent_material = true
+offset_left = -4104.0
+offset_top = 318.0
+offset_right = -3883.0
+offset_bottom = 555.0
+
 [node name="CircleZones" type="Area2D" parent="SubZones"]
-material = ExtResource("10_406qh")
+material = ExtResource("12_qeex7")
 position = Vector2(-451, 481)
 rotation = 2.01
 script = ExtResource("11_5mwf5")
@@ -237,7 +267,11 @@ is_activated = true
 draw_circles = true
 
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(101.284, -245.354)
+position = Vector2(41.1944, -330.924)
+shape = SubResource("CircleShape2D_jldy4")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="SubZones/CircleZones"]
+position = Vector2(-169.529, -403.179)
 shape = SubResource("CircleShape2D_jldy4")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="SubZones/CircleZones"]
@@ -253,11 +287,11 @@ position = Vector2(-478.096, 50.0443)
 shape = SubResource("CircleShape2D_ubdnn")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-556.347, 66.9205)
+position = Vector2(-523.763, 51.6126)
 shape = SubResource("CircleShape2D_u35x1")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(82.8308, 728.964)
+position = Vector2(179.7, 645.889)
 shape = SubResource("CircleShape2D_406qh")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="SubZones/CircleZones"]
@@ -267,6 +301,13 @@ shape = SubResource("CircleShape2D_406qh")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/CircleZones"]
 position = Vector2(366.043, 471.06)
 shape = SubResource("CircleShape2D_upde5")
+
+[node name="ColorRect" type="ColorRect" parent="SubZones/CircleZones"]
+use_parent_material = true
+offset_left = 1213.0
+offset_top = 2763.0
+offset_right = 1434.0
+offset_bottom = 3000.0
 
 [node name="WallZones" type="Area2D" parent="SubZones"]
 script = ExtResource("11_5mwf5")

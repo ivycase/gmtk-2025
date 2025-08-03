@@ -11,6 +11,25 @@ extends Node2D
 @export var lose_objects: Array[Node]
 @export var lose_signal: StringName
 
+@export_group("Colors")
+@export var street: CanvasItem
+@export var street_color: Color
+
+@export var ground: CanvasItem
+@export var ground_color: Color
+
+@export var poly_group: CanvasItem
+@export var poly_color: Color
+
+@export var circle_group: CanvasItem
+@export var circle_color: Color
+
+@export var pickup_group: CanvasItem
+@export var pickup_color: Color
+
+@export var exit: CanvasItem
+@export var exit_color: Color
+
 func _ready() -> void:
 	if win_object and win_signal:
 		win_object.connect(win_signal, win)
@@ -18,6 +37,19 @@ func _ready() -> void:
 	if lose_signal:
 		for obj in lose_objects:
 			obj.connect(lose_signal, restart)
+			
+	street.modulate = street_color
+	
+	ground.material.set_shader_parameter("background_color", ground_color)
+	
+	poly_group.material.set_shader_parameter("mix_color", poly_color)
+	poly_group.material.set_shader_parameter("mix_amount", 0.75)
+	
+	circle_group.material.set_shader_parameter("mix_color", circle_color)
+	circle_group.material.set_shader_parameter("mix_amount", 0.75)
+	
+	pickup_group.modulate = pickup_color
+	exit.modulate = exit_color
 
 func win() -> void:
 	get_tree().current_scene.next_level() # uhh just assuming it's a level manager ig

@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+uniform vec4 mix_color : source_color;
+uniform float mix_amount = 0.0;
 uniform bool shaking       = false;
 uniform float amplitude    = 1.0;
 uniform float noise_scale  = 20.0;
@@ -62,5 +64,7 @@ void fragment() {
 	  uv2 = SCREEN_UV + rand_dir * off * SCREEN_PIXEL_SIZE;
 	  COLOR = texture(override_texture, uv2);
     }
+	
+	COLOR = mix(COLOR, mix_color, mix_amount);
   }
 }
