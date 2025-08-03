@@ -28,6 +28,7 @@ themes = Dictionary[int, String]({
 level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("12_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy"), ExtResource("11_bjrio")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 10
 offset = Vector2(-1056, -594)
 transform = Transform2D(1, 0, 0, 1, -1056, -594)
 follow_viewport_enabled = true
