@@ -36,8 +36,8 @@ level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 10
-offset = Vector2(-1056, -594)
-transform = Transform2D(1, 0, 0, 1, -1056, -594)
+offset = Vector2(-1056, -469)
+transform = Transform2D(1, 0, 0, 1, -1056, -469)
 follow_viewport_enabled = true
 
 [node name="UI" parent="CanvasLayer" instance=ExtResource("13_58oqp")]
