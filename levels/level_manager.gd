@@ -2,6 +2,7 @@ class_name LevelManager
 extends Node2D
 
 signal start_level(new_level: Level)
+signal transition(duration: float)
 
 @export var year_group: int
 @export var years: Array[int] = [2020, 2021, 2022, 2023, 2024, 2025]
@@ -26,12 +27,13 @@ func get_time() -> float:
 
 func next_level() -> void:
 	if current_level:
+		time_started = false
+		transition.emit(1.0)
+		await get_tree().create_timer(0.5).timeout
 		current_level.queue_free()
+		time_started = true
 		
 	current_level_index += 1
-	
-	if current_level_index > 0:
-		time_started = true
 	
 	if current_level_index >= len(level_order):
 		print("game complete!")

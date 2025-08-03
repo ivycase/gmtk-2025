@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cxhce3gebsu52"]
+[gd_scene load_steps=15 format=3 uid="uid://cxhce3gebsu52"]
 
 [ext_resource type="Script" uid="uid://cw8wcdvnibc0f" path="res://levels/level_manager.gd" id="1_06ee0"]
 [ext_resource type="PackedScene" uid="uid://dp8e665t3yotr" path="res://levels/tutorial/basic.tscn" id="2_70sce"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bmgy6bkgwgntf" path="res://levels/2022-roll-of-the-dice/one_at_a_time.tscn" id="11_bjrio"]
 [ext_resource type="PackedScene" uid="uid://pvnhd7qikk2q" path="res://levels/2021-joined-together/pacman_edges.tscn" id="12_bjrio"]
 [ext_resource type="PackedScene" uid="uid://c1i2ppo5rctxs" path="res://ui/ui.tscn" id="13_58oqp"]
+[ext_resource type="Script" uid="uid://dlainabuipn86" path="res://ui/transition_panel.gd" id="14_i4b5w"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_06ee0")
@@ -34,3 +35,115 @@ transform = Transform2D(1, 0, 0, 1, -1056, -594)
 follow_viewport_enabled = true
 
 [node name="UI" parent="CanvasLayer" instance=ExtResource("13_58oqp")]
+
+[node name="ColorRect10" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6033.0
+offset_top = 51.0
+offset_right = 7113.0
+offset_bottom = -829.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2871, 0.264, 0.33, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3225.0
+offset_top = -407.0
+offset_right = 4305.0
+offset_bottom = 513.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.490196, 0.45098, 0.564706, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect6" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6902.0
+offset_top = 651.0
+offset_right = 7982.0
+offset_bottom = -229.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.709804, 0.647059, 0.827451, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect7" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3165.0
+offset_top = -67.0
+offset_right = 4245.0
+offset_bottom = -947.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.709804, 0.647059, 0.827451, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect4" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5375.0
+offset_top = 281.0
+offset_right = 6455.0
+offset_bottom = -599.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2871, 0.264, 0.33, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect9" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4191.0
+offset_top = 1324.0
+offset_right = 5271.0
+offset_bottom = 444.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2871, 0.264, 0.33, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect5" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3950.0
+offset_top = -407.0
+offset_right = 5030.0
+offset_bottom = -1287.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1392, 0.128, 0.16, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")
+
+[node name="ColorRect8" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("level_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5541.0
+offset_top = 1036.0
+offset_right = 6621.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1392, 0.128, 0.16, 1)
+script = ExtResource("14_i4b5w")
+level_manager = NodePath("../..")

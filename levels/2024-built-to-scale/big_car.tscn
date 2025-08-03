@@ -53,7 +53,7 @@ level_name = &"Limousine"
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_xsigp")
 
-[node name="Car" parent="Level" index="8"]
+[node name="Car" parent="Level" index="7"]
 stats = ExtResource("2_xsigp")
 
 [editable path="Level"]

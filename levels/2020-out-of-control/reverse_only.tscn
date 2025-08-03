@@ -52,7 +52,7 @@ level_name = &"Look Behind You!"
 [node name="PolyZones" parent="Level/SubZones" index="0"]
 material = SubResource("ShaderMaterial_4nyd8")
 
-[node name="Car" parent="Level" index="8"]
+[node name="Car" parent="Level" index="7"]
 rotation = 3.14159
 accelerate_key = &""
 

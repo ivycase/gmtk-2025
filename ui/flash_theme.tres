@@ -2,6 +2,17 @@
 
 [ext_resource type="FontFile" uid="uid://cfkjmmh45ecbo" path="res://ui/fonts/AzeretMono-SemiBold.ttf" id="1_885ec"]
 
+[sub_resource type="Gradient" id="Gradient_jljxd"]
+colors = PackedColorArray(0, 0, 0, 0.105882, 1, 1, 1, 0.196078)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8s6co"]
+gradient = SubResource("Gradient_jljxd")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yqyqj"]
+texture = SubResource("GradientTexture2D_8s6co")
+
 [sub_resource type="Gradient" id="Gradient_8s6co"]
 offsets = PackedFloat32Array(1)
 colors = PackedColorArray(1, 1, 1, 0.196078)
@@ -13,17 +24,6 @@ fill_to = Vector2(0.5, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5b5b7"]
 texture = SubResource("GradientTexture2D_yqyqj")
-
-[sub_resource type="Gradient" id="Gradient_jljxd"]
-colors = PackedColorArray(0, 0, 0, 0.105882, 1, 1, 1, 0.196078)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_8s6co"]
-gradient = SubResource("Gradient_jljxd")
-fill_from = Vector2(0.5, 0)
-fill_to = Vector2(0.5, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yqyqj"]
-texture = SubResource("GradientTexture2D_8s6co")
 
 [sub_resource type="Gradient" id="Gradient_885ec"]
 offsets = PackedFloat32Array(0)
@@ -40,6 +40,7 @@ texture = SubResource("GradientTexture2D_jljxd")
 [resource]
 default_font = ExtResource("1_885ec")
 default_font_size = 40
+Button/styles/disabled = SubResource("StyleBoxTexture_yqyqj")
 Button/styles/hover = SubResource("StyleBoxTexture_5b5b7")
 Button/styles/normal = SubResource("StyleBoxTexture_yqyqj")
 Button/styles/pressed = SubResource("StyleBoxTexture_8s6co")
