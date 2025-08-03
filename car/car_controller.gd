@@ -26,6 +26,11 @@ extends CharacterBody2D
 @export var track_trail_scene: PackedScene
 @export var dust_particles: CPUParticles2D
 
+@export_group("Sounds")
+@export var drift_sound: AudioStreamPlayer
+@export var thunk_sound: AudioStreamPlayer
+@export var boost_sound: AudioStreamPlayer
+
 var acceleration: Vector2 = Vector2.ZERO
 var steer_direction: float
 var do_drift_boost: bool
@@ -118,9 +123,15 @@ func get_input() -> void:
 		drift_boost_timer.start()
 		scale = Vector2(1.25, 1.15)
 		
+		var tween: Tween = get_tree().create_tween()
+		tween.tween_property(drift_sound, "volume_db", 0.0, 0.2).set_ease(Tween.EASE_OUT)
+		
+		thunk_sound.play()
+		
 	if brake_key and Input.is_action_just_released(brake_key):
 		drift_boost_timer.stop()
 		if do_drift_boost:
+			boost_sound.play()
 			var tween: Tween = get_tree().create_tween().set_parallel()
 			tween.tween_property(self, "active_boost_amount", stats.drift_boost_factor, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			tween.tween_property(self, "active_boost_amount", 1.0, 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT).set_delay(0.5)
@@ -128,6 +139,9 @@ func get_input() -> void:
 			tween.tween_property(self, "modulate", Color.WHITE, 0.25).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT).set_delay(0.5)
 		scale = Vector2(1.25, 1.25)
 		do_drift_boost = false
+		
+		drift_sound.volume_db = -80.0
+		thunk_sound.play()
 	
 func calculate_steering(delta: float) -> void:
 	var rear_wheel: Vector2 = position - transform.x * stats.wheel_base / 2.0

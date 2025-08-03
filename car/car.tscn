@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c8q7udip015kh"]
+[gd_scene load_steps=14 format=3 uid="uid://c8q7udip015kh"]
 
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_jpe8o"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="2_h3fet"]
@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="4_xhmyn"]
 [ext_resource type="Texture2D" uid="uid://b1iyi71mus74m" path="res://car/outline_texture.tres" id="5_bkrhx"]
 [ext_resource type="PackedScene" uid="uid://d323ei8vt0mr" path="res://effects/tire_tracks/tire_track.tscn" id="7_xhmyn"]
+[ext_resource type="AudioStream" uid="uid://bq0er01u1wxto" path="res://sound/drift.wav" id="8_vl2bd"]
+[ext_resource type="AudioStream" uid="uid://doqemqg7enmw7" path="res://sound/skill_failure.wav" id="9_72ido"]
+[ext_resource type="AudioStream" uid="uid://c8g0b8ns3320c" path="res://sound/enemy_destroy.wav" id="10_coc8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
 size = Vector2(48, 28)
@@ -21,7 +24,7 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0.8)
 
-[node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window", "tire_track_1", "tire_track_2", "dust_particles")]
+[node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window", "tire_track_1", "tire_track_2", "dust_particles", "drift_sound", "thunk_sound", "boost_sound")]
 z_index = 5
 rotation = -1.5708
 scale = Vector2(1.25, 1.25)
@@ -40,6 +43,9 @@ tire_track_1 = NodePath("TrailPos/TireTrack")
 tire_track_2 = NodePath("TrailPos2/TireTrack")
 track_trail_scene = ExtResource("7_xhmyn")
 dust_particles = NodePath("DustParticles")
+drift_sound = NodePath("DriftSoundPlayer")
+thunk_sound = NodePath("ThunkSoundPlayer")
+boost_sound = NodePath("BoostSoundPlayer")
 
 [node name="Visuals" type="Node2D" parent="."]
 
@@ -169,3 +175,21 @@ initial_velocity_min = 100.0
 initial_velocity_max = 100.0
 damping_min = 50.0
 damping_max = 50.0
+
+[node name="DriftSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_vl2bd")
+volume_db = -80.0
+pitch_scale = 0.9
+autoplay = true
+bus = &"SFX"
+
+[node name="ThunkSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_72ido")
+volume_db = 2.0
+pitch_scale = 0.5
+bus = &"SFX"
+
+[node name="BoostSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_coc8s")
+volume_db = 5.0
+bus = &"SFX"
