@@ -1,15 +1,25 @@
-[gd_scene load_steps=6 format=3 uid="uid://c8q7udip015kh"]
+[gd_scene load_steps=9 format=3 uid="uid://c8q7udip015kh"]
 
 [ext_resource type="Script" uid="uid://ch44u7g57puul" path="res://car/car_controller.gd" id="1_jpe8o"]
 [ext_resource type="Resource" uid="uid://cjfmnk21rvupm" path="res://car/resources/default_car.tres" id="2_h3fet"]
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="3_bkrhx"]
+[ext_resource type="Material" uid="uid://cve80og6qc05h" path="res://car/outline_wobble.tres" id="4_h3fet"]
 [ext_resource type="Texture2D" uid="uid://dyks8xwalxkkl" path="res://icon.svg" id="4_xhmyn"]
+
+[sub_resource type="Gradient" id="Gradient_h3fet"]
+offsets = PackedFloat32Array(0.985915, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bkrhx"]
+gradient = SubResource("Gradient_h3fet")
+fill_to = Vector2(1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_upde5"]
 size = Vector2(48, 28)
 
 [node name="Car" type="CharacterBody2D" node_paths=PackedStringArray("drift_boost_timer", "front_axle", "rear_axle", "chassis", "front_window", "rear_window")]
 rotation = -1.5708
+scale = Vector2(1.25, 1.25)
 collision_mask = 2
 motion_mode = 1
 script = ExtResource("1_jpe8o")
@@ -26,28 +36,91 @@ rear_window = NodePath("Visuals/Detail2")
 
 [node name="FrontAxle" type="Polygon2D" parent="Visuals"]
 position = Vector2(16, 6.99382e-07)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(8, -20, -8, -20, -8, 20, 8, 20)
+color = Color(0.501961, 0.501961, 0.501961, 1)
+polygon = PackedVector2Array(8, -21, -8, -21, -8, 21, 8, 21)
+
+[node name="Outline" type="Line2D" parent="Visuals/FrontAxle"]
+material = ExtResource("4_h3fet")
+points = PackedVector2Array(8, -21, -8, -21, -8, 21, 8, 21)
+closed = true
+width = 4.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_bkrhx")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="RearAxle" type="Polygon2D" parent="Visuals"]
 position = Vector2(-20, -8.74228e-07)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(8, -20, -8, -20, -8, 20, 8, 20)
+color = Color(0.501961, 0.501961, 0.501961, 1)
+polygon = PackedVector2Array(8, -21, -8, -21, -8, 21, 8, 21)
+
+[node name="Outline" type="Line2D" parent="Visuals/RearAxle"]
+material = ExtResource("4_h3fet")
+rotation = -1.49662e-05
+points = PackedVector2Array(8, -21, -8, -21, -8, 21, 8, 21)
+closed = true
+width = 4.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_bkrhx")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Chassis" type="Polygon2D" parent="Visuals"]
 rotation = 1.49662e-05
 polygon = PackedVector2Array(-32.0002, -15.9995, -31.9998, 16.0005, 0.000268604, 18, 32.0002, 13.9995, 31.9998, -14.0005, -0.000268604, -18)
 
+[node name="Outline" type="Line2D" parent="Visuals/Chassis"]
+material = ExtResource("4_h3fet")
+rotation = -1.49662e-05
+points = PackedVector2Array(-32.0002, -15.9995, -31.9998, 16.0005, 0.000268604, 18, 32.0002, 13.9995, 31.9998, -14.0005, -0.000268604, -18)
+closed = true
+width = 4.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_bkrhx")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
 [node name="Detail1" type="Polygon2D" parent="Visuals"]
 position = Vector2(10, 4.37114e-07)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(-12, -14, -12, 14, 0, 12, 0, -12)
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-11.5998, -12.0002, -11.6002, 11.9998, -0.400164, 8.80003, -0.399836, -8.79997)
+
+[node name="Outline" type="Line2D" parent="Visuals/Detail1"]
+material = ExtResource("4_h3fet")
+rotation = -1.49662e-05
+points = PackedVector2Array(-11.5998, -12.0002, -11.6002, 11.9998, -0.400164, 8.80003, -0.399836, -8.79997)
+closed = true
+width = 4.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_bkrhx")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Detail2" type="Polygon2D" parent="Visuals"]
 position = Vector2(-17, 2.10581e-07)
-scale = Vector2(1, 1)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(-7, -10, -7, 10, 3, 12, 3, -12)
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-5.39985, -8.00016, -5.40015, 7.99984, 1.79979, 11.2, 1.80021, -11.2)
+
+[node name="Outline" type="Line2D" parent="Visuals/Detail2"]
+material = ExtResource("4_h3fet")
+rotation = -1.49662e-05
+points = PackedVector2Array(-5.39985, -8.00016, -5.40015, 7.99984, 1.79979, 11.2, 1.80021, -11.2)
+closed = true
+width = 4.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture2D_bkrhx")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 visible = false

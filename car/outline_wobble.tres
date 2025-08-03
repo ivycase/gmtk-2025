@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cve80og6qc05h"]
+
+[ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="1_buthb"]
+
+[resource]
+shader = ExtResource("1_buthb")
+shader_parameter/shaking = true
+shader_parameter/amplitude = 10.0
+shader_parameter/noise_scale = 2.0
+shader_parameter/noise_speed = 5.0
+shader_parameter/frames = 5

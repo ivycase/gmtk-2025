@@ -8,9 +8,6 @@
 [node name="Level" parent="." instance=ExtResource("1_toc1d")]
 level_name = &"Eight Wheel Drive"
 
-[node name="CollisionShape2D10" parent="Level/SubZones/CircleZones" index="2"]
-position = Vector2(-1601.71, -723.601)
-
 [node name="Car2" parent="Level" instance=ExtResource("2_e4c1q")]
 position = Vector2(971, 0)
 rotation = 3.14159
