@@ -252,12 +252,10 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("3_gu064")
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
-text = "thank you so much for playing our game! you're listening to the sweet sounds of Drifter 95 by QuenchedDisorder. it has been such a privelege to be able to contribute to my 6th GMTK Game Jam in a row! i'm so grateful to Mark Brown, the moderators, itch staff, and the game jam community for making this such a wonderful event every year. and i'm especially honored that you played this silly game all the way to the end. with such a good time, too! -ivy c"
+text = "thank you so much for playing our game! you're listening to the sweet sounds of Drifter 95 by Quenched Disorder. it has been such a privelege to be able to contribute to my 6th GMTK Game Jam in a row! i'm so grateful to Mark Brown, the moderators, itch staff, and the game jam community for making this such a wonderful event every year. and i'm especially honored that you played this silly game all the way to the end. with such a good time, too! -ivy c"
 scroll_active = false
 horizontal_alignment = 3
-visible_characters = 0
 visible_characters_behavior = 1
-visible_ratio = 0.0
 
 [node name="ClickPlayer" type="AudioStreamPlayer" parent="Level"]
 stream = ExtResource("4_ba0r7")
