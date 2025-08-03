@@ -23,7 +23,7 @@ colors = PackedColorArray(0.2, 0.2, 0.2, 0.313726, 1, 1, 1, 0.588235)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_tf0e0"]
 gradient = SubResource("Gradient_vkava")
 fill_from = Vector2(0.5, 0)
-fill_to = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0.8)
 
 [node name="UI" type="Control" node_paths=PackedStringArray("title_label", "lap_label", "year_label", "theme_label", "time_label", "skip_button")]
 layout_mode = 3
@@ -39,6 +39,14 @@ year_label = NodePath("YearLabel")
 theme_label = NodePath("ThemeLabel")
 time_label = NodePath("TimeLabel")
 skip_button = NodePath("SkipButton")
+color_by_year = Dictionary[int, Color]({
+2020: Color(0.882353, 0.713726, 0.858824, 1),
+2021: Color(0.529412, 0.686275, 0.733333, 1),
+2022: Color(1, 0.792157, 0.733333, 1),
+2023: Color(0.592157, 0.670588, 0.831373, 1),
+2024: Color(0.921569, 0.682353, 0.737255, 1),
+2025: Color(1, 0.898039, 0.729412, 1)
+})
 
 [node name="Gradient" type="TextureRect" parent="."]
 modulate = Color(1, 1, 1, 0.431373)

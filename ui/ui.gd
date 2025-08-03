@@ -7,6 +7,8 @@ extends Control
 @export var time_label: RichTextLabel
 @export var skip_button: Button
 
+@export var color_by_year: Dictionary[int, Color]
+
 var level_manager: LevelManager
 
 func _ready() -> void:
@@ -21,6 +23,8 @@ func _update_text(level: Level) -> void:
 	lap_label.text = "lap %s / ∞" % (level_manager.current_level_index + 1)
 	year_label.text = "%s" % level_manager.year_group
 	theme_label.text = "theme: %s" % level_manager.themes[level_manager.year_group].to_lower()
+	
+	$Polygon2D.color = color_by_year[level_manager.year_group]
 	
 func _format_time(time: float) -> String:
 	var microseconds: int = int(fmod(time, 1.0) * 100)
