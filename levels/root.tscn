@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://cxhce3gebsu52"]
+[gd_scene load_steps=26 format=3 uid="uid://cxhce3gebsu52"]
 
 [ext_resource type="Script" uid="uid://cw8wcdvnibc0f" path="res://levels/level_manager.gd" id="1_06ee0"]
 [ext_resource type="PackedScene" uid="uid://dp8e665t3yotr" path="res://levels/tutorial/basic.tscn" id="2_70sce"]
@@ -22,8 +22,11 @@
 [ext_resource type="Texture2D" uid="uid://ofwmy2bnvx0r" path="res://ui/logos/GMTK-2024.png" id="20_qnyxi"]
 [ext_resource type="Texture2D" uid="uid://b3qbualb611di" path="res://ui/logos/GMTK-2025.png" id="21_y00e4"]
 [ext_resource type="AudioStream" uid="uid://codpgf4vsem3v" path="res://sound/[GMTK 2025] Drifter 95 (loop) (1).ogg" id="22_yv1x2"]
+[ext_resource type="AudioStream" uid="uid://cce7hf8t8q706" path="res://sound/target-hit.wav" id="23_tugfa"]
+[ext_resource type="AudioStream" uid="uid://clqliie5e70or" path="res://sound/zerog-bounce.wav" id="24_tugfa"]
+[ext_resource type="AudioStream" uid="uid://cp80spdt4ut4s" path="res://sound/bwoop.wav" id="25_lfknf"]
 
-[node name="Root" type="Node2D"]
+[node name="Root" type="Node2D" node_paths=PackedStringArray("death_sound", "next_level_sound", "new_year_sound")]
 script = ExtResource("1_06ee0")
 themes = Dictionary[int, String]({
 2020: "Out of Control",
@@ -34,6 +37,9 @@ themes = Dictionary[int, String]({
 2025: "Loop"
 })
 level_order = Array[PackedScene]([ExtResource("2_70sce"), ExtResource("3_h8gg8"), ExtResource("4_etutw"), ExtResource("4_i14i6"), ExtResource("5_h8gg8"), ExtResource("12_bjrio"), ExtResource("6_i14i6"), ExtResource("8_wbro4"), ExtResource("7_5fy3c"), ExtResource("9_lhrwy"), ExtResource("11_bjrio")])
+death_sound = NodePath("DeathPlayer")
+next_level_sound = NodePath("NextLevelPlayer")
+new_year_sound = NodePath("NewYearPlayer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 10
@@ -199,7 +205,25 @@ texture = ExtResource("16_agmgf")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("22_yv1x2")
 autoplay = true
 bus = &"Music"
+
+[node name="DeathPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_tugfa")
+volume_db = -5.0
+pitch_scale = 3.0
+bus = &"SFX"
+
+[node name="NextLevelPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_tugfa")
+volume_db = 10.0
+pitch_scale = 0.3
+bus = &"SFX"
+
+[node name="NewYearPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_lfknf")
+volume_db = 5.0
+pitch_scale = 0.34
+bus = &"SFX"

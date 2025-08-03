@@ -9,6 +9,11 @@ signal year_transition(duration: float)
 @export var themes: Dictionary[int, String]
 @export var level_order: Array[PackedScene]
 
+@export_group("Audio")
+@export var death_sound: AudioStreamPlayer
+@export var next_level_sound: AudioStreamPlayer
+@export var new_year_sound: AudioStreamPlayer
+
 var current_level: Level
 var current_level_index: int = -1
 
@@ -26,6 +31,8 @@ func get_time() -> float:
 	return time_elapsed
 
 func next_level(skip_transition: bool = false) -> void:
+	next_level_sound.play()
+	
 	if !skip_transition:
 		time_started = false
 		transition.emit(1.0)
@@ -50,10 +57,12 @@ func next_level(skip_transition: bool = false) -> void:
 		time_started = false
 		year_transition.emit(2.8)
 		await get_tree().create_timer(1.0).timeout
+		new_year_sound.play()
 		time_started = true
 	
 	start_level.emit(current_level)
 
 func restart_level() -> void:
 	current_level_index -= 1
+	death_sound.play()
 	next_level()

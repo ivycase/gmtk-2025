@@ -38,6 +38,13 @@ version_control/autoload_on_startup=true
 
 enabled=PackedStringArray("res://addons/ez_sound/plugin.cfg")
 
+[ez_sound]
+
+ez_sound_path="res://sound/"
+ez_sound_randomize_pitch=true
+ez_sound_rand_pitch_min=0.9
+ez_sound_rand_pitch_max=1.05
+
 [input]
 
 steer_right={
