@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=36 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://cow214dku2yx8" path="res://levels/LoopTrack.png" id="1_satuh"]
@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://drvpmlofwc3dy" path="res://pickups/pellet_manager.gd" id="5_maq6b"]
 [ext_resource type="Resource" uid="uid://c2l53f44rk65h" path="res://surface/resources/asphalt.tres" id="5_n8wy4"]
 [ext_resource type="Resource" uid="uid://drp24nsycprp7" path="res://surface/resources/dirt.tres" id="6_dx6c5"]
+[ext_resource type="AudioStream" uid="uid://cmwrkm1oovook" path="res://sound/skill_upgrade.wav" id="7_jldy4"]
+[ext_resource type="AudioStream" uid="uid://dbfd5d4wuyd12" path="res://sound/projectile_crit.wav" id="8_qeex7"]
 [ext_resource type="PackedScene" uid="uid://qfutotxh5wob" path="res://pickups/pellet_pickup.tscn" id="9_5mwf5"]
 [ext_resource type="Script" uid="uid://cqohvrq1b11i3" path="res://levels/polygon_from_collider.gd" id="9_upde5"]
 [ext_resource type="Shader" uid="uid://b3haomm6pl15v" path="res://car/wobble.gdshader" id="10_jldy4"]
@@ -181,9 +183,11 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_satuh")
 
-[node name="PelletManager" type="Node2D" parent="."]
+[node name="PelletManager" type="Node2D" parent="." node_paths=PackedStringArray("pickup_sound", "exit_sound")]
 modulate = Color(1, 0.898039, 0.729412, 1)
 script = ExtResource("5_maq6b")
+pickup_sound = NodePath("PickupPlayer")
+exit_sound = NodePath("ExitPlayer")
 
 [node name="PickupSpawn" type="Marker2D" parent="PelletManager"]
 position = Vector2(-201, 219)
@@ -209,6 +213,16 @@ pickup = ExtResource("9_5mwf5")
 position = Vector2(427, 334)
 script = ExtResource("10_upde5")
 pickup = ExtResource("9_5mwf5")
+
+[node name="PickupPlayer" type="AudioStreamPlayer" parent="PelletManager"]
+stream = ExtResource("7_jldy4")
+volume_db = 5.0
+pitch_scale = 0.7
+
+[node name="ExitPlayer" type="AudioStreamPlayer" parent="PelletManager"]
+stream = ExtResource("8_qeex7")
+volume_db = 5.0
+pitch_scale = 0.84
 
 [node name="WinZone" type="Area2D" parent="." node_paths=PackedStringArray("visuals", "activator")]
 material = SubResource("ShaderMaterial_u35x1")
