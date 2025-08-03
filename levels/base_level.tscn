@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dpnbj6kisgyq0"]
+[gd_scene load_steps=28 format=3 uid="uid://dpnbj6kisgyq0"]
 
 [ext_resource type="Script" uid="uid://dypxroiebnerh" path="res://levels/level.gd" id="1_406qh"]
 [ext_resource type="Texture2D" uid="uid://q84w0itcap64" path="res://levels/LoopTrack.png" id="1_satuh"]
@@ -66,24 +66,6 @@ shader_parameter/noise_speed = 2.0
 shader_parameter/frames = 3
 shader_parameter/do_override = true
 shader_parameter/override_texture = SubResource("NoiseTexture2D_qeex7")
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_jldy4"]
-radius = 150.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_qeex7"]
-radius = 200.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_ubdnn"]
-radius = 45.8912
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_u35x1"]
-radius = 27.8568
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_406qh"]
-radius = 100.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_upde5"]
-radius = 262.15
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_upde5"]
 
@@ -233,17 +215,12 @@ script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(-442.5, 0)
-polygon = PackedVector2Array(76.7499, -184.945, 149.543, -95.7761, -38.3843, -127.212)
-script = ExtResource("9_upde5")
-
-[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
-position = Vector2(-231, 83)
-polygon = PackedVector2Array(-140, -41, -54, -77, -86, 12, -162, 43)
+polygon = PackedVector2Array(104.5, -174, 165.5, -65, -58.5, -157)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
 position = Vector2(-445, -43)
-polygon = PackedVector2Array(-178, 0, -72, 141, -175, 113)
+polygon = PackedVector2Array(-159, -17, -33, 117, -175, 113)
 script = ExtResource("9_upde5")
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="SubZones/PolyZones"]
@@ -264,43 +241,78 @@ position = Vector2(-451, 481)
 rotation = 2.01
 script = ExtResource("11_5mwf5")
 is_activated = true
-draw_circles = true
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(41.1944, -330.924)
-shape = SubResource("CircleShape2D_jldy4")
+[node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-553.085, 43.2908, -541.987, 83.3761, -502.381, 73.608, -488.458, 107.947, -420.698, 99.3145, -468.006, 3.32025, -520.763, 20.3717, -517.045, 32.9883)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-169.529, -403.179)
-shape = SubResource("CircleShape2D_jldy4")
+[node name="CollisionPolygon2D11" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(127.503, 786.422, 40.5822, 627.278, 177.743, 542.952, 83.6481, 366.186, 390.904, 131.236, 631.372, 633.67, 336.877, 804.067, 268.393, 695.924)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D8" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-151.573, -515.471)
-shape = SubResource("CircleShape2D_qeex7")
+[node name="CollisionPolygon2D12" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-247.615, -228.385, -332.136, -394.181, -310.305, -408.857, -383.388, -566.768, -74.3637, -819.122, 253.467, -267.132, 2.30743, -112.675, -105.309, -285.298, -206.952, -226.497, -224.769, -247.958)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-1601.71, -723.601)
-shape = SubResource("CircleShape2D_qeex7")
+[node name="CollisionPolygon2D13" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-1031.76, 665.926, -892.722, 559.725, -1001.04, 397.374, -1151.94, 494.785)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-478.096, 50.0443)
-shape = SubResource("CircleShape2D_ubdnn")
+[node name="CollisionPolygon2D14" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-1700.8, -494.745, -1410.52, -565.934, -1470.91, -931.998, -1841.11, -885.131)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D9" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-523.763, 51.6126)
-shape = SubResource("CircleShape2D_u35x1")
+[node name="CollisionPolygon2D15" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(200.064, 178.909, 229.554, 88.8189, 130.534, 40.3212, 109.985, 130.63)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(179.7, 645.889)
-shape = SubResource("CircleShape2D_406qh")
+[node name="CollisionPolygon2D16" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-1087.26, 319.664, -994.009, 311.208, -1019.39, 214.855, -1117.81, 233.474)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(-1008.68, 526.918)
-shape = SubResource("CircleShape2D_406qh")
+[node name="CollisionPolygon2D17" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-1378.67, -422.899, -1326.58, -486.043, -1386.79, -548.355, -1430.05, -480.521)
+script = ExtResource("9_upde5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SubZones/CircleZones"]
-position = Vector2(366.043, 471.06)
-shape = SubResource("CircleShape2D_upde5")
+[node name="CollisionPolygon2D18" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-496.838, -1104.57, -393.67, -1134.26, -467.767, -1287.27, -569.575, -1221.76)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D19" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-281.501, 242.737, -227.152, 233.777, -231.259, 163.891, -312.378, 169.96)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D20" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-755.807, -722.156, -783.708, -788.598, -725.369, -796.119, -702.201, -737.397)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D21" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-701.429, -695.775, -679.543, -712.686, -693.423, -730.472, -716.214, -713.136)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D22" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-741.411, -762.065, -727.726, -772.914, -739.425, -788.41, -754.016, -777.136)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D23" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-489.011, 57.3831, -470.138, 90.5009, -442.244, 84.0253, -466.002, 31.1048)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D24" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-508.261, 112.831, -503.353, 95.057, -518.891, 90.2036, -519.754, 107.182)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D25" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-273.033, 152.58, -250.406, 141.95, -266.838, 118.733, -290, 132.93)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D26" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-302.646, 265.93, -283.791, 244.918, -298.576, 227.557, -319.241, 249.42)
+script = ExtResource("9_upde5")
+
+[node name="CollisionPolygon2D27" type="CollisionPolygon2D" parent="SubZones/CircleZones"]
+polygon = PackedVector2Array(-174.57, -343.357, 63.9857, -348.261, -97.6215, -654.619, -261.947, -538.747)
+script = ExtResource("9_upde5")
 
 [node name="ColorRect" type="ColorRect" parent="SubZones/CircleZones"]
 use_parent_material = true

@@ -14,8 +14,6 @@ signal resolved
 @export var deactivator: Node
 @export var deactivate_signal: StringName = ""
 
-@export var draw_circles: bool = false
-
 func _ready() -> void:
 	if activator and activate_signal:
 		activator.connect(activate_signal, activate)
@@ -27,14 +25,6 @@ func _ready() -> void:
 		activate()
 	else:
 		deactivate()
-				
-	
-func _draw() -> void:
-	if draw_circles:
-		for child in get_children():
-			if !(child is CollisionShape2D):
-				continue
-			draw_circle(child.position, child.shape.radius, Color.WHITE)
 			
 	
 func activate() -> void:
